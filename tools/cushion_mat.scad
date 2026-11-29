@@ -22,7 +22,7 @@ seam_rib = [0.15, 3.15];            // seam ribs along both seams (x and y), on 
 leg_xy = [180, 180]; leg_d = 24;    // leg boss
 ctr_xy = [30, 30];   ctr_d = 18;    // boss by the floor's centre
 key_k = 107.5;                      // bowtie keys straddle the seams at (0, key_k) and (key_k, 0)
-key_l = 25; key_w = 15;             // half-length along the seam, half-width across it
+key_l = 27; key_w = 17.7;           // half-length across the seam, half-width along it, with the key's 2 mm stopper
 
 mat_t = 2;         // height added above the rib tops (2026-11-29: 2 mm, down from 5)
 wall_cl = 1;       // clearance to the walls

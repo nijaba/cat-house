@@ -119,7 +119,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `ridge_front`, `ridge_back` | 1 each | 72 × 57 × 272 | **standing on end**, built-in lattices under the knuckles, 10 mm brim; or both as one object, `ridge_pair` (72 × 157 × 272) |
 | `ridge_saddle` | 1 | 55 × 50 × 25 | as exported |
 | `door_inner_ring` | 1 | Ø208 × 4 | flat |
-| `bowtie_key` | 4 | 50 × 30 × 13 | flat |
+| `bowtie_key` | 4 | 54 × 35 × 13 | flat, upside down (the wide stopper on the bed) |
 | `latch_keeper` | 2 | 36 × 34 × 12 | flat |
 | `latch_button` | 2 | 30 × 18 × 9 | flat, grip up |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
@@ -264,7 +264,7 @@ and rebuild the parts that use it with `./build.sh stl`.
 |---|---|---|
 | Seam cap | 0.8 mm of side-to-side play: too loose | `seam_cap_cl` 0.4 → 0.15 mm per side |
 | Hinge | Wouldn't mesh: the fixed slope's gable screw nearest the ridge put its pad under the ridge cap's knuckles. The full roof had the same clash. | That screw is gone (the fixed slope keeps 8). Also, the stop ears were landing at about 109°, before the lid's 111° balance point, so `hinge_stop` 126 → 134: the lid now rests open at about 118°. |
-| Floor key | Flush, but sliding with 0.8 mm of play. Made 0.35 mm wider per side, it then held the halves 1 mm apart: the dovetail's 16° sides turn each 0.1 mm of width into about 0.5 mm along the seam. | The key is now at its drawn size, halfway between the two (the pockets are unchanged). `release/cat_cottage_H2D_test_key.3mf` prints one key in about 12 minutes to check. |
+| Floor key | Flush, but sliding with 0.8 mm of play. Made 0.35 mm wider per side, it then held the halves 1 mm apart: the dovetail's 16° sides turn each 0.1 mm of width into about 0.5 mm along the seam. | The key is now at its drawn size, halfway between the two (the pockets are unchanged). `release/cat_cottage_H2D_test_key.3mf` prints one key in about 15 minutes to check. Since 2026-11-29 the key also has a stopper above the slab, so it cannot fall through the pocket. |
 
 Second test print: the seam cap and hinge passed. Third: the key at its drawn size fits flush, with the halves
 closed and no play. **All joints pass.** `release/cat_cottage_H2D_test_coupons_retest.3mf` reprints just the changed pieces: seam-cap slice, hinge
@@ -310,7 +310,7 @@ into the parts (see Material and print settings), so leave supports off. The gen
 | 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing (with outriggers, 10 mm brim) and ramp extension (comb under the lintel, 8 mm brim) | green | 2 | 1.36 kg | ≈ 24.5 h |
 | 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles and a 10 mm brim | green | 1 | 0.22 kg | ≈ 5.2 h |
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
-| 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys, latch buttons, window retainers, inner door ring | green | 3 | 0.48 kg | ≈ 8.6 h |
+| 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 3), latch buttons, window retainers, inner door ring | green | 3 | 0.49 kg | ≈ 8.8 h |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
 | 9 | `cat_cottage_H2D_cushion_mat.3mf`: one tile of the mesh mat under the cushion, in **TPU 95A HF** on a **0.8 mm hot end**, from the external spool; **print it 4 times** (see below) | TPU | 1 (× 4) | 82 g each, 0.33 kg in all | ≈ 1.6 h each, 6.5 h in all |
 
@@ -358,7 +358,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 0.6 m | Closed-cell foam tape, about 1.5 mm thick | Escape-hatch gasket, round the opening on the frame |
 | 2 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive | Seal under the lid (gable rafters and eave plate) |
 | | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid |
-| | Outdoor CA glue or epoxy | Bowtie keys (optional, they are a press fit) |
+| | Outdoor CA glue or epoxy | Bowtie keys (optional: their stopper already stops them falling through) |
 
 ### On legs
 
@@ -491,8 +491,9 @@ change `iw` in `tools/cushion_mat.scad` too.
 
 1. **Test-fit.** Stand the four corner modules on a flat surface, push them together and check that the
    battens overlap their neighbours. Clean up any brim or elephant's foot on the seam faces.
-2. **Floor keys.** Press the four bowtie keys into the pockets across the floor seams, adding a drop of
-   glue if you like.
+2. **Floor keys.** Drop the four bowtie keys into the pockets across the floor seams from above, narrow end
+   first, and press them down until their wide upper part sits on the floor slab. The pockets go right through the
+   floor; that stopper is what keeps a key from falling out underneath. Add a drop of glue if you like.
 3. **Seams.** Bolt the inner flanges with M4 × 20 bolts: 3 per side seam, 3 at the front (below and above
    the door), and 6 at the back. Tighten them evenly so the battens close the outside gaps.
 4. **Legs (skip when mounted).** Drop the M6 × 70 countersunk bolts through the floor at the corners into the legs,

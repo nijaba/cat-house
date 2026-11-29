@@ -1177,7 +1177,28 @@ module center_leg() difference() {
   }
 }
 
-module bowtie_key() linear_extrude(slab_t + rib_h - 0.2) bowtie2d();   // drawn size: -0.15 slid with 0.8 mm play, +0.2 held the halves 1 mm apart (2026-11-25)
+// The key drops into its pocket from above. Only the slab part (bottom slab_t) is the dovetail: drawn size, since
+// -0.15 slid with 0.8 mm play and +0.2 held the halves 1 mm apart (2026-11-25). Above the slab it widens by key_stop
+// all round, so it rests on the slab's top and can't fall through the pocket, which goes right through the floor
+// (2026-11-29). The wide part is notched where ribs run on beyond the pocket: the seam ribs along the seam, and
+// on the side seams the floor rib that crosses the key near its middle (notched both sides, as the keys are shared).
+key_stop = 2;
+key_ribs = [for (x = rib_xs) if (abs(x - key_xk) < 30) x - key_xk];   // floor ribs across the side-seam keys
+module bowtie_key() {
+  linear_extrude(slab_t) bowtie2d();
+  translate([0, 0, slab_t]) linear_extrude(rib_h - 0.2) difference() {
+    offset(delta = key_stop) bowtie2d();
+    difference() {
+      union() {
+        square([2*(gap + rib_w + 0.5), 100], center = true);
+        for (d = key_ribs, sd = [-1, 1]) translate([0, sd*d]) square([100, rib_w + 1], center = true);
+      }
+      bowtie2d();   // the drawn outline, 0.15 inside the pocket's, so the notches clear the rib ends too
+    }
+  }
+}
+// printed upside down: the wide part on the bed, so nothing overhangs
+module bowtie_key_print() translate([0, 0, slab_t + rib_h - 0.2]) rotate([180, 0, 0]) bowtie_key();
 
 // =====================================================================
 //  Mount rails (mount frame: wall face at y = 0, outward +y; placed with mount_xf)
@@ -1493,7 +1514,7 @@ module print_part(p) {
   if (p == "leg") leg();
   if (p == "center_leg") center_leg();
   if (p == "support_bracket") translate([zb, -(cleat_t - pb_arm), 0]) rotate([0, -90, 0]) translate([21, 0, 0]) printed_bracket();
-  if (p == "bowtie_key") bowtie_key();
+  if (p == "bowtie_key") bowtie_key_print();
   if (p == "landing") landing_print();
   if (p == "latch_keeper") latch_keeper_print();
   if (p == "latch_button") latch_button_local();

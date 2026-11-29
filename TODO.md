@@ -9,6 +9,5 @@
 - [x] Hinged roof slope with turn-button latches
 - [x] TPU mesh mat under the cushion: lets air and water through so the cushion stays dry, and keeps it off the floor
   (designed 2026-11-29: `tools/cushion_mat.scad`, `release/cat_cottage_H2D_cushion_mat.3mf`; not yet printed)
-- [ ] Bowtie keys can drop out of the floor: the pockets go straight through the slab and the key is held only by
-  friction. Add a 1.5 mm ledge at the bottom of each pocket (key 1.5 mm shorter), and make the glue a required
-  step in the README assembly (it is the only fix for corners already printed)
+- [x] Bowtie keys could drop out of the floor: the pockets go straight through the slab. The key now has a stopper,
+  2 mm wider above the slab, that rests on the slab's top, so it works with corners already printed (2026-11-29)
