@@ -96,7 +96,7 @@ for a 45 cm bed, set `pitch = 25` and `eave_ov = 35` so the corner modules and r
 | `renders/` | The preview images, including `plate_layout.png`, which shows how the parts fit on the build plates. |
 | `release/` | Ready-made Bambu Studio project files: per colour for the on-legs build with the tunnel, generic ones per build, and the test prints. All are set up for the 0.6 mm nozzle. |
 | `STRUCTURAL.md`, `RAIN.md` | Strength checks for a 20 kg load, and the driven-rain check. |
-| `tools/` | The rain test, the test-print coupons, the pane-cutting guides (`pane_jig.scad`, STLs in `stl/jig/`), and the scripts that build the slicer profiles and fix the project files. |
+| `tools/` | The rain test, the test-print coupons, the pane-cutting guides (`pane_jig.scad`, STLs in `stl/jig/`), the cushion mat (`cushion_mat.scad`), and the scripts that build the slicer profiles and fix the project files. |
 
 To export one part from the command line:
 
@@ -312,6 +312,7 @@ into the parts (see Material and print settings), so leave supports off. The gen
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys, latch buttons, window retainers, inner door ring | green | 3 | 0.48 kg | ≈ 8.6 h |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
+| 9 | `cat_cottage_H2D_cushion_mat.3mf`: one tile of the mesh mat under the cushion, in **TPU 95A HF** on a **0.8 mm hot end**, from the external spool; **print it 4 times** (see below) | TPU | 1 (× 4) | 82 g each, 0.33 kg in all | ≈ 1.6 h each, 6.5 h in all |
 
 | Colour | Needed | Spools on hand | Spare |
 |---|---|---|---|
@@ -319,7 +320,7 @@ into the parts (see Material and print settings), so leave supports off. The gen
 | Grey: 4 corner modules, breakaway test | 2.65 kg | 3 | ≈ 0.35 kg |
 | Green: trim and tunnel | 2.25 kg | 3 | ≈ 0.75 kg |
 
-In all: about 7.0 kg of ASA and 0.1 kg of ASA-CF, and about 130 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
+In all: about 7.0 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 137 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
 lines that's a 1.9 mm shell each side, slightly more than the 4 × 0.42 mm the strength checks assumed, and
 it keeps the grey within 3 spools. The other parts keep 4 walls.
 
@@ -465,6 +466,26 @@ method.
 **Finishing.** File or sand the edges with 220 grit to remove burrs and any melt lip; with 0.3–0.5 mm of
 clearance, a burr stops the pane going in. Test-fit each pane in its pocket, and peel the film only just
 before setting it in silicone.
+
+## Mesh mat under the cushion
+
+A TPU mat fills the floor under the cushion (`release/cat_cottage_H2D_cushion_mat.3mf`, model in
+`tools/cushion_mat.scad`). It lies on the floor ribs, 2 mm thick over their tops, with fingers that reach down
+between the ribs to the floor slab, and slots for the ribs, the leg and centre bosses and the bowtie keys. It has
+no solid skin: the slicer prints it with no top or bottom layers, so the gyroid infill is open right through, air
+moves under the cushion and water runs straight through to the drains.
+
+- **Four identical tiles**, 213.75 mm square, one per corner module: the project holds one tile, so print it four
+  times. Each tile fits any corner, turned so its two notches sit round the wall flanges.
+- **Graded infill**, densest where the cushion sits: 20 % in the 2 mm top, then 12 %, 10 % and 7 % at the bottoms
+  of the fingers (height-range modifiers in the project). 1 wall: TPU bonds well and the mat carries no real load.
+- **Printed upside down**, the cushion side on the bed, so nothing overhangs.
+- **0.8 mm hot end, 0.56 mm layers** (the most it allows), Bambu TPU 95A HF at 230 °C, from the external spool
+  (TPU feeds badly through the AMS). About 1.6 h and 82 g per tile. The high-flow TPU is what makes it fast: the
+  standard TPU 90A profile is limited to 2.8 mm³/s (against 12), and takes about 6.7 h per tile on the same nozzle.
+
+The mat adds 2 mm to the floor height. It is sized for the default 430 mm interior; with another cushion size,
+change `iw` in `tools/cushion_mat.scad` too.
 
 ## Assembly
 
