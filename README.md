@@ -96,7 +96,7 @@ for a 45 cm bed, set `pitch = 25` and `eave_ov = 35` so the corner modules and r
 | `renders/` | The preview images, including `plate_layout.png`, which shows how the parts fit on the build plates. |
 | `release/` | Ready-made Bambu Studio project files: per colour for the on-legs build with the tunnel, generic ones per build, and the test prints. All are set up for the 0.6 mm nozzle. |
 | `STRUCTURAL.md`, `RAIN.md` | Strength checks for a 20 kg load, and the driven-rain check. |
-| `tools/` | The rain test, the test-print coupons, the pane-cutting guides (`pane_jig.scad`, STLs in `stl/jig/`), the cushion mat (`cushion_mat.scad`), and the scripts that build the slicer profiles and fix the project files. |
+| `tools/` | The rain test, the test-print coupons, the pane-cutting guides (`pane_jig.scad`, STLs in `stl/jig/`), the cushion mat (`cushion_mat.scad`), the plate names for the project files (`name_plates.py`), and the scripts that build the slicer profiles and fix the project files. |
 
 To export one part from the command line:
 

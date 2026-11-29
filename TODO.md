@@ -5,7 +5,8 @@
 - [ ] Print and photograph the house (≥ 3 real photos), the one thing blocking publication
 - [x] Licence: CC BY-NC-SA 4.0
 - [x] AIGC label on; repo public
-- [ ] Name the plates in the 3MFs, publish, announce (see release/MAKERWORLD.md §6)
+- [x] Name the plates in the 3MFs (`tools/name_plates.py`)
+- [ ] Publish and announce (see release/MAKERWORLD.md §6)
 - [x] Hinged roof slope with turn-button latches
 - [x] TPU mesh mat under the cushion: lets air and water through so the cushion stays dry, and keeps it off the floor
   (designed 2026-11-29: `tools/cushion_mat.scad`, `release/cat_cottage_H2D_cushion_mat.3mf`; not yet printed)

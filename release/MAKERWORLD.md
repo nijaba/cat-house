@@ -32,7 +32,7 @@ on 2026-11-20.
 - **Raw files:** every STL in `stl/` (44 files, plus the test pieces in `stl/test/`), `cat_house.scad`, and the README as the printing guide
   (paste its key sections into the description).
 - **Print profile 1 — "On legs":** `release/cat_cottage_H2D_on_legs.3mf`, 12 plates on the H2D with a
-  0.4 mm nozzle, 0.20 mm layers, Bambu ASA, the textured PEI plate, 4 walls, 15 % gyroid and a 5 mm brim.
+  0.6 mm nozzle, 0.30 mm layers, Bambu ASA, the textured PEI plate, 4 walls, 15 % gyroid and a 5 mm brim.
   The big parts (corners, roof panels) get a plate each; the small parts share plates.
 - **Print profile 2 — "Fence or tree mount with landing ledge":** `release/cat_cottage_H2D_mounted.3mf`
   (13 plates). It uses the `_mount` corners and roof panels, the step-less door surround and the ledge, and
@@ -42,8 +42,14 @@ on 2026-11-20.
   instead of steel ones.
 - **Print profile 4 — "Entrance tunnel (optional)":** `release/cat_cottage_H2D_entrance_tunnel.3mf`
   (2 plates: body and roof). The `_away` STLs are for wall mounting.
-- **Before uploading:** open each 3MF in Bambu Studio, name the plates ("Corner FL + small parts", …,
-  "Fence mount (optional)"), slice once to confirm, then save. This is allowed as a separate profile
+- **Print profile 5 — "TPU mesh mat under the cushion (optional)":** `release/cat_cottage_H2D_cushion_mat.3mf`
+  (1 plate, print it 4 times). This one needs a **0.8 mm hot end** and **Bambu TPU 95A HF** from the
+  external spool: 0.56 mm layers, 1 wall, no top or bottom layers, gyroid graded from 20 % to 7 %.
+  About 1.6 h and 82 g per tile. Say so in the profile description, since it is the only profile that
+  does not use the 0.6 mm nozzle and ASA.
+- **Plate names** are set in every release 3MF by `tools/name_plates.py` ("Corner FL + ridge caps + small parts", …,
+  "Tree plate (tree mount only)"); run it again after re-exporting a project file. Open each 3MF once in
+  Bambu Studio and slice to confirm before uploading. This is allowed as a separate profile
   because it is a variant with different parts.
 
 ## 3. Listing text (draft)
@@ -86,6 +92,8 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 > under the lid keep it watertight. A glazed peek window shows whether the cat is home.
 > A one-way escape flap in the back wall lets the cat out but stays shut against wind.
 > **Print time:** about 130 h with a 0.4 mm nozzle; a 0.6 mm nozzle is much faster on the big parts.
+> **Optional mesh mat:** four TPU tiles fill the floor under the cushion and keep it off the wet. They
+> print in TPU 95A HF on a 0.8 mm hot end (about 1.6 h each); the rest of the house is ASA.
 > **Hardware:** stainless M4/M5/M6 bolts and #8 roofing screws with EPDM washers (full list in the
 > BOM).
 >
@@ -97,8 +105,11 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 > Source (OpenSCAD, build script, guide): https://github.com/nijaba/cat-house
 
 **Print profile titles:**
-- `H2D 0.4 · ASA · On legs · 10 plates`
-- `H2D 0.4 · ASA · Fence/tree mount + landing ledge · 11 plates`
+- `H2D 0.6 · ASA · On legs · 12 plates`
+- `H2D 0.6 · ASA · Fence/tree mount + landing ledge · 13 plates`
+- `H2D 0.6 · ASA · Printed support brackets · 2 plates`
+- `H2D 0.6 · ASA · Entrance tunnel · 2 plates`
+- `H2D 0.8 · TPU 95A HF · Mesh mat under the cushion · print 4×`
 
 ## 4. Where to announce, in order
 
@@ -178,6 +189,6 @@ for the first two days, because early engagement drives MakerWorld's ranking.
       publishing profile 2)
 - [x] Licence: CC BY-NC-SA 4.0
 - [x] AIGC label: on
-- [ ] Name the plates in the 3MFs in Bambu Studio, slice, save
+- [x] Name the plates in the 3MFs (`tools/name_plates.py`, 2026-11-29)
 - [x] GitHub repo public and linked in the description
 - [ ] Publish on MakerWorld with Community Post on, then work down section 4
