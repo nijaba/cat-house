@@ -140,6 +140,7 @@ tun_land_tilt = 1.5;            // on legs: the landing falls this much (degrees
 tun_ramp_end = 300;             // on legs: the ramp extension's mouth (x)
 tun_ramp_ax = 20;               // on legs: the extension's roof slope, steeper so it passes under the house's eave
 tun_skirt = "arches";          // [arches, lattice, big_arch] on legs: how the wall below the walking surface is opened
+tun_base = "deck";              // [deck, timber, posts, keel] on legs, under the walking surface: a deck frame (corner posts, knee braces, beams, joists; ramp on stringers), a braced timber frame (timber), walls down to the ground with braced posts (posts), or the bare V-belly and keel (keel)
 tun_siding = true;              // siding grooves and window trim on the tunnel's outer wall, to match the house
 tun_windows = tun_ground;       // clear 2 mm polycarbonate windows in the outer wall (on legs: 70 x 80 openings, panes 78 wide x 88 tall); on by default for the on-legs tunnel
 tun_lintel_z = 155; // underside of the lintel over the mouth (mouth clear height = this - door_sill - tun_floor_t)
@@ -964,7 +965,7 @@ module tun_skirt_cuts(x0, x1, zcap) {
 }
 // siding on the outer face of the front wall above the walking surface: V-grooves every 25 mm, like the house
 module tun_siding_cuts(x0, x1) let(yo = tun_yo())
-  for (z = [door_sill + 20 : 25 : 260]) translate([x0, yo - 0.01, z]) rotate([0, 90, 0]) linear_extrude(x1 - x0)
+  for (z = [door_sill + 20 - (tun_base == "posts" ? 50 : 0) : 25 : 260]) translate([x0, yo - 0.01, z]) rotate([0, 90, 0]) linear_extrude(x1 - x0)
     polygon([[-1, -0.1], [1, -0.1], [0, 1.1]]);
 // raised trim round a window on the outer face, with a sloped sill
 module tun_window_trim(xc, zc, w = 80, h = 80, c = 25) let(yo = tun_yo()) difference() {
@@ -1024,6 +1025,317 @@ module tun_keel(x0, x1) let(yc = (tun_yo() + tun_yb())/2, zg = zb - leg_h, zk = 
       polygon([[xc - w/2, zg - 1], [xc + w/2, zg - 1], [xc + w/2, zk - 5 - w/2], [xc, zk - 5], [xc - w/2, zk - 5 - w/2]]);
   }
 
+// on legs, tun_base "posts": the walls carry on down to the ground under the walking surface, hiding the belly,
+// with a floor board at the house's floor line and openings between posts whose top corners are 45 degree
+// knee braces (as the windows' corners), so the flat between them stays a short bridge and nothing needs supports
+tun_bay_w = 70;                       // opening width between posts
+tun_bay_top = zb - 10;                // top of the openings, just under the floor board
+tun_land_bays = [-76, 6];             // left edges of the openings in the landing's walls
+tun_ramp_bays = [104];                // and in the ramp's
+function tun_bay2d(xa, w, base, top) = let(c = (w - 30)/2)
+  [[xa, base], [xa + w, base], [xa + w, top - c], [xa + w - c, top], [xa + c, top], [xa, top - c]];
+// the wall area from the ground up to just inside the walls above, in x-z
+module tun_skirt2d(x0, x1) let(zg = zb - leg_h, n = 40)
+  polygon(concat([[x0, zg], [x1, zg]], [for (i = [n : -1 : 0]) let(x = x0 + (x1 - x0)*i/n) [x, max(zg, tun_under_z(x) + 1)]]));
+module tun_post_skirt(x0, x1, bays, closed) let(yo = tun_yo(), yb = tun_yb(), zg = zb - leg_h, yc = (tun_yo() + tun_yb())/2,
+                                                bx0 = closed ? x0 - 3 : x0) {
+  difference() {
+    union() {
+      for (y = [yo, yb - tun_t]) translate([0, y + tun_t, 0]) rotate([90, 0, 0]) linear_extrude(tun_t) tun_skirt2d(x0, x1);
+      if (closed) translate([x0, yo, zg]) cube([2*tun_t, yb - yo, tun_floor_z - zg + 0.01]);
+    }
+    for (xa = bays) translate([0, yb + 1, 0]) rotate([90, 0, 0]) linear_extrude(yb - yo + 2) polygon(tun_bay2d(xa, tun_bay_w, zg - 1, tun_bay_top));
+    // the closed end gets two narrower openings, either side of the middle rib
+    if (closed) for (ya = [yo + 14, yc + 10]) let(w = yc - 10 - (yo + 14))
+      translate([x0 - 1, 0, 0]) rotate([90, 0, 90]) linear_extrude(2*tun_t + 2) polygon(tun_bay2d(ya, w, zg - 1, tun_bay_top));
+  }
+  tun_floor_board(x0, x1, closed);
+}
+
+// tun_base "posts": under the floor, one rib down the middle (on the ground, with the same openings as the
+// outer walls, taller inside) and cross-frames every 30 mm whose undersides rise at 45 degrees from the outer
+// walls, so the walls and their posts carry the floor and the only pillars are on the post lines. The floor
+// bridges at most 27 mm between frames, and under 20 mm from a frame's tip to the rib.
+tun_rib_w = 3;
+tun_frame_pitch = 30;
+function tun_in_bay(x, bays) = len([for (xa = bays) if (x > xa - 2 && x < xa + tun_bay_w + 2) 1]) > 0;
+module tun_inner_frames(x0, x1, bays) let(zg = zb - leg_h, n = 40, yo = tun_yo(), yb = tun_yb(), yc = (tun_yo() + tun_yb())/2) {
+  // the middle rib
+  translate([0, yc + tun_rib_w/2, 0]) rotate([90, 0, 0]) linear_extrude(tun_rib_w) difference() {
+    polygon(concat([[x0, zg], [x1, zg]], [for (i = [n : -1 : 0]) let(x = x0 + (x1 - x0)*i/n) [x, max(zg, tun_under_z(x) + 0.5)]]));
+    for (xa = bays) polygon(tun_bay2d(xa, tun_bay_w, zg - 1, min(tun_under_z(xa), tun_under_z(xa + tun_bay_w)) - 10));
+  }
+  // the cross-frames: from the wall (above the outer openings, or lower where the wall is solid) up at 45 degrees
+  for (x = [x0 + tun_frame_pitch : tun_frame_pitch : x1 - 10]) let(top = tun_under_z(x - tun_rib_w/2) + 0.5,
+      zs = tun_in_bay(x, bays) ? tun_bay_top : max(zg, min(tun_bay_top, top - 55)))
+    if (top > zg + 8) translate([x - tun_rib_w/2, 0, 0]) rotate([90, 0, 90]) linear_extrude(tun_rib_w) intersection() {
+      union() for (side = [[yo + tun_t - 0.5, 1], [yb - tun_t + 0.5, -1]]) let(yw = side[0], d = side[1])
+        polygon([[yw, zs], [yw, top], [yc, top], [yc, zs + abs(yc - yw)]]);
+      translate([yo, zg]) square([yb - yo, top - zg]);
+    }
+}
+
+// floor board on the outer faces, level with the bottom of the house's walls, with a 45 degree underside
+module tun_floor_board(x0, x1, closed) let(yo = tun_yo(), yb = tun_yb(), bx0 = closed ? x0 - 3 : x0)
+  intersection() {
+    union() {
+      translate([bx0, yo - 3, zb - 7]) cube([x1 - bx0, 3.01, 10]);
+      translate([bx0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - bx0) polygon([[yo - 3, zb - 7], [yo + 0.01, zb - 10], [yo + 0.01, zb - 7]]);
+      if (closed) {
+        translate([x0 - 3, yo - 3, zb - 7]) cube([3.01, yb - yo + 3, 10]);
+        translate([0, yb, 0]) rotate([90, 0, 0]) linear_extrude(yb - yo + 3) polygon([[x0 - 3, zb - 7], [x0 + 0.01, zb - 10], [x0 + 0.01, zb - 7]]);
+      }
+    }
+    translate([0, yb + 10, 0]) rotate([90, 0, 0]) linear_extrude(yb - yo + 20) tun_skirt2d(bx0, x1);
+  }
+
+// tun_base "timber": framed like a porch, the same under the landing and the ramp. Below the floor each wall is a
+// sill on the ground, a girt just under the floor (following the ramp down like a stair stringer, with a rim board
+// on it), and one row of big X braces (about 50 degrees); posts only at the corners and at the joint between the two
+// parts. The openings under the girt are about 60 mm across, so each prints over a breakaway comb (tun_girt_combs).
+// Inside, joists under each brace crossing and each joint between bays (the floor bridges up to about 45 mm between
+// them): plates whose undersides rise at 45 degrees from the sill to a point under the middle of the floor.
+tun_sill_h = 8;
+tun_girt_d = 10;         // girt depth under the floor
+tun_brace_w = 10;
+tun_corner_w = 16;
+tun_brace_pitch = 76;    // target width of a bay of X braces (two per wall on the landing)
+function tun_sill_top() = zb - leg_h + tun_sill_h;
+function tun_girt_bot() = tun_under_z(tun_land_x1) - tun_girt_d;                         // level under the landing
+function tun_row_h() = tun_girt_bot() - tun_sill_top();
+// the openings in a wall from u0 to u1 (2D, u along the wall, z up), under a girt whose underside is gz(u)
+module tun_xbrace_cuts2d(u0, u1, ramp = false) let(zs = tun_sill_top(), h = tun_row_h(),
+                                                   span = u1 - u0, n = max(1, round(span/tun_brace_pitch)), sw = span/n, m = 30)
+  offset(r = 2) offset(delta = -2) intersection() {   // (drops slivers where the girt comes down to the sill)
+    for (k = [0 : n - 1], z0 = [zs]) let(a = u0 + k*sw) difference() {
+      translate([a, z0]) square([sw, h]);
+      for (e = [[[a, z0], [a + sw, z0 + h]], [[a, z0 + h], [a + sw, z0]]]) hull() for (q = e) translate(q) circle(d = tun_brace_w, $fn = 16);
+    }
+    if (ramp) polygon(concat([[u0 - 1, zs - 1], [u1 + 1, zs - 1]], [for (i = [m : -1 : 0]) let(x = u0 - 1 + (u1 - u0 + 2)*i/m) [x, tun_under_z(x) - tun_girt_d]]));
+  }
+// breakaway combs wherever an opening's top is the girt (flat on the landing, 30 degrees under the ramp): ribs through
+// the wall's thickness every bk_pitch, standing on the brace or sill below with snip-off tabs, tied by a spine.
+// Wall-local: u along the wall, v through its thickness t, z up. Each bay's four openings (above, below, left and
+// right of the crossing) are worked out from the two braces, b1 rising and b2 falling.
+module tun_girt_comb_local(u0, u1, t, ramp = false) let(zs = tun_sill_top(), h = tun_row_h(), G = tun_girt_bot(),
+    span = u1 - u0, n = max(1, round(span/tun_brace_pitch)), sw = span/n, ev = (tun_brace_w/2)*sqrt(1 + (h/sw)*(h/sw)) + 0.5,
+    g = function(u) ramp ? min(G, tun_under_z(u) - tun_girt_d) : G, m = 30)
+  for (k = [0 : n - 1], piece = [0 : 3]) let(a = u0 + k*sw, xm = a + sw/2,
+      b1 = function(u) zs + (u - a)*h/sw, b2 = function(u) zs + h - (u - a)*h/sw,
+      lo = function(u) piece == 0 ? max(b1(u), b2(u)) + ev : piece == 1 ? zs : piece == 2 ? b1(u) + ev : b2(u) + ev,
+      up = function(u) piece == 0 ? G : piece == 1 ? min(b1(u), b2(u)) - ev : piece == 2 ? b2(u) - ev : b1(u) - ev,
+      ua = piece == 3 ? xm : a + (k == 0 ? 1 : 0), ub = piece == 2 ? xm : a + sw - (k == n - 1 && !ramp ? 1 : 0),
+      bot = function(u) lo(u) + bk_gap, top = function(u) g(u) - bk_gap - 0.3,
+      us = [for (i = [0 : m]) ua + (ub - ua)*i/m], ok = [for (u = us) if (g(u) <= up(u) + 0.01 && top(u) - bot(u) > 1.5) u])
+    if (len(ok) > 1) {
+      for (u = [ok[0] : bk_pitch : ok[len(ok) - 1] - bk_t]) let(b = max(bot(u), bot(u + bk_t)), tp = min(top(u), top(u + bk_t)))
+        if (tp - b > 1.5) {
+          translate([u, 0.2, b]) cube([bk_t, t - 0.4, tp - b]);
+          if (bk_tabs) let(bl = min(lo(u), lo(u + bk_t))) translate([u, t/2 - 1, bl - 0.3]) cube([bk_t, 2, b - bl + 0.31]);
+        }
+      translate([0, t/2 + bk_t/2, 0]) rotate([90, 0, 0]) linear_extrude(bk_t)
+        polygon(concat([for (u = ok) [u, bot(u) + 0.01]], [for (i = [len(ok) - 1 : -1 : 0]) [ok[i], top(ok[i])]]));
+    }
+module tun_girt_combs(x0, x1, landing) let(yo = tun_yo(), yb = tun_yb()) {
+  for (yw = [yo, yb - tun_t]) translate([0, yw, 0]) tun_girt_comb_local(x0 + tun_corner_w, landing ? x1 - tun_corner_w : x1, tun_t, !landing);
+  if (landing) multmatrix([[0, 1, 0, x0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]) tun_girt_comb_local(yo + tun_corner_w, yb - tun_corner_w, 2*tun_t);
+}
+
+// the rim board on the girt, 3 mm proud with a 45 degree underside, following the floor from x0 to x1
+module tun_rim_board(x0, x1, closed) let(yo = tun_yo(), yb = tun_yb(), zg = zb - leg_h, m = 24,
+                                         prof = function(zl) [[yo - 3, zl + 3], [yo + 0.01, zl], [yo + 0.01, zl + 10], [yo - 3, zl + 10]])
+  intersection() {
+    union() {
+      for (i = [0 : m - 1]) let(xa = x0 - (closed ? 3 : 0) + (x1 - x0 + (closed ? 3 : 0))*i/m, xb = xa + (x1 - x0 + (closed ? 3 : 0))/m) hull()
+        for (x = [xa, xb]) translate([x, 0, 0]) rotate([90, 0, 90]) linear_extrude(0.01) polygon(prof(tun_under_z(max(x, x0)) - tun_girt_d - 0.5));
+      if (closed) let(zl = tun_under_z(x0) - tun_girt_d - 0.5) {
+        translate([x0 - 3, yo - 3, zl + 3]) cube([3.01, yb - yo + 3, 7]);
+        translate([0, yb, 0]) rotate([90, 0, 0]) linear_extrude(yb - yo + 3) polygon([[x0 - 3, zl + 3], [x0 + 0.01, zl], [x0 + 0.01, zl + 3]]);
+      }
+    }
+    translate([x0 - 5, yo - 5, zg + 6]) cube([x1 - x0 + 10, yb - yo + 10, 500]);
+  }
+// the walls below the floor, from x0 to x1, with a corner post at x0 (and at x1 on the landing) and a closed end on the landing
+module tun_timber_walls(x0, x1, landing) let(yo = tun_yo(), yb = tun_yb(), zg = zb - leg_h) {
+  difference() {
+    union() {
+      for (y = [yo, yb - tun_t]) translate([0, y + tun_t, 0]) rotate([90, 0, 0]) linear_extrude(tun_t) tun_skirt2d(x0, x1);
+      if (landing) translate([x0, yo, zg]) cube([2*tun_t, yb - yo, tun_floor_z - zg + 0.01]);
+    }
+    translate([0, yb + 1, 0]) rotate([90, 0, 0]) linear_extrude(yb - yo + 2)
+      tun_xbrace_cuts2d(x0 + tun_corner_w, landing ? x1 - tun_corner_w : x1, !landing);
+    if (landing) translate([x0 - 1, 0, 0]) rotate([90, 0, 90]) linear_extrude(2*tun_t + 2) tun_xbrace_cuts2d(yo + tun_corner_w, yb - tun_corner_w);
+  }
+  tun_rim_board(x0, landing ? x1 : x1, landing);
+}
+// a joist: the floor's underside down to the ground, less a 45 degree triangle that rises from the sill (or the ground)
+module tun_joist(x) let(yo = tun_yo(), yb = tun_yb(), zg = zb - leg_h, yc = (tun_yo() + tun_yb())/2,
+                        top = tun_under_z(x - tun_beam_t/2) + 0.5, a = tun_joist_apex(x))
+  if (top > zg + 8) translate([x - tun_beam_t/2, 0, 0]) rotate([90, 0, 90]) linear_extrude(tun_beam_t) tun_timber2d() difference() {
+    translate([yo + tun_t - 0.5, zg]) square([yb - yo - 2*tun_t + 1, top - zg]);
+    polygon([[yc - (a - zg + 1), zg - 1], [yc + (a - zg + 1), zg - 1], [yc, a]]);
+  }
+// timber look for the joists and stringers: the region a member fills becomes a frame of beams tun_beam_w wide round its
+// edge (a beam under the floor, braces along the 45 degree edges, a post at a wall), braced inside by 45 degree X braces
+// every tun_lattice mm, so the beam under the floor bridges under 30 mm between them
+tun_beam_w = 8;
+tun_beam_t = 6;          // thickness of the joists and stringers
+tun_lattice = 40;
+module tun_lattice2d() for (k = [-40 : 40], r = [45, -45]) translate([0, k*tun_lattice]) rotate(r) square([3000, tun_beam_w], center = true);
+module tun_timber2d() difference() {
+  children();
+  difference() { offset(delta = -tun_beam_w) children(); tun_lattice2d(); }
+}
+// the joist's apex (the top of the opening under it, in the middle) sits low enough for the stringers' arches
+function tun_joist_apex(x) = tun_under_z(x) - 32;
+// the joist's underside at y (it rises at 45 degrees from the walls to the apex)
+function tun_joist_edge(x, y) = tun_joist_apex(x) - abs(y - (tun_yo() + tun_yb())/2);
+tun_joist_skip = [3, 5, 6, 8];   // joists left out, counted from the landing's closed end; the stringers carry the floor across
+// stringers: three along the floor (middle and 40 mm each side), between the joists (and the landing's closed end),
+// whose undersides rise at 45 degrees from each support to a flat of at most 30 mm, 6 mm under the floor; the floor
+// bridges at most 40 mm across between them. supports: [[x, z or undef for a joist]], from x0 to x1
+tun_stringer_dy = [-40, 0, 40];
+module tun_stringers(sup, x0, x1) let(zg = zb - leg_h, yc = (tun_yo() + tun_yb())/2, m = 40, fl = function(x) tun_under_z(x),
+    spring = function(s, y, L) let(e = is_undef(s[1]) ? max(zg, tun_joist_edge(s[0], y)) : s[1])
+      L == undef ? e : max(e, fl(s[0]) - 6 - max(0, (L - 30)/2)))
+  for (dy = tun_stringer_dy) let(y = yc + dy)
+    translate([0, y + tun_beam_t/2, 0]) rotate([90, 0, 0]) linear_extrude(tun_beam_t) {
+      // spans between two supports
+      for (i = [0 : len(sup) - 2]) let(A = sup[i], B = sup[i + 1], L = B[0] - A[0], za = spring(A, y, L), zb2 = spring(B, y, L))
+        tun_timber2d() polygon(concat([for (j = [0 : m]) let(x = A[0] + L*j/m) [x, fl(x) + 0.5]],
+                       [for (j = [m : -1 : 0]) let(x = A[0] + L*j/m) [x, max(zg, min(za + (x - A[0]), zb2 + (B[0] - x), fl(x) - 6))]]));
+      // free ends: from the first support back to x0 and from the last on to x1
+      for (e = [[sup[0], x0], [sup[len(sup) - 1], x1]]) let(S = e[0], xe = e[1], zs = spring(S, y, undef), L = xe - S[0]) if (abs(L) > 1)
+        tun_timber2d() polygon(concat([for (j = [0 : m]) let(x = S[0] + L*j/m) [x, fl(x) + 0.5]],
+                       [for (j = [m : -1 : 0]) let(x = S[0] + L*j/m) [x, max(zg, min(zs + abs(x - S[0]), fl(x) - 6))]]));
+    }
+// joists line up with the braces: under each crossing and each joint between bays, plus one in the corner post at the
+// joint between the landing and the ramp (the landing's closed end does that job at its other end)
+function tun_bay_xs(u0, u1) = let(span = u1 - u0, n = max(1, round(span/tun_brace_pitch)), sw = span/n) [for (i = [1 : 2*n - 1]) u0 + i*sw/2];
+function tun_joist_all() = concat(tun_joist_xs0(tun_end, tun_land_x1, true),
+  [for (x = tun_joist_xs0(tun_land_x1, tun_ramp_end, false)) if (tun_under_z(x) > zb - leg_h + 8) x]);
+function tun_joist_kept() = [for (i = [0 : len(tun_joist_all()) - 1]) if (len(search(i + 1, tun_joist_skip)) == 0) tun_joist_all()[i]];
+function tun_joist_xs(x0, x1, landing) = [for (x = tun_joist_kept()) if (x > x0 && x < x1) x];
+function tun_joist_xs0(x0, x1, landing) = landing
+  ? concat(tun_bay_xs(x0 + tun_corner_w, x1 - tun_corner_w), [x1 - tun_corner_w/2])
+  : concat([x0 + tun_corner_w/2], tun_bay_xs(x0 + tun_corner_w, x1));
+
+// tun_base "deck": framed like a timber deck, every member carrying load. The floor sits on joists across the tunnel,
+// the joists on beams round the landing's edge (the back beam is the ledger, bolted to the house through the door
+// bolts), the beams on four corner posts with flared feet, and knee braces at each post's head stop the frame racking
+// both ways. The floor plate itself keeps the frame square in plan. The ramp is a stair: two stringers under its walls,
+// hung from the landing at the top (the splice plates) and bearing on the ground at the foot, with cleats across.
+// The undersides need breakaway combs to print.
+tun_dk_beam = [10, 20];      // beams: width, depth under the floor
+tun_dk_post = 16;
+tun_dk_foot = 40;
+tun_dk_brace = 10;
+tun_dk_brace_l = 40;         // knee brace reach, along the beam and down the post
+tun_dk_joist = [6, 20];      // as deep as the beams: 20 kg mid-span on one joist is about 18 MPa (STRUCTURAL.md section 9)
+tun_dk_joists = [-40, 0, 40];
+tun_dk_stringer = [10, 25];
+tun_dk_cleat = [6, 20];
+tun_dk_cleat_pitch = 45;
+// a member along x, of width w from y = ya, d deep under the floor (to the ground at the most)
+module tun_dk_along_x(x0, x1, ya, w, d) let(zg = zb - leg_h, m = 40) translate([0, ya + w, 0]) rotate([90, 0, 0]) linear_extrude(w)
+  polygon(concat([for (i = [0 : m]) let(x = x0 + (x1 - x0)*i/m) [x, tun_under_z(x) + 0.5]],
+                 [for (i = [m : -1 : 0]) let(x = x0 + (x1 - x0)*i/m) [x, max(zg, tun_under_z(x) - d)]]));
+// a member across the tunnel at x (width w along x), d deep, from y = ya to y = yz
+module tun_dk_across(x, w, d, ya, yz) let(zl = min(tun_under_z(x), tun_under_z(x + w)), zh = max(tun_under_z(x), tun_under_z(x + w)))
+  translate([x, ya, max(zb - leg_h, zl - d)]) cube([w, yz - ya, zh + 0.5 - max(zb - leg_h, zl - d)]);
+// a 45 degree knee brace in a vertical plane, from a post's face at u = uf (s: +1 or -1 towards the beam) up to the beam's
+// underside zbb, tun_dk_brace square; 2D in (u, z), extruded later through the beam's width
+module tun_dk_brace2d(uf, s, zbb) let(L = tun_dk_brace_l, b = tun_dk_brace*sqrt(2))
+  polygon([[uf - s*1, zbb - L - b], [uf - s*1, zbb - L], [uf + s*L, zbb + 1], [uf + s*(L + b), zbb + 1]]);
+module tun_deck_landing(x0, x1) let(yo = tun_yo(), yb = tun_yb(), zg = zb - leg_h, B = tun_dk_beam, P = tun_dk_post, F = tun_dk_foot,
+                                    zbb = function(x) tun_under_z(x) - B[1]) {
+  // beams round the edge: front, back (the ledger), the closed end and the header at the joint
+  for (ya = [yo, yb - B[0]]) tun_dk_along_x(x0, x1, ya, B[0], B[1]);
+  for (xa = [x0, x1 - B[0]]) tun_dk_across(xa, B[0], B[1], yo, yb);
+  // joists
+  for (x = tun_dk_joists) tun_dk_across(x - tun_dk_joist[0]/2, tun_dk_joist[0], tun_dk_joist[1], yo + B[0] - 0.5, yb - B[0] + 0.5);
+  // corner posts with flared feet, each with two knee braces
+  for (px = [x0, x1 - P], py = [yo, yb - P]) let(sx = px == x0 ? 1 : -1, sy = py == yo ? 1 : -1, z1 = min(zbb(px), zbb(px + P))) {
+    translate([px, py, zg]) cube([P, P, z1 - zg + 1]);
+    intersection() {
+      hull() {
+        translate([px, py, zg + 12]) cube([P, P, 1]);
+        translate([px + P/2 - F/2, py + P/2 - F/2, zg]) cube([F, F, 2]);
+      }
+      translate([x0 - 50, yo - 50, zg]) cube([x1 - x0 + 50, yb - yo + 100, 50]);   // nothing past the joint, where the ramp starts
+    }
+    // along the long beam, in its width
+    translate([0, (sy > 0 ? yo : yb - B[0]) + B[0], 0]) rotate([90, 0, 0]) linear_extrude(B[0])
+      tun_dk_brace2d(sx > 0 ? px + P : px, sx, zbb(px + P/2 + sx*(P/2 + tun_dk_brace_l)));
+    // along the short beam, in its width
+    translate([sx > 0 ? x0 : x1 - B[0], 0, 0]) rotate([90, 0, 90]) linear_extrude(B[0])
+      tun_dk_brace2d(sy > 0 ? py + P : py, sy, zbb(sx > 0 ? x0 : x1));
+  }
+}
+module tun_deck_ramp(x0, x1) let(yo = tun_yo(), yb = tun_yb(), zg = zb - leg_h, S = tun_dk_stringer, C = tun_dk_cleat) {
+  for (ya = [yo, yb - S[0]]) tun_dk_along_x(x0, x1, ya, S[0], S[1]);
+  for (x = [x0 : tun_dk_cleat_pitch : x1]) if (tun_under_z(x + C[0]) - C[1] > zg + 2)
+    tun_dk_across(x, C[0], C[1], yo + S[0] - 0.5, yb - S[0] + 0.5);
+}
+
+// The deck's supports are printed trees (2026-11-29), built from tips: [x, y, top, head]. Each tip ends bk_gap under
+// the surface it holds: on a 4 x 4 mm pad (head 0), or on a 45 degree wedge 36 mm wide across the ramp (head 1)
+// whose neighbours join into a rail, so a broad floor rests on lines rather than points. Tips come in groups; a
+// group's branches meet at a fork below them, and the forks of the groups near a trunk meet at the trunk's head.
+// Every branch rises at 45 degrees or steeper. A group too low for its trunk stands on its own stem, and a tip
+// too low for a fork stands on its own twig.
+bk_head = 18;          // depth of a tip's wedge head (its half-width, at 45 degrees)
+bk_trunk_d = 7;
+bk_limb_d = 4;
+bk_twig_d = 3;
+function bk_drop(t) = len(t) > 3 && t[3] == 1 ? bk_head : 1;        // from a tip's top to where its branch arrives
+function bk_xy(p) = [p[0], p[1]];
+function bk_centre(g) = [for (k = [0, 1]) [for (t = g) t[k]]*[for (t = g) 1]/len(g)];
+function bk_fork(g) = let(c = bk_centre(g)) min([for (t = g) t[2] - bk_drop(t) - norm(bk_xy(t) - c)]) - 2;
+function bk_reach(g, T) = bk_fork(g) - norm(bk_centre(g) - T) - 2;
+function bk_nearest(g, trunks) = let(d = [for (T = trunks) norm(bk_centre(g) - T)]) search(min(d), d)[0];
+module bk_strut(a, b, d1, d2) hull() { translate(a) sphere(d = d1, $fn = 12); translate(b) sphere(d = d2, $fn = 12); }
+module bk_stem(xy, z, d) let(zg = zb - leg_h) {   // from the bed, with a flared foot
+  translate([xy[0], xy[1], zg]) cylinder(d1 = 2.4*d, d2 = d, h = min(1.2*d, z - zg), $fn = 16);
+  translate([xy[0], xy[1], zg]) cylinder(d = d, h = z - zg, $fn = 12);
+}
+module bk_tip(t, ya, yz) let(zb2 = t[2] - bk_drop(t)) {
+  if (bk_drop(t) == 1) translate([t[0] - 2, t[1] - 2, t[2] - 1]) cube([4, 4, 1]);
+  else intersection() {
+    translate([t[0] - bk_t/2, 0, 0]) rotate([90, 0, 90]) linear_extrude(bk_t)
+      polygon([[t[1] - bk_head, t[2]], [t[1] + bk_head, t[2]], [t[1], zb2]]);
+    translate([t[0] - 5, ya, max(zb2 - 1, zb - leg_h)]) cube([10, yz - ya, bk_head + 2]);   // (a low head stands on the bed)
+  }
+}
+module bk_fan(g, ya, yz) let(c = bk_centre(g), f = bk_fork(g))
+  for (t = g) { bk_strut([c[0], c[1], f], [t[0], t[1], t[2] - bk_drop(t) - bk_twig_d/2 + 0.8], bk_limb_d, bk_twig_d); bk_tip(t, ya, yz); }   // (the branch's rounded end stays inside the tip)
+// trunks: [[x, y]]; groups: lists of tips; tips' wedge heads are clipped to ya..yz across the tunnel
+module bk_forest(trunks, groups, ya, yz) let(zg = zb - leg_h) {
+  for (k = [0 : len(trunks) - 1]) let(T = trunks[k],
+      gs = [for (g = groups) if (bk_nearest(g, trunks) == k && bk_reach(g, T) >= zg + 5) g]) if (len(gs) > 0) let(zT = min([for (g = gs) bk_reach(g, T)])) {
+    bk_stem(T, zT, bk_trunk_d);
+    for (g = gs) let(c = bk_centre(g)) { bk_strut([T[0], T[1], zT], [c[0], c[1], bk_fork(g)], bk_trunk_d, bk_limb_d); bk_fan(g, ya, yz); }
+  }
+  for (g = groups) if (bk_reach(g, trunks[bk_nearest(g, trunks)]) < zg + 5) {
+    if (bk_fork(g) >= zg + 5) { bk_stem(bk_centre(g), bk_fork(g), bk_limb_d); bk_fan(g, ya, yz); }
+    else for (t = g) { if (t[2] - bk_drop(t) > zg + 1) bk_stem(bk_xy(t), t[2] - bk_drop(t) + 0.5, bk_twig_d); bk_tip(t, ya, yz); }
+  }
+}
+// the landing: one tree from the middle, two limbs under each joist, three tips on each, about 25 mm apart
+module tun_deck_landing_combs(x0, x1) let(yo = tun_yo(), yb = tun_yb(), yc = (tun_yo() + tun_yb())/2, J = tun_dk_joist,
+    jt = function(x) min(tun_under_z(x - J[0]/2), tun_under_z(x + J[0]/2)) - J[1] - bk_gap)
+  bk_forest([[0, yc]], [for (x = tun_dk_joists, sd = [-1, 1]) [for (dy = [8, 33, 58]) [x, yc + sd*dy, jt(x)]]], yo, yb);
+// the ramp: a row of tips at each cleat and halfway between them; the halfway rows carry wedge heads under the
+// floor, the cleat rows hold the cleats, and the stringers get a tip in every row
+module tun_deck_ramp_combs(x0, x1) let(yo = tun_yo(), yb = tun_yb(), yc = (tun_yo() + tun_yb())/2, zg = zb - leg_h,
+    S = tun_dk_stringer, C = tun_dk_cleat, P = tun_dk_cleat_pitch,
+    rows = [for (k = [0 : 20]) let(x = x0 + C[0]/2 + k*P/2) if (x < x1 && tun_under_z(x + 2) > zg + 8) [x, k % 2 == 0]],
+    groups = concat(
+      [for (r = rows, side = [[0, 36, 64], [-36, -64]]) let(x = r[0], top = r[1] ? tun_under_z(x + C[0]/2) - C[1] - bk_gap : tun_under_z(x + 2) - bk_gap)
+        if (top > zg + 4) [for (dy = side) [x, yc + dy, top, r[1] ? 0 : 1]]],
+      [for (r = rows, y = [yo + S[0]/2, yb - S[0]/2]) let(x = r[0], top = tun_under_z(x + 2) - S[1] - bk_gap) if (top > zg + 4) [[x, y, top]]]))
+  bk_forest([[x0 + 25, yc], [x0 + 95, yc]], groups, yo + S[0] + bk_side, yb - S[0] - bk_side);
+
 module tunnel_landing_world() scale([entry_sx, 1, 1]) {
   yb = tun_yb(); yo = tun_yo(); zf = tun_floor_z; x0 = tun_end; x1 = tun_land_x1; L = x1 - x0;
   difference() {
@@ -1037,13 +1349,16 @@ module tunnel_landing_world() scale([entry_sx, 1, 1]) {
           translate([x0, yo, zf]) cube([2*tun_t, yb - yo, 200]);                      // closed end
           intersection() {
             translate([0, -hy - 0.01, door_z]) rotate([90, 0, 0]) cylinder(r1 = R_out, r2 = R_out - relief, h = relief + 0.01, $fn = 120);   // 45 degree rim: no ledge at its bottom
-            translate([x0, -hy - 10, zf - 40]) cube([L, 20, 340]);
+            translate([x0, -hy - 10, zf - (tun_base == "deck" ? tun_dk_beam[1] + 2.4 : 40)]) cube([L, 20, 340]);   // (on the deck, no lower than the back beam)
           }
         }
         tun_plane() translate([-1000, -1000, -1000]) cube([2000, 2000, 1000]);
       }
-      tun_slope_belly(x0, x1, tan(tun_land_tilt));
-      tun_keel(x0 + 2, x1 - 2);
+      if (tun_base == "keel") { tun_slope_belly(x0, x1, tan(tun_land_tilt)); tun_keel(x0 + 2, x1 - 2); }
+      if (tun_base == "posts") { tun_post_skirt(x0, x1, tun_land_bays, true); tun_inner_frames(x0, x1, tun_land_bays); }
+      if (tun_base == "deck") tun_deck_landing(x0, x1);
+      if (tun_base == "timber") { tun_timber_walls(x0, x1, true); for (x = tun_joist_xs(x0, x1, true)) tun_joist(x);
+        tun_stringers(concat([[x0 + 2*tun_t, tun_girt_bot()]], [for (x = tun_joist_xs(x0, x1, true)) [x]]), x0 + 2*tun_t, x1); }
       for (t = tun_tabs) if (t[0] < 0) hull() {
         tun_plane() translate([t[0] - 7, t[1] < -tun_wi/2 ? t[1] - 10.5 : t[1] - 7, -6]) cube([14, t[1] < -tun_wi/2 ? 17.5 : 16, 6 - 0.01]);
         tun_plane() translate([t[0] - 7, t[1] < -tun_wi/2 ? t[1] - 11.5 : t[1] + 7, -26]) cube([14, t[1] < -tun_wi/2 ? 3.5 : 2, 1]);
@@ -1063,7 +1378,7 @@ module tunnel_landing_world() scale([entry_sx, 1, 1]) {
     if (tun_windows) for (xc = tun_land_windows) tun_window_cut(xc, zf + tun_floor_t + 59, 70);
     if (tun_siding) intersection() {
       tun_siding_cuts(x0, x1);
-      translate([x0 - 1, yo - 1, zf + tun_floor_t]) cube([L + 2, 3, 300]);
+      translate([x0 - 1, yo - 1, tun_base == "posts" ? zb + 3 : zf + tun_floor_t]) cube([L + 2, 3, 400]);
     }
   }
   if (tun_siding && tun_windows) for (xc = tun_land_windows) tun_window_trim(xc, zf + tun_floor_t + 59, 70);
@@ -1076,7 +1391,10 @@ module tunnel_ramp_world() scale([entry_sx, 1, 1]) {
       intersection() {
         union() {
           tun_ramp_floor(x0, x1, yo, yb);
-          tun_ramp_belly(x0, x1);
+          if (tun_base == "keel") tun_ramp_belly(x0, x1);
+          else if (tun_base == "posts") tun_inner_frames(x0, x1, tun_ramp_bays);
+          else if (tun_base == "deck") tun_deck_ramp(x0, x1);
+          else { for (x = tun_joist_xs(x0, x1, false)) tun_joist(x); tun_stringers([for (x = tun_joist_xs(x0, x1, false)) [x]], x0, x1); }
           // walls from the walking surface's underside up
           intersection() {
             union() {
@@ -1097,6 +1415,8 @@ module tunnel_ramp_world() scale([entry_sx, 1, 1]) {
           intersection() { translate([tun_run, -1000, -1000]) cube([1000, 2000, 2000]); tun_ramp_plane() translate([-1000, -1000, -1000]) cube([2000, 2000, 1000]); }
         }
       }
+      if (tun_base == "posts") tun_post_skirt(x0, x1, tun_ramp_bays, false);
+      if (tun_base == "timber") tun_timber_walls(x0, x1, false);
       // splice plates that slide inside the landing section's walls
       // (each tongue is joined to its ramp wall over x0..x0 + 15, and its free end has a 45 degree underside)
       for (y = [yb - 2*tun_t - 0.3, yo + tun_t + 0.3]) let(z0 = tun_floor_z + tun_floor_t + 4, z1 = tun_floor_z + tun_floor_t + 110) {
@@ -1122,7 +1442,8 @@ module tunnel_ramp_world() scale([entry_sx, 1, 1]) {
     for (t = tun_ramp_tabs) tun_ramp_plane() translate([t[0], t[1], -16]) cylinder(d = pilot, h = 17, $fn = 16);
     if (tun_siding) intersection() {
       tun_siding_cuts(x0, x1);
-      translate([0, yb, 0]) rotate([90, 0, 0]) linear_extrude(yb - yo + 1) polygon(concat([[x1, 400], [x0, 400]], [for (i = [0 : 20]) let(x = x0 + (x1 - x0)*i/20) [x, tun_walk_z(x) + 2]]));
+      translate([0, yb, 0]) rotate([90, 0, 0]) linear_extrude(yb - yo + 1) polygon(concat([[x1, 400], [x0, 400]], [for (i = [0 : 20]) let(x = x0 + (x1 - x0)*i/20)
+        [x, tun_base == "posts" ? zb + 3 : tun_walk_z(x) + 2]]));
     }
     if (tun_windows) for (w = tun_ramp_windows) tun_window_cut(w[0], w[1], 70);
     // drains where water collects at the mouth
@@ -1502,12 +1823,16 @@ module print_part(p) {
   if (p == "tunnel_body") translate([entry_sx > 0 ? -tun_end : tun_run, -tun_yo(), -(tun_ground ? zb - leg_h : tun_floor_z)]) {
     tunnel_body_world();
     if (print_supports && !tun_ground) tun_lintel_comb(function(x) tun_floor_z + tun_floor_t);
-    if (print_supports && tun_ground) scale([entry_sx, 1, 1]) tun_outriggers();
+    if (print_supports && tun_ground && tun_base == "keel") scale([entry_sx, 1, 1]) tun_outriggers();
+    if (print_supports && tun_ground && tun_base == "timber") scale([entry_sx, 1, 1]) tun_girt_combs(tun_end, tun_land_x1, true);
+    if (print_supports && tun_ground && tun_base == "deck") scale([entry_sx, 1, 1]) tun_deck_landing_combs(tun_end, tun_land_x1);
   }
   if (p == "tunnel_roof") translate([entry_sx > 0 ? -(tun_end - 2) : tun_run + 14, tun_wi + 2*tun_t + 20, 0]) scale([entry_sx, 1, 1]) tunnel_roof_local();
   if (p == "tunnel_ramp") translate([-(tun_land_x1 - 15), -tun_yo(), -(zb - leg_h)]) {
     tunnel_ramp_world();
     if (print_supports) tun_lintel_comb(function(x) tun_walk_z(x));
+    if (print_supports && tun_base == "timber") scale([entry_sx, 1, 1]) tun_girt_combs(tun_land_x1, tun_ramp_end, false);
+    if (print_supports && tun_base == "deck") scale([entry_sx, 1, 1]) tun_deck_ramp_combs(tun_land_x1, tun_ramp_end);
   }
   if (p == "tunnel_ramp_roof") translate([0, tun_wi + 2*tun_t + 20, 0]) tunnel_ramp_roof_local();
   if (p == "door_inner_ring") door_inner_ring();
@@ -1629,7 +1954,24 @@ module layout() {
   plate(2, 2) color(c_trim) translate([162, 6, 0]) rail_print("tree_plate");
 }
 
+// preview only: the front half of the house on legs with the entrance tunnel (the whole assembly with the tunnel
+// is past what OpenSCAD 2021's preview can draw)
+module tunnel_view() {
+  for (sx = [-1, 1]) {
+    color(c_wall) corner(sx, -1);
+    color(c_roof) roof_panel(sx, -1);
+    color(c_leg) translate([sx*leg_xy[0], -leg_xy[1], zb - leg_h]) leg();
+  }
+  color(c_trim) { tunnel_body_world(); if (tun_ground) tunnel_ramp_world(); }
+  color(c_roof) { tunnel_roof_world(); if (tun_ground) tunnel_ramp_roof_world(); }
+  if (tun_windows) color("#BFE3F0", pane_alpha) scale([entry_sx, 1, 1])
+    for (w = tun_ground ? concat([for (x = tun_land_windows) [x, door_sill + tun_floor_t + 59]], tun_ramp_windows)
+                        : [[-30, door_sill + tun_floor_t + 59], [70, door_sill + tun_floor_t + 59]])
+      translate([w[0] - 39, tun_yo() + tun_t - 2.1, w[1] - 44]) cube([78, 2, 88]);
+}
+
 if (part == "assembly") assembly();
+else if (part == "tunnel_view") tunnel_view();
 else if (part == "exploded") assembly(1);
 else if (part == "layout") layout();
 else print_part(part);

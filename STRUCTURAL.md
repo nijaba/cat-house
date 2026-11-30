@@ -163,7 +163,7 @@ paw of r₀ ≈ 15 mm.
 
 ## 8. On legs: ramp tunnel and wide feet
 
-Added 2026-11-25.
+Added 2026-11-25. The tunnel's V-belly and keel are replaced by the deck frame in section 9 (2026-11-29).
 
 - **Ramp tunnel.** It touches the ground at three places: the two keel legs under the landing, and the
   ramp's V-belly where it reaches the ground. It is bolted to the door, so the door bolts carry little.
@@ -176,6 +176,36 @@ Added 2026-11-25.
 - **Wide feet.** The house (about 5 kg), a 20 kg design load and the tunnel's share come to about 260 N
   over 5 legs, about 52 N per leg. On an 84 mm foot (5 540 mm²) that's under 10 kPa. Loose dry sand
   carries about 50 kPa or more, so the feet won't sink. The old 28 mm foot pressed about 85 kPa. ✅
+
+## 9. On legs: the tunnel's deck frame
+
+Added 2026-11-29. It replaces the V-belly and keel in section 8 (still there as `tun_base = "keel"`). The wide
+feet in section 8 are unchanged.
+
+The load path is floor → joists → beams → corner posts → ground, like a timber deck. The back beam sits
+against the house and is held by the door bolts, so the house takes some of the back edge. The checks below
+ignore that, and use the 20 kg design load from a landing on one spot.
+
+- **Floor.** 6 mm, spanning about 37 mm between joists. ✅
+- **Joists.** 6 × 20 mm, spanning 146 mm between the front and back beams. With 20 kg at mid-span on one
+  joist, M = 196 N × 146 mm / 4 ≈ 7.2 N·m and the section modulus is 400 mm³, so the stress is about
+  18 MPa. That's below printed ASA's 30–40 MPa along the layers, which is the way these are loaded since they
+  print upright. In practice the floor spreads a point load over two or three joists. ✅
+  (At 6 × 16 mm it came to 28 MPa, too close, so the joists match the beams' depth.)
+- **Beams.** 10 × 20 mm. The knee braces leave about 70 mm of free span: 20 kg in the middle of it is about
+  5 MPa. ✅
+- **Corner posts.** 16 × 16 mm, about 90 mm from the foot to the braces. Taken as a free-standing post, it
+  buckles at about 3 kN, against 196 N. ✅
+- **Knee braces.** 10 × 10 mm at 45°, one each way at every post head, so the frame can't rack along the
+  tunnel or across it. The floor plate keeps it square in plan. ✅
+- **Feet.** 40 × 40 mm (1 600 mm²): 20 kg on one foot is about 120 kPa for the moment of a landing, the same
+  as the keel's feet. A cat standing still presses far less. ✅
+- **Ramp stringers.** 10 × 25 mm, spanning about 166 mm along the slope from the landing to where they reach
+  the ground. 20 kg in the middle, all on one stringer, is about 8 MPa. ✅
+- **Ramp cleats.** 6 × 20 mm every 45 mm, spanning 146 mm between the stringers: about 18 MPa, as for the
+  joists. ✅
+- **Top of the ramp.** The stringers hang from the landing through the splice plates' four M4 bolts in
+  double shear. ✅
 
 ## Proof test before first use
 

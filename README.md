@@ -156,7 +156,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 
 | Build | STL | Qty | Size | Orientation and notes |
 |---|---|---|---|---|
-| On legs | `tunnel_body` | 1 | 180 × 164 × 291 | the landing; keel legs down |
+| On legs | `tunnel_body` | 1 | 192 × 182 × 291 | the landing, with its deck frame and joist combs; feet down |
 | | `tunnel_ramp` | 1 | 225 × 163 × 263 | the ramp; ramp foot down |
 | | `tunnel_roof` | 1 | 256 × 176 × 16 | shingles up |
 | | `tunnel_ramp_roof` | 1 | 173 × 176 × 9 | shingles up |
@@ -181,7 +181,7 @@ halves them.
 | Fence mount + landing ledge | 4.6 kg | ≈ 154 h | **5 spools** (6 to be safe) |
 | Tree mount + landing ledge | 5.2 kg | ≈ 175 h | **6 spools** |
 | Printed support brackets (optional, 2; 6 walls, 40 % infill) | +0.51 kg | +≈ 21 h | add 1 spool |
-| Entrance tunnel on legs (landing, ramp and both roofs, less the door surround) | +1.24 kg | +≈ 45 h | add 2 spools |
+| Entrance tunnel on legs (landing, ramp and both roofs, less the door surround) | +1.11 kg | +≈ 43 h | add 2 spools |
 | Entrance tunnel, mounted (body and roof, less the door surround) | +0.47 kg | +≈ 14 h | add 1 spool (the wall layout's longer landing adds 40 g) |
 
 Splitting the colours the way the renders show takes more spools, because each colour has its own leftover:
@@ -218,9 +218,9 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
 - Nozzle 260 °C, bed 100 °C, door closed, chamber heating on. Keep the cooling fan low (10–30 %) except on
   bridges.
 - 5 mm outer brim on every part, because ASA warps. **Brim rule:** a part taller than 100 mm whose first
-  layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm. That's the on-legs
-  landing (291 mm tall on 12 %: two pads, the keel and the outriggers' feet) and the ridge caps (272 mm on 8 %)
-  at 10 mm, and the ramp (263 mm on 38 %) at 8 mm. The legs keep 6 mm. The project files set these on the
+  layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm. That's the ridge caps
+  (272 mm on 8 %) at 10 mm, and the on-legs tunnel's landing (291 mm on 19 %: four feet and the combs) and
+  ramp (263 mm on 20 %) at 8 mm. The legs keep 6 mm. The project files set these on the
   parts themselves (`BRIM` in `tools/fix_3mf.py`).
 - **Cooling filter on** (printer settings). ASA gives off styrene, so keep the door closed and let the
   printer filter the air. On the H2D this printer setting is the one that counts; the filament's "air
@@ -230,7 +230,7 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
   - thin combs under the corner modules' window heads (70 mm), the escape-hatch top (98 mm) and the half
     door top on each front corner (35 mm, free at the seam);
   - a comb under the entrance tunnel's lintel (80 mm), on the ramp and on the mounted tunnel bodies;
-  - outriggers that steady the on-legs landing, which stands on its narrow keel;
+  - printed support trees from the bed under the on-legs tunnel's joists and its ramp;
   - small lattices under the ridge caps' hinge knuckles and stop ears.
   Each stops one 0.30 mm layer short of the surface it holds and 1 mm from the sides, so it doesn't fuse, and
   stands on small tabs. After printing, snip the tabs with flush cutters and lift or twist the comb out. Bambu
@@ -307,7 +307,7 @@ into the parts (see Material and print settings), so leave supports off. The gen
 | 1b | `cat_cottage_H2D_test_breakaway.3mf`: a 70 mm head on a built-in comb, to check the supports snap off cleanly | grey | 1 | 16 g | ≈ 35 min |
 | 2 | `cat_cottage_H2D_on_legs_walls.3mf`: 4 corner modules, **3 walls**, with built-in combs under the window heads, the hatch top and the door top | grey | 4 | 2.62 kg | ≈ 46 h |
 | 3 | `cat_cottage_H2D_on_legs_tunnel_roof.3mf`: 4 roof panels, then both tunnel roofs | white | 6 | 2.01 kg | ≈ 36 h |
-| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing (with outriggers, 10 mm brim) and ramp extension (comb under the lintel, 8 mm brim) | green | 2 | 1.36 kg | ≈ 24.5 h |
+| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing (deck frame on four posts, a support tree under the joists) and ramp extension (on stringers, trees under its floor and a comb under the lintel), 8 mm brim each | green | 2 | 1.23 kg | ≈ 22.6 h |
 | 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles and a 10 mm brim | green | 1 | 0.22 kg | ≈ 5.2 h |
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 3), latch buttons, window retainers, inner door ring | green | 3 | 0.49 kg | ≈ 8.8 h |
@@ -318,19 +318,17 @@ into the parts (see Material and print settings), so leave supports off. The gen
 |---|---|---|---|
 | White: roof, tunnel roofs, test pieces | 2.1 kg | 4 | ≈ 1.9 kg |
 | Grey: 4 corner modules, breakaway test | 2.65 kg | 3 | ≈ 0.35 kg |
-| Green: trim and tunnel | 2.25 kg | 3 | ≈ 0.75 kg |
+| Green: trim and tunnel | 2.12 kg | 3 | ≈ 0.88 kg |
 
-In all: about 7.0 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 137 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
+In all: about 6.9 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 135 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
 lines that's a 1.9 mm shell each side, slightly more than the 4 × 0.42 mm the strength checks assumed, and
 it keeps the grey within 3 spools. The other parts keep 4 walls.
 
 - Print the front-left corner first, and check it for warping and for the fit of its seam flanges before
   printing the other three.
 - After each corner, snip the combs' tabs with flush cutters and twist the combs out (window, hatch, door).
-- The landing prints standing on its keel, two 40 mm pads under a body 164 mm wide and 290 mm tall, so it has
-  breakaway outriggers: triangular ribs that stand on the bed 25 mm outside each wall and climb the belly's 45°
-  faces (three on the outer side, two on the house side, clear of the round boss). Unlike the combs they're
-  joined to the belly by tabs every 15 mm, so they hold it steady; snip the tabs and lift the ribs off.
+- The landing prints standing on its four posts' 40 mm feet, with its support tree on the bed between them.
+  Snap the tree off at the tips and lift it out in one piece. The ramp's trees and stems come out the same way.
 - Each corner takes 640–680 g. Three spools hold four corners only with the AMS switching to the next grey
   spool part-way through, so keep two grey spools loaded with auto-refill on.
 
@@ -616,13 +614,22 @@ the mouth, turns and reaches the door. Rain driven by the wind can't follow the 
 
 ![Entrance tunnel on legs: a ramp down to the ground](renders/tunnel_legs.png)
 
+![The deck frame under the tunnel: corner posts, knee braces, beams, and the ramp on its stringers](renders/tunnel_legs_below.png)
+
 With the house on its legs, the tunnel reaches down to the ground (`tun_ground`, on automatically when
 `mount = "none"`). The cat comes in at ground level, walks up a 30° ramp with grip ridges to a flat landing
 at the door, and turns the same corner.
 
-- **Three points on the ground.** The landing at the door sits on a V-shaped belly carried by a central
-  keel with two legs. The ramp has the same V-belly, following it down until it rests on the ground at the
-  mouth. Nothing else is under the floor.
+- **A deck underneath.** Below the floor it's framed like a timber deck, and every piece carries load (see
+  STRUCTURAL.md section 9):
+  - The landing's floor sits on three joists across the tunnel.
+  - The joists sit on beams round the landing's edge. The back beam is the ledger against the house, held
+    by the door bolts.
+  - The beams sit on four corner posts with flared feet.
+  - Knee braces at each post's head stop the frame racking either way.
+  - The ramp is built like a stair: two stringers under its walls, hung from the landing at the top and
+    resting on the ground at the foot, with cleats across them under the floor.
+  - `tun_base = "keel"` brings back the earlier V-belly and keel.
 - **Two printed pieces and a second roof.**
   - The door section (`tunnel_body`) is the landing.
   - The ramp extension (`tunnel_ramp`) carries the whole ramp, down to the mouth 300 mm along from the door
@@ -640,8 +647,18 @@ at the door, and turns the same corner.
   - The ramp's grip ridges have gaps, so water runs straight down and out of the mouth, where more drain
     holes let it into the ground.
   - The window trims have sloped sills.
-- **Printing.** No supports. The V-belly faces are 45° (about 49° on the ramp), and they rest on the keel
-  and on the ground. Only the lintel's 80 mm bridge and the trims' 3 mm ledges print over air.
+- **Printing.** Both pieces print standing up, in one piece each, with breakaway combs built in. Leave
+  slicer supports off.
+  - **Landing:** one support tree. A trunk in the middle splits into six limbs, two under each joist,
+    and each limb fans out to three small pads about 25 mm apart along the joist. Every branch rises at
+    45° or steeper, and the pads stop 0.3 mm short of the joist.
+  - **Ramp:** its floor is broad, so the tips in every other row carry 45° wedge heads that join into a
+    rail across the ramp. The floor bridges about 22 mm between those rails and the cleats. The other
+    rows hold the cleats, and every row has a tip under each stringer.
+  - **Height:** near the top of the ramp there's room for trees. Lower down, each group stands on its own
+    stem, and near the mouth each tip has a short twig.
+  - The beams and the landing floor bridge 40 mm at most and need nothing.
+  - Snap the trees off at the tips and lift them out.
 - **Rain.** Dry in every case tested (up to 43 mph), because the mouth is farther from the door.
 - **Fitting.**
   1. Bolt the landing to the wall as above.

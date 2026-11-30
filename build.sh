@@ -33,7 +33,8 @@ if [[ "$what" == png || "$what" == all ]]; then
   "$OS" -o renders/assembly_fence_mount.png --imgsize=1600,1300 --camera=60,0,60,74,0,42,2200 -D 'mount="fence"' -D 'show_legs=false' "${common[@]}" cat_house.scad
   "$OS" -o renders/assembly_tree_mount.png --imgsize=1600,1300 --camera=60,0,60,74,0,42,2300 -D 'mount="tree"' -D 'show_legs=false' "${common[@]}" cat_house.scad
   "$OS" -o renders/tunnel.png --imgsize=1400,1100 --camera=60,-150,110,62,0,35,1500 -D 'mount="fence"' -D 'show_legs=false' -D 'door_tunnel=true' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel_legs.png --imgsize=1400,1100 --camera=90,-200,30,72,0,20,1500 -D 'door_tunnel=true' "${common[@]}" cat_house.scad
+  "$OS" -o renders/tunnel_legs.png --imgsize=1400,1100 --camera=70,-200,40,80,0,18,1750 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
+  "$OS" -o renders/tunnel_legs_below.png --imgsize=1400,1100 --camera=100,-305,-30,75,0,35,1000 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
   "$OS" -o renders/tunnel_wall.png --imgsize=1400,1100 --camera=-60,-150,110,62,0,325,1500 -D 'mount="fence"' -D 'show_legs=false' -D 'door_tunnel=true' -D 'tun_dir="away"' "${common[@]}" cat_house.scad
   "$OS" -o renders/landing.png --imgsize=1400,1100 --camera=150,-150,40,62,0,40,1150 -D 'mount="fence"' -D 'show_legs=false' "${common[@]}" cat_house.scad
   "$OS" -o renders/roof_open.png --imgsize=1600,1300 --camera=-60,0,170,52,0,22,1900 -D 'open_angle=115' "${common[@]}" cat_house.scad
