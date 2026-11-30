@@ -1299,12 +1299,17 @@ module bk_stem(xy, z, d) let(zg = zb - leg_h) {   // from the bed, with a flared
   translate([xy[0], xy[1], zg]) cylinder(d1 = 2.4*d, d2 = d, h = min(1.2*d, z - zg), $fn = 16);
   translate([xy[0], xy[1], zg]) cylinder(d = d, h = z - zg, $fn = 12);
 }
-module bk_tip(t, ya, yz) let(zb2 = t[2] - bk_drop(t)) {
+// a tip's fifth entry is the slope (dz/dx) of the surface it holds: the pad or wedge is sheared to match, so the gap
+// is bk_gap all over it, not just at its lowest edge
+module bk_tip(t, ya, yz) let(zb2 = t[2] - bk_drop(t), sl = len(t) > 4 ? t[4] : 0) intersection() {
+  translate([t[0] - 20, -1000, zb - leg_h]) cube([40, 2000, 1000]);   // nothing below the bed
+  multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [sl, 0, 1, -sl*t[0]], [0, 0, 0, 1]]) {
   if (bk_drop(t) == 1) translate([t[0] - 2, t[1] - 2, t[2] - 1]) cube([4, 4, 1]);
   else intersection() {
     translate([t[0] - bk_t/2, 0, 0]) rotate([90, 0, 90]) linear_extrude(bk_t)
       polygon([[t[1] - bk_head, t[2]], [t[1] + bk_head, t[2]], [t[1], zb2]]);
-    translate([t[0] - 5, ya, max(zb2 - 1, zb - leg_h)]) cube([10, yz - ya, bk_head + 2]);   // (a low head stands on the bed)
+    translate([t[0] - 5, ya, max(zb2 - 1, zb - leg_h - 5)]) cube([10, yz - ya, bk_head + 7]);   // (a low head stands on the bed)
+  }
   }
 }
 module bk_fan(g, ya, yz) let(c = bk_centre(g), f = bk_fork(g))
@@ -1318,7 +1323,8 @@ module bk_forest(trunks, groups, ya, yz) let(zg = zb - leg_h) {
   }
   for (g = groups) if (bk_reach(g, trunks[bk_nearest(g, trunks)]) < zg + 5) {
     if (bk_fork(g) >= zg + 5) { bk_stem(bk_centre(g), bk_fork(g), bk_limb_d); bk_fan(g, ya, yz); }
-    else for (t = g) { if (t[2] - bk_drop(t) > zg + 1) bk_stem(bk_xy(t), t[2] - bk_drop(t) + 0.5, bk_twig_d); bk_tip(t, ya, yz); }
+    else for (t = g) let(top = t[2] - bk_drop(t) + 0.5 - (len(t) > 4 ? abs(t[4])*bk_twig_d/2 + 0.3 : 0))   // (inside a sloped tip)
+      { if (top > zg + 1.5) bk_stem(bk_xy(t), top, bk_twig_d); bk_tip(t, ya, yz); }
   }
 }
 // the landing: one tree from the middle, two limbs under each joist, three tips on each, about 25 mm apart
@@ -1331,9 +1337,9 @@ module tun_deck_ramp_combs(x0, x1) let(yo = tun_yo(), yb = tun_yb(), yc = (tun_y
     S = tun_dk_stringer, C = tun_dk_cleat, P = tun_dk_cleat_pitch,
     rows = [for (k = [0 : 20]) let(x = x0 + C[0]/2 + k*P/2) if (x < x1 && tun_under_z(x + 2) > zg + 8) [x, k % 2 == 0]],
     groups = concat(
-      [for (r = rows, side = [[0, 36, 64], [-36, -64]]) let(x = r[0], top = r[1] ? tun_under_z(x + C[0]/2) - C[1] - bk_gap : tun_under_z(x + 2) - bk_gap)
-        if (top > zg + 4) [for (dy = side) [x, yc + dy, top, r[1] ? 0 : 1]]],
-      [for (r = rows, y = [yo + S[0]/2, yb - S[0]/2]) let(x = r[0], top = tun_under_z(x + 2) - S[1] - bk_gap) if (top > zg + 4) [[x, y, top]]]))
+      [for (r = rows, side = [[0, 36, 64], [-36, -64]]) let(x = r[0], top = r[1] ? tun_under_z(x + C[0]/2) - C[1] - bk_gap : tun_under_z(x) - bk_gap)
+        if (top > zg + 4) [for (dy = side) r[1] ? [x, yc + dy, top] : [x, yc + dy, top, 1, -tan(tun_ramp_a)]]],
+      [for (r = rows, y = [yo + S[0]/2, yb - S[0]/2]) let(x = r[0], top = tun_under_z(x) - S[1] - bk_gap) if (top > zg + 6) [[x, y, top, 0, -tan(tun_ramp_a)]]]))
   bk_forest([[x0 + 25, yc], [x0 + 95, yc]], groups, yo + S[0] + bk_side, yb - S[0] - bk_side);
 
 module tunnel_landing_world() scale([entry_sx, 1, 1]) {
