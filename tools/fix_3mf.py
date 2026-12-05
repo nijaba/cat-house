@@ -17,9 +17,9 @@ BBL = '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL'
 SKIP = {'name', 'from', 'inherits', 'setting_id', 'instantiation', 'version', 'compatible_printers',
         'compatible_printers_condition', 'renamed_from', 'type', 'description', 'filament_id',
         'print_settings_id', 'filament_settings_id', 'printer_settings_id'}
-NEEDS_SUPPORT = {'hinge_cap.stl'}
+NEEDS_SUPPORT = {'hinge_cap.stl', 'tunnel_body.stl', 'tunnel_ramp.stl'}
 SUPPORT_KEYS = ('enable_support', 'support_type', 'support_threshold_angle', 'support_on_build_plate_only',
-                'support_critical_regions_only')
+                'support_critical_regions_only', 'max_bridge_length', 'support_style')
 # settings Bambu's built-in profile may leave to the app's own defaults: always record them as ours
 FORCE = ['brim_type', 'brim_width', 'enable_support', 'support_type', 'wall_loops', 'sparse_infill_density',
          'sparse_infill_pattern', 'top_shell_layers', 'bottom_shell_layers']
@@ -36,6 +36,12 @@ BRIM = {'ridge_front.stl': 10, 'ridge_back.stl': 10, 'ridge_pair.stl': 10, 'tunn
         'hinge_cap.stl': 8, 'leg.stl': 6}
 OBJECT_SUPPORT = [('enable_support', '1'), ('support_type', 'tree(auto)'), ('support_threshold_angle', '30'),
                   ('support_on_build_plate_only', '0')]
+# the on-legs tunnel's deck (2026-12-04, the owner's settings): Bambu's organic tree supports, only where painted
+# (tools/carry_paint.py keeps the painting across mesh swaps), from the bed only; the landing only in critical regions
+TUNNEL_SUPPORT_BASE = [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
+                       ('support_threshold_angle', '40'), ('support_on_build_plate_only', '1')]
+TUNNEL_SUPPORT = {'tunnel_body.stl': TUNNEL_SUPPORT_BASE + [('support_critical_regions_only', '1')],
+                  'tunnel_ramp.stl': TUNNEL_SUPPORT_BASE + [('support_critical_regions_only', '0')]}
 
 _idx = {}
 
@@ -117,10 +123,10 @@ def fix(path):
                 block = m.group(0)
                 name = re.search(r'<metadata key="name" value="([^"]+)"', block).group(1)
                 kv = []
-                if name not in NEEDS_SUPPORT:   # drop slicer supports an older version of this script switched on
-                    block = re.sub(r'\n\s*<metadata key="(%s)" value="[^"]*"/>' % '|'.join(SUPPORT_KEYS), '', block)
-                elif 'key="enable_support"' not in block:
-                    kv += OBJECT_SUPPORT
+                # drop any slicer supports set before, then set them again on the parts that need them
+                block = re.sub(r'\n\s*<metadata key="(%s)" value="[^"]*"/>' % '|'.join(SUPPORT_KEYS), '', block)
+                if name in NEEDS_SUPPORT:
+                    kv += TUNNEL_SUPPORT.get(name, OBJECT_SUPPORT)
                 if name in BRIM:   # (replacing any brim an older version of this script set)
                     block = re.sub(r'\n\s*<metadata key="(brim_type|brim_width)" value="[^"]*"/>', '', block)
                     kv += [('brim_type', 'outer_only'), ('brim_width', str(BRIM[name]))]

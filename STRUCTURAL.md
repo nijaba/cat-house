@@ -206,6 +206,14 @@ ignore that, and use the 20 kg design load from a landing on one spot.
   joists. ✅
 - **Top of the ramp.** The stringers hang from the landing through the splice plates' four M4 bolts in
   double shear. ✅
+- **Bolts to the house** (2026-12-04). The front corners now have the door ring's six holes (they had none:
+  older corners need them drilled). Before this, none of the door's holes could take a bolt on legs: two
+  fell in the doorway, two inside the floor and the two side holes just past the landing's ends. Now the
+  side holes take one bolt each, at door height: through an ear on the landing's closed end, and through the
+  ramp's boss and splice plate beside the joint. The posts carry the weight, so the bolts only hold the
+  tunnel to the wall. Even with the whole 31 N·m tipping moment of section 8 on them, pivoting on the
+  bottom of the boss about 60 mm below, each takes about 260 N of tension, well inside an M4 and the wall's
+  1.2 kN washer pull-through. ✅
 
 ## Proof test before first use
 
