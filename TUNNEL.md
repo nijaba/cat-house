@@ -36,7 +36,7 @@ Not yet test-printed. The numbers below come from the model, `tools/overhang_che
 | Deck frame printed upside down, box on top | Easy | Beams and joists carry bending across thin sections | More parts than the vault, weaker |
 | Hang it from the house, no feet | Easy | All 20 kg on four bolts in a 5 mm wall, and the ramp levers on them | Fails the load check's spirit |
 | 3 × 3 lancet arcade under the landing | Upside down, easy | Nine feet to keep level on soil | Fussy, more plastic |
-| **Box + vaulted base printed upside down + ramp lying on its slab** | **Every part on a broad flat face, no slicer supports** | **Compression in the arches and pillars; water runs off** | **Chosen** |
+| **Box + vaulted base printed upside down + ramp lying on its slab** | **Every part on a broad flat face; tree (auto) supports only under the box's window heads** | **Compression in the arches and pillars; water runs off** | **Chosen** |
 
 ## The choice: a box on a vaulted base, and a ramp that prints lying down
 
@@ -49,7 +49,8 @@ one: arches and vaults have no overhang when they are printed crown down.
 
 - **`tunnel_body`, the landing box.** The landing's walls, floor and door boss, with a flat underside. Prints floor
   down: 192 × 164 × 183 mm, 91 % of its footprint on the bed. The doorway is an open teardrop, so its sides rise
-  at 45° and need nothing under them. The only bridges are the 20 mm window heads.
+  at 45° and need nothing under them. The only bridges are the 20 mm window heads. Those print on Bambu's tree (auto) supports, set on the part in the project file (the owner's
+  test, 2026-12-05).
 - **`tunnel_base`, the base.** Four pillars with flared feet, joined by two crossing pointed barrel vaults of
   true circular arcs, like a cathedral crossing. Prints upside down on its flat top: 198 × 180 × 108 mm, 78 %
   contact. The only overhangs are the feet's flares, at 45° or steeper. 5 % infill is enough (set in the project

@@ -235,6 +235,8 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
     heads of the on-legs tunnel's ramp;
   - small lattices under the ridge caps' hinge knuckles and stop ears (since 2026-12-05 the ridge caps also get
     Bambu's organic tree supports where painted, in critical regions only).
+  - Exception: the on-legs tunnel's landing box (`tunnel_body`) gets Bambu's tree (auto) supports, set on the
+    part in the project file, to hold up its window heads.
   Each stops one 0.30 mm layer short of the surface it holds and 1 mm from the sides, so it doesn't fuse, and
   stands on small tabs. After printing, snip the tabs with flush cutters and lift or twist the comb out. Bambu
   Studio still shades those surfaces red in its overhang preview; that's expected, leave supports off.
@@ -291,7 +293,7 @@ The coupons' STLs are in `stl/test/`, and `tools/test_coupons.scad` makes them. 
 the project files come from `tools/flatten_profiles.py`. After exporting project files from the command
 line, run `python3 -I tools/fix_3mf.py release/*.3mf`. It records which settings differ from Bambu's
 built-in profile, which Bambu Studio needs in order to keep them, and keeps slicer supports off (only the
-hinge coupon, which predates the built-in supports, gets them). After changing a part, `./build.sh stl` and
+hinge coupon, the ridge caps and the on-legs landing box get them). After changing a part, `./build.sh stl` and
 then `python3 -I tools/swap_meshes.py release/<file>.3mf` put the new mesh into a project file without moving
 anything on its plates; run `fix_3mf.py` on it afterwards. When the parts on the plates change (a new part, another size), `python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl" ...` rebuilds the plates from `stl/` and keeps the settings. `tools/overhang_check.py` lists a part's unsupported overhangs, and `tools/tunnel_clash.scad` checks the on-legs tunnel's parts for clashes. `tools/breakaway_test.scad` makes the breakaway
 test piece.
@@ -310,7 +312,7 @@ into the parts (see Material and print settings), so leave supports off. The gen
 | 1b | `cat_cottage_H2D_test_breakaway.3mf`: a 70 mm head on a built-in comb, to check the supports snap off cleanly | grey | 1 | 16 g | ≈ 35 min |
 | 2 | `cat_cottage_H2D_on_legs_walls.3mf`: 4 corner modules, **3 walls**, with built-in combs under the window heads, the hatch top and the door top | grey | 4 | 2.62 kg | ≈ 46 h |
 | 3 | `cat_cottage_H2D_on_legs_tunnel_roof.3mf`: 4 roof panels, then both tunnel roofs | white | 6 | 2.01 kg | ≈ 36 h |
-| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing box, its ramp (lying on its slab) and its vaulted base (upside down, 5 % infill); plate 4 is the door drill guide, only needed for corners printed before 2026-12-05. No supports | green | 4 | 1.13 kg | ≈ 19.5 h |
+| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing box, its ramp (lying on its slab) and its vaulted base (upside down, 5 % infill); plate 4 is the door drill guide, only needed for corners printed before 2026-12-05. Tree (auto) supports on the landing box only | green | 4 | 1.13 kg | ≈ 19.5 h |
 | 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles, Bambu's painted tree supports and a 30 mm brim | green | 1 | 0.29 kg | ≈ 6.2 h |
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 3), latch buttons, window retainers, inner door ring | green | 3 | 0.49 kg | ≈ 8.8 h |
@@ -650,8 +652,9 @@ options that were compared, and the drilling instructions for corners that are a
     a wet cat brings in runs onto the ramp, not into the house. There are no drain holes.
   - The ramp's grip ridges have gaps, so water runs straight down and out of the mouth.
   - The window trims have sloped sills.
-- **Printing.** No slicer supports and the default 5 mm brim: every piece lies on a broad flat face.
-  - The box prints floor down (91 % of its footprint on the bed).
+- **Printing.** The default 5 mm brim: every piece lies on a broad flat face.
+  - The box prints floor down (91 % of its footprint on the bed), with Bambu's tree (auto) supports under its
+    window heads (set on the part in the project file).
   - The base prints **upside down**, on its flat top (78 %), so the vaults have no overhang. 5 % infill.
   - The ramp prints **lying on its slab** (75 %), tilted 27° so its walls stay upright. Its two window heads
     have built-in breakaway combs: snip the tabs and twist them out.

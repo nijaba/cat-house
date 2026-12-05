@@ -6,7 +6,7 @@ built-in profile, so it silently reloads the plain profile (no supports, 2 walls
 the list by comparing with the built-in profiles.
 
 Supports are built into the parts (breakaway combs and lattices in cat_house.scad), so slicer supports stay off.
-Only the hinge test coupon, which predates them, still gets slicer supports; any per-object support switched on
+Only the hinge test coupon, the ridge caps and the on-legs landing box (its window heads) get slicer supports; any per-object support switched on
 by an older version of this script is removed from the other parts.
 
 Usage: python3 -I tools/fix_3mf.py release/*.3mf
@@ -22,7 +22,8 @@ BBL = next((p for p in [os.environ.get('BAMBU_PROFILES', ''), '/Applications/Bam
 SKIP = {'name', 'from', 'inherits', 'setting_id', 'instantiation', 'version', 'compatible_printers',
         'compatible_printers_condition', 'renamed_from', 'type', 'description', 'filament_id',
         'print_settings_id', 'filament_settings_id', 'printer_settings_id'}
-NEEDS_SUPPORT = {'hinge_cap.stl', 'ridge_pair.stl'}
+# the on-legs landing box (2026-12-05, the owner's test in Bambu Studio): tree(auto) holds up its window heads
+NEEDS_SUPPORT = {'hinge_cap.stl', 'ridge_pair.stl', 'tunnel_body.stl'}
 SUPPORT_KEYS = ('enable_support', 'support_type', 'support_threshold_angle', 'support_on_build_plate_only',
                 'support_critical_regions_only', 'max_bridge_length', 'support_style')
 # settings Bambu's built-in profile may leave to the app's own defaults: always record them as ours
@@ -46,7 +47,7 @@ OBJECT_SUPPORT = [('enable_support', '1'), ('support_type', 'tree(auto)'), ('sup
                   ('support_on_build_plate_only', '0')]
 # the ridge caps (2026-12-05, the owner's settings when printing trim1): painted organic trees in critical regions
 # only, on top of the built-in knuckle lattices, and a 30 mm brim (BRIM). (The on-legs tunnel had Bambu's trees too,
-# from 2026-12-04 until its redesign the next day; its parts now print without any.)
+# from 2026-12-04 until its redesign the next day; now only the landing box gets tree(auto), for its window heads.)
 TUNNEL_SUPPORT = {'ridge_pair.stl': [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
                                      ('support_on_build_plate_only', '1'), ('support_critical_regions_only', '1')]}
 
