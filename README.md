@@ -218,8 +218,8 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
 - Nozzle 260 °C, bed 100 °C, door closed, chamber heating on. Keep the cooling fan low (10–30 %) except on
   bridges.
 - 5 mm outer brim on every part, because ASA warps. **Brim rule:** a part taller than 100 mm whose first
-  layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm. That's the ridge caps
-  (272 mm on 8 %) at 10 mm, and the on-legs tunnel's landing (291 mm on 16 %: its four feet) and
+  layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm. The ridge caps
+  (272 mm on 8 %) get 30 mm: 10 mm wasn't enough when trim1 was printed (2026-12-05). The on-legs tunnel's landing (291 mm on 16 %: its four feet) and
   ramp (263 mm on 12 %) at 8 mm. The legs keep 6 mm. The project files set these on the
   parts themselves (`BRIM` in `tools/fix_3mf.py`).
 - **Cooling filter on** (printer settings). ASA gives off styrene, so keep the door closed and let the
@@ -231,7 +231,8 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
     door top on each front corner (35 mm, free at the seam);
   - a comb under the entrance tunnel's lintel (80 mm), on the ramp and on the mounted tunnel bodies;
   - (the on-legs tunnel's landing and ramp are the exception: Bambu's own tree supports, painted, see the tunnel);
-  - small lattices under the ridge caps' hinge knuckles and stop ears.
+  - small lattices under the ridge caps' hinge knuckles and stop ears (since 2026-12-05 the ridge caps also get
+    Bambu's organic tree supports where painted, in critical regions only).
   Each stops one 0.30 mm layer short of the surface it holds and 1 mm from the sides, so it doesn't fuse, and
   stands on small tabs. After printing, snip the tabs with flush cutters and lift or twist the comb out. Bambu
   Studio still shades those surfaces red in its overhang preview; that's expected, leave supports off.
@@ -308,7 +309,7 @@ into the parts (see Material and print settings), so leave supports off. The gen
 | 2 | `cat_cottage_H2D_on_legs_walls.3mf`: 4 corner modules, **3 walls**, with built-in combs under the window heads, the hatch top and the door top | grey | 4 | 2.62 kg | ≈ 46 h |
 | 3 | `cat_cottage_H2D_on_legs_tunnel_roof.3mf`: 4 roof panels, then both tunnel roofs | white | 6 | 2.01 kg | ≈ 36 h |
 | 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing (deck frame on four posts) and ramp extension (on stringers, a comb under the lintel), on Bambu's painted tree supports, 8 mm brim each | green | 2 | 1.55 kg | ≈ 32 h |
-| 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles and a 10 mm brim | green | 1 | 0.22 kg | ≈ 5.2 h |
+| 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles, Bambu's painted tree supports and a 30 mm brim | green | 1 | 0.29 kg | ≈ 6.2 h |
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 3), latch buttons, window retainers, inner door ring | green | 3 | 0.49 kg | ≈ 8.8 h |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
@@ -318,9 +319,9 @@ into the parts (see Material and print settings), so leave supports off. The gen
 |---|---|---|---|
 | White: roof, tunnel roofs, test pieces | 2.1 kg | 4 | ≈ 1.9 kg |
 | Grey: 4 corner modules, breakaway test | 2.65 kg | 3 | ≈ 0.35 kg |
-| Green: trim and tunnel | 2.44 kg | 3 | ≈ 0.56 kg |
+| Green: trim and tunnel | 2.51 kg | 3 | ≈ 0.49 kg |
 
-In all: about 7.2 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 145 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
+In all: about 7.3 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 146 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
 lines that's a 1.9 mm shell each side, slightly more than the 4 × 0.42 mm the strength checks assumed, and
 it keeps the grey within 3 spools. The other parts keep 4 walls.
 

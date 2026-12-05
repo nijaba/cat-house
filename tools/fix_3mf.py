@@ -17,7 +17,7 @@ BBL = '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL'
 SKIP = {'name', 'from', 'inherits', 'setting_id', 'instantiation', 'version', 'compatible_printers',
         'compatible_printers_condition', 'renamed_from', 'type', 'description', 'filament_id',
         'print_settings_id', 'filament_settings_id', 'printer_settings_id'}
-NEEDS_SUPPORT = {'hinge_cap.stl', 'tunnel_body.stl', 'tunnel_ramp.stl'}
+NEEDS_SUPPORT = {'hinge_cap.stl', 'tunnel_body.stl', 'tunnel_ramp.stl', 'ridge_pair.stl'}
 SUPPORT_KEYS = ('enable_support', 'support_type', 'support_threshold_angle', 'support_on_build_plate_only',
                 'support_critical_regions_only', 'max_bridge_length', 'support_style')
 # settings Bambu's built-in profile may leave to the app's own defaults: always record them as ours
@@ -32,7 +32,7 @@ COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', '#3F7D4E'), ('
 # Brim rule (ASA): every part gets the project's 5 mm outer brim against warping. A part taller than 100 mm whose
 # first layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm, set on the part
 # itself. Measured 2026-11-26: landing (tunnel_body) 291 mm tall on 12 %, ridge caps 272 on 8 %, ramp 263 on 38 %.
-BRIM = {'ridge_front.stl': 10, 'ridge_back.stl': 10, 'ridge_pair.stl': 10, 'tunnel_body.stl': 8, 'tunnel_ramp.stl': 8,
+BRIM = {'ridge_front.stl': 10, 'ridge_back.stl': 10, 'ridge_pair.stl': 30, 'tunnel_body.stl': 8, 'tunnel_ramp.stl': 8,
         'hinge_cap.stl': 8, 'leg.stl': 6}
 OBJECT_SUPPORT = [('enable_support', '1'), ('support_type', 'tree(auto)'), ('support_threshold_angle', '30'),
                   ('support_on_build_plate_only', '0')]
@@ -41,7 +41,11 @@ OBJECT_SUPPORT = [('enable_support', '1'), ('support_type', 'tree(auto)'), ('sup
 TUNNEL_SUPPORT_BASE = [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
                        ('support_threshold_angle', '40'), ('support_on_build_plate_only', '1')]
 TUNNEL_SUPPORT = {'tunnel_body.stl': TUNNEL_SUPPORT_BASE + [('support_critical_regions_only', '1')],
-                  'tunnel_ramp.stl': TUNNEL_SUPPORT_BASE + [('support_critical_regions_only', '0')]}
+                  'tunnel_ramp.stl': TUNNEL_SUPPORT_BASE + [('support_critical_regions_only', '0')],
+                  # the ridge caps (2026-12-05, the owner's settings when printing trim1): painted organic trees in
+                  # critical regions only, on top of the built-in knuckle lattices, and a 30 mm brim (BRIM)
+                  'ridge_pair.stl': [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
+                                     ('support_on_build_plate_only', '1'), ('support_critical_regions_only', '1')]}
 
 _idx = {}
 
