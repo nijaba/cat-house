@@ -155,65 +155,55 @@ paw of r₀ ≈ 15 mm.
 - **Front wall as a beam.** Taking 20 kg at the mouth's outer corner as a cantilever from the closed end
   (246 mm), with depth about 130 mm and 4 mm wall: σ ≈ 4.3 MPa. ✅ The floor and roof make it a closed tube,
   so the real stress is lower.
-- **Door bolts on legs**, where the tunnel hangs from them alone. 20 kg at the mouth's outer corner gives
-  31 N·m of tipping, pivoting on the boss's bottom edge: about 135 N of tension in each top bolt. It also
-  gives 29 N·m of twist in the wall plane: about 125 N of shear per bolt. M4 stainless carries several kN.
-  The 5 mm wall, backed by the inner ring, takes about 1.2 kN before a washer pulls through. ✅
+- **Door bolts on legs:** the tunnel stands on its own base and the bolts only hold it to the wall. See
+  section 9.
 - **Mounted, tipping over the landing's edge:** about 120 N on the door bolts. ✅
 
-## 8. On legs: ramp tunnel and wide feet
+## 8. On legs: wide feet
 
-Added 2026-11-25. The tunnel's V-belly and keel are replaced by the deck frame in section 9 (2026-11-29).
-
-- **Ramp tunnel.** It touches the ground at three places: the two keel legs under the landing, and the
-  ramp's V-belly where it reaches the ground. It is bolted to the door, so the door bolts carry little.
-  - **Landing.** The 6 mm landing rests on a solid V-belly (printed with infill) for its whole width, so it
-    doesn't span at all.
-  - **Keel legs.** Each is 6 × 60 mm with a 40 × 40 mm foot. 20 kg on one leg is about 0.5 MPa in the
-    leg, and about 120 kPa on the soil under its foot for the moment of a landing. A cat standing still on
-    the landing presses far less. ✅
-  - **Ramp.** The ramp rests on its belly all the way down, and on the ground for its last 80 mm or so. ✅
 - **Wide feet.** The house (about 5 kg), a 20 kg design load and the tunnel's share come to about 260 N
   over 5 legs, about 52 N per leg. On an 84 mm foot (5 540 mm²) that's under 10 kPa. Loose dry sand
   carries about 50 kPa or more, so the feet won't sink. The old 28 mm foot pressed about 85 kPa. ✅
 
-## 9. On legs: the tunnel's deck frame
+## 9. On legs: the tunnel on its vaulted base
 
-Added 2026-11-29. It replaces the V-belly and keel in section 8 (still there as `tun_base = "keel"`). The wide
-feet in section 8 are unchanged.
+Redesigned 2026-12-05 (see [TUNNEL.md](TUNNEL.md)). It replaces the deck frame of 2026-11-29 and the V-belly and
+keel before it. Not yet proof-tested.
 
-The load path is floor → joists → beams → corner posts → ground, like a timber deck. The back beam sits
-against the house and is held by the door bolts, so the house takes some of the back edge. The checks below
-ignore that, and use the 20 kg design load from a landing on one spot.
+The load path is landing floor → base (vaults → pillars → feet) → ground. The tunnel stands on its own; the
+house bolts only hold it against the wall. The checks use the 20 kg design load (196 N) from a landing on one
+spot.
 
-- **Floor.** 6 mm, spanning about 37 mm between joists. ✅
-- **Joists.** 6 × 20 mm, spanning 146 mm between the front and back beams. With 20 kg at mid-span on one
-  joist, M = 196 N × 146 mm / 4 ≈ 7.2 N·m and the section modulus is 400 mm³, so the stress is about
-  18 MPa. That's below printed ASA's 30–40 MPa along the layers, which is the way these are loaded since they
-  print upright. In practice the floor spreads a point load over two or three joists. ✅
-  (At 6 × 16 mm it came to 28 MPa, too close, so the joists match the beams' depth.)
-- **Beams.** 10 × 20 mm. The knee braces leave about 70 mm of free span: 20 kg in the middle of it is about
-  5 MPa. ✅
-- **Corner posts.** 16 × 16 mm, about 90 mm from the foot to the braces. Taken as a free-standing post, it
-  buckles at about 3 kN, against 196 N. ✅
-- **Knee braces.** 10 × 10 mm at 45°, one each way at every post head, so the frame can't rack along the
-  tunnel or across it. The floor plate keeps it square in plan. ✅
-- **Feet.** 40 × 40 mm (1 600 mm²): 20 kg on one foot is about 120 kPa for the moment of a landing, the same
-  as the keel's feet. A cat standing still presses far less. ✅
-- **Ramp stringers.** 10 × 25 mm, spanning about 166 mm along the slope from the landing to where they reach
-  the ground. 20 kg in the middle, all on one stringer, is about 8 MPa. ✅
-- **Ramp cleats.** 6 × 20 mm every 45 mm, spanning 146 mm between the stringers: about 18 MPa, as for the
-  joists. ✅
-- **Top of the ramp.** The stringers hang from the landing through the splice plates' four M4 bolts in
-  double shear. ✅
-- **Bolts to the house** (2026-12-04). The front corners now have the door ring's six holes (they had none:
-  older corners need them drilled). Before this, none of the door's holes could take a bolt on legs: two
-  fell in the doorway, two inside the floor and the two side holes just past the landing's ends. Now the
-  side holes take one bolt each, at door height: through an ear on the landing's closed end, and through the
-  ramp's boss and splice plate beside the joint. The posts carry the weight, so the bolts only hold the
-  tunnel to the wall. Even with the whole 31 N·m tipping moment of section 8 on them, pivoting on the
-  bottom of the boss about 60 mm below, each takes about 260 N of tension, well inside an M4 and the wall's
-  1.2 kN washer pull-through. ✅
+- **Landing floor.** 6 mm at its thinnest (10.7 mm at the closed end, because the top falls 1.5° and the
+  underside is flat). It lies on the base's flat top over its whole area, so it doesn't span. ✅
+- **Vault crown.** The base is 4 mm thick over the crown and 11 mm thick 20 mm to either side, so the thin zone
+  is about 40 mm wide. Taking the floor and the crown as two loose plates (6 mm and 4 mm) spanning those 40 mm,
+  with 196 N in the middle: M = 196 × 40 / 4 ≈ 2 N·m over 350 mm³, about 6 MPa. In practice the load goes into
+  the vault as compression. ✅
+- **Arch thrust.** The arches rise 78 mm over a 63 mm half-span. 196 N at the crown pushes the pillars apart
+  with about 80 N, which the base's own top slab takes in tension: under 0.2 MPa. Nothing pushes on the
+  ground sideways. ✅
+- **Pillars.** 26 × 22 mm, and only about 12 mm tall between the foot's flare and the arches' spring. 196 N on
+  one is 0.35 MPa on the full section, under 1 MPa on the four walls alone (which is why 5 % infill is enough).
+  Printed upside down, the load runs across the layers in compression, the way layers are strongest. ✅
+- **Feet.** 46 × 46 mm (2 100 mm²): 196 N on one foot is about 93 kPa for the moment of a landing; a 5 kg cat
+  standing on the landing with the tunnel's own weight is under 10 kPa a foot. ✅
+- **Box to base.** Four #8 self-tapping screws into the pillar heads. They locate the box and stop it lifting;
+  the weight goes through the flat joint. ✅
+- **Ramp slab.** 6 mm, spanning 150 mm between the walls, printed lying down so the layers run along the
+  span. 196 N in the middle, spread over 150 mm of slab: M ≈ 7.4 N·m over 900 mm³, about 8 MPa, against
+  30–40 MPa. ✅
+- **Ramp walls.** The slab hangs between two 4 mm walls that are 100 mm deep or more, spanning 210 mm from the
+  box to the mouth, where the ramp rests on the ground: under 1 MPa. ✅
+- **Top of the ramp.** With 196 N at mid-ramp, half goes to the ground and half to the box through four
+  M4 bolts in the two tongues: about 25 N each, 1.5 MPa of bearing on the 4 mm walls. The tongues are loaded
+  along their layers. ✅
+- **Bolts to the house.** Four M4 × 30 at (±72.0, 180.4) and (±72.0, 59.6) mm from the house's centre line and
+  floor top: on the door's bolt circle, 40° above and below the horizontal. Their holes in the box are upright
+  slots (± 2 mm), so they carry no weight and settling doesn't load them. The feet reach the tunnel's outer face,
+  so a load anywhere on the floor or roof falls inside them and doesn't tip the tunnel off the wall. A sideways
+  pull is shared by four bolts, each good for about 1.2 kN before a washer pulls through the 5 mm wall backed by
+  the inner ring. ✅
 
 ## Proof test before first use
 

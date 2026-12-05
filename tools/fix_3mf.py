@@ -13,11 +13,16 @@ Usage: python3 -I tools/fix_3mf.py release/*.3mf
 """
 import json, os, re, sys, zipfile
 
-BBL = '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL'
+# Bambu Studio's built-in profiles: $BAMBU_PROFILES, the macOS app, or the Linux flatpak
+BBL = next((p for p in [os.environ.get('BAMBU_PROFILES', ''), '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL']
+            + [os.path.join(r, 'files/share/BambuStudio/profiles/BBL') for base in
+               (os.path.expanduser('~/.local/share/flatpak/app/com.bambulab.BambuStudio/current/active'),
+                '/var/lib/flatpak/app/com.bambulab.BambuStudio/current/active') for r in [base]]
+            if p and os.path.isdir(p)), '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL')
 SKIP = {'name', 'from', 'inherits', 'setting_id', 'instantiation', 'version', 'compatible_printers',
         'compatible_printers_condition', 'renamed_from', 'type', 'description', 'filament_id',
         'print_settings_id', 'filament_settings_id', 'printer_settings_id'}
-NEEDS_SUPPORT = {'hinge_cap.stl', 'tunnel_body.stl', 'tunnel_ramp.stl', 'ridge_pair.stl'}
+NEEDS_SUPPORT = {'hinge_cap.stl', 'ridge_pair.stl'}
 SUPPORT_KEYS = ('enable_support', 'support_type', 'support_threshold_angle', 'support_on_build_plate_only',
                 'support_critical_regions_only', 'max_bridge_length', 'support_style')
 # settings Bambu's built-in profile may leave to the app's own defaults: always record them as ours
@@ -31,20 +36,18 @@ COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', '#3F7D4E'), ('
            ('_test_coupons', '#FFFFFF'), ('_test_breakaway', '#A7ABAD'), ('_pane_jig', '#000000')]
 # Brim rule (ASA): every part gets the project's 5 mm outer brim against warping. A part taller than 100 mm whose
 # first layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm, set on the part
-# itself. Measured 2026-11-26: landing (tunnel_body) 291 mm tall on 12 %, ridge caps 272 on 8 %, ramp 263 on 38 %.
-BRIM = {'ridge_front.stl': 10, 'ridge_back.stl': 10, 'ridge_pair.stl': 30, 'tunnel_body.stl': 8, 'tunnel_ramp.stl': 8,
-        'hinge_cap.stl': 8, 'leg.stl': 6}
+# itself. Measured 2026-11-26: ridge caps 272 mm tall on 8 %. The on-legs tunnel's parts (2026-12-05 redesign) keep
+# the 5 mm: the landing box sits on 91 % of its footprint, the ramp on 75 % and the base, upside down, on 78 %.
+BRIM = {'ridge_front.stl': 10, 'ridge_back.stl': 10, 'ridge_pair.stl': 30, 'hinge_cap.stl': 8, 'leg.stl': 6}
+# Sparser infill where the walls carry the load and the infill only holds up the top skin: the on-legs tunnel's base
+# (four pillars and two vaults, printed upside down).
+INFILL = {'tunnel_base.stl': 5}
 OBJECT_SUPPORT = [('enable_support', '1'), ('support_type', 'tree(auto)'), ('support_threshold_angle', '30'),
                   ('support_on_build_plate_only', '0')]
-# the on-legs tunnel's deck (2026-12-04, the owner's settings): Bambu's organic tree supports, only where painted
-# (tools/carry_paint.py keeps the painting across mesh swaps), from the bed only; the landing only in critical regions
-TUNNEL_SUPPORT_BASE = [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
-                       ('support_threshold_angle', '40'), ('support_on_build_plate_only', '1')]
-TUNNEL_SUPPORT = {'tunnel_body.stl': TUNNEL_SUPPORT_BASE + [('support_critical_regions_only', '1')],
-                  'tunnel_ramp.stl': TUNNEL_SUPPORT_BASE + [('support_critical_regions_only', '0')],
-                  # the ridge caps (2026-12-05, the owner's settings when printing trim1): painted organic trees in
-                  # critical regions only, on top of the built-in knuckle lattices, and a 30 mm brim (BRIM)
-                  'ridge_pair.stl': [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
+# the ridge caps (2026-12-05, the owner's settings when printing trim1): painted organic trees in critical regions
+# only, on top of the built-in knuckle lattices, and a 30 mm brim (BRIM). (The on-legs tunnel had Bambu's trees too,
+# from 2026-12-04 until its redesign the next day; its parts now print without any.)
+TUNNEL_SUPPORT = {'ridge_pair.stl': [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
                                      ('support_on_build_plate_only', '1'), ('support_critical_regions_only', '1')]}
 
 _idx = {}
@@ -134,6 +137,9 @@ def fix(path):
                 if name in BRIM:   # (replacing any brim an older version of this script set)
                     block = re.sub(r'\n\s*<metadata key="(brim_type|brim_width)" value="[^"]*"/>', '', block)
                     kv += [('brim_type', 'outer_only'), ('brim_width', str(BRIM[name]))]
+                if name in INFILL:
+                    block = re.sub(r'\n\s*<metadata key="sparse_infill_density" value="[^"]*"/>', '', block)
+                    kv += [('sparse_infill_density', f'{INFILL[name]}%')]
                 if not kv:
                     return block
                 extra = ''.join(f'\n    <metadata key="{k}" value="{v}"/>' for k, v in kv)

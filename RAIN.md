@@ -78,6 +78,11 @@ Tunnel length, with the wind on the mouth's front corner at 70° (43 mph). All l
 The lintel over the mouth (underside at 155 mm) is what stops near-horizontal rain skimming under the
 tunnel roof to the doorway. Raising it to 160 mm let it back in.
 
+**On legs** the tunnel has no lintel (2026-12-05). Its mouth is 300 mm from the door centre, at the bottom of
+the ramp and under the lower ramp roof, and the same line-of-sight test (25 wind directions, up to 43 mph)
+finds no path from the mouth to the doorway. The landing has no drain holes: it falls 1.5° and runs over a
+1 mm step onto the ramp, which drains out of the mouth.
+
 ## Joints and drainage (not covered by the line-of-sight test)
 
 - **Roof field:** shingles shed downslope. The lid's storm-screw holes are blind (0.8 mm skin) until

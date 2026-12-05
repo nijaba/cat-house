@@ -156,8 +156,10 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 
 | Build | STL | Qty | Size | Orientation and notes |
 |---|---|---|---|---|
-| On legs | `tunnel_body` | 1 | 192 × 182 × 291 | the landing, with its deck frame and joist combs; feet down |
-| | `tunnel_ramp` | 1 | 225 × 163 × 263 | the ramp; ramp foot down |
+| On legs | `tunnel_body` | 1 | 192 × 164 × 183 | the landing box; floor down |
+| | `tunnel_base` | 1 | 198 × 180 × 108 | four pillars and two vaults under the landing; **upside down**, flat top on the bed, 5 % infill |
+| | `tunnel_ramp` | 1 | 306 × 161 × 169 | the ramp; lying on its slab, as exported |
+| | `door_drill_jig` | (1) | Ø204 × 10 | flat; only to drill the tunnel's four bolt holes in corners that are already printed |
 | | `tunnel_roof` | 1 | 256 × 176 × 16 | shingles up |
 | | `tunnel_ramp_roof` | 1 | 173 × 176 × 9 | shingles up |
 | Mounted on a post or tree | `tunnel_body_mount` | 1 | 240 × 161 × 178 | floor down |
@@ -181,7 +183,7 @@ halves them.
 | Fence mount + landing ledge | 4.6 kg | ≈ 154 h | **5 spools** (6 to be safe) |
 | Tree mount + landing ledge | 5.2 kg | ≈ 175 h | **6 spools** |
 | Printed support brackets (optional, 2; 6 walls, 40 % infill) | +0.51 kg | +≈ 21 h | add 1 spool |
-| Entrance tunnel on legs (landing, ramp and both roofs, less the door surround) | +1.43 kg | +≈ 53 h | add 2 spools |
+| Entrance tunnel on legs (landing box, base, ramp and both roofs, less the door surround) | +1.3 kg | +≈ 30 h | add 2 spools |
 | Entrance tunnel, mounted (body and roof, less the door surround) | +0.47 kg | +≈ 14 h | add 1 spool (the wall layout's longer landing adds 40 g) |
 
 Splitting the colours the way the renders show takes more spools, because each colour has its own leftover:
@@ -192,7 +194,7 @@ Splitting the colours the way the renders show takes more spools, because each c
 | Roof (white) | 4 roof panels | 1.26 kg → 2 spools | 1.18 kg → 2 spools | 1.18 kg → 2 spools |
 | Trim (green) | ridge, seam caps, door, keys, latches, windows, hatch, legs, ledge, mount | 0.86 kg → 1 spool | 1.13 kg → 2 spools | 1.70 kg → 2 spools |
 
-With the tunnel, its walls are printed in the trim colour and its roofs with the roof: on legs 1.08 kg trim and
+With the tunnel, its walls are printed in the trim colour and its roofs with the roof: on legs 1.06 kg trim and
 0.27 kg roof, mounted 0.42 kg trim and 0.17 kg roof. On legs that means a 2nd trim spool.
 
 The heaviest single prints are the tree plate (about 680 g, 25 h) and the back-right corner module
@@ -219,8 +221,8 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
   bridges.
 - 5 mm outer brim on every part, because ASA warps. **Brim rule:** a part taller than 100 mm whose first
   layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm. The ridge caps
-  (272 mm on 8 %) get 30 mm: 10 mm wasn't enough when trim1 was printed (2026-12-05). The on-legs tunnel's landing (291 mm on 16 %: its four feet) and
-  ramp (263 mm on 12 %) at 8 mm. The legs keep 6 mm. The project files set these on the
+  (272 mm on 8 %) get 30 mm: 10 mm wasn't enough when trim1 was printed (2026-12-05). The on-legs tunnel's three
+  parts all lie on 75 % or more of their footprint, so they keep 5 mm. The legs keep 6 mm. The project files set these on the
   parts themselves (`BRIM` in `tools/fix_3mf.py`).
 - **Cooling filter on** (printer settings). ASA gives off styrene, so keep the door closed and let the
   printer filter the air. On the H2D this printer setting is the one that counts; the filament's "air
@@ -229,8 +231,8 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
 - **No slicer supports.** The supports are built into the parts and print with them:
   - thin combs under the corner modules' window heads (70 mm), the escape-hatch top (98 mm) and the half
     door top on each front corner (35 mm, free at the seam);
-  - a comb under the entrance tunnel's lintel (80 mm), on the ramp and on the mounted tunnel bodies;
-  - (the on-legs tunnel's landing and ramp are the exception: Bambu's own tree supports, painted, see the tunnel);
+  - a comb under the entrance tunnel's lintel (80 mm) on the mounted tunnel bodies, and under the two window
+    heads of the on-legs tunnel's ramp;
   - small lattices under the ridge caps' hinge knuckles and stop ears (since 2026-12-05 the ridge caps also get
     Bambu's organic tree supports where painted, in critical regions only).
   Each stops one 0.30 mm layer short of the surface it holds and 1 mm from the sides, so it doesn't fuse, and
@@ -291,7 +293,7 @@ line, run `python3 -I tools/fix_3mf.py release/*.3mf`. It records which settings
 built-in profile, which Bambu Studio needs in order to keep them, and keeps slicer supports off (only the
 hinge coupon, which predates the built-in supports, gets them). After changing a part, `./build.sh stl` and
 then `python3 -I tools/swap_meshes.py release/<file>.3mf` put the new mesh into a project file without moving
-anything on its plates; run `fix_3mf.py` on it afterwards. `tools/breakaway_test.scad` makes the breakaway
+anything on its plates; run `fix_3mf.py` on it afterwards. When the parts on the plates change (a new part, another size), `python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl" ...` rebuilds the plates from `stl/` and keeps the settings. `tools/overhang_check.py` lists a part's unsupported overhangs, and `tools/tunnel_clash.scad` checks the on-legs tunnel's parts for clashes. `tools/breakaway_test.scad` makes the breakaway
 test piece.
 
 ## Print order: on legs, three colours, with the entrance tunnel
@@ -308,7 +310,7 @@ into the parts (see Material and print settings), so leave supports off. The gen
 | 1b | `cat_cottage_H2D_test_breakaway.3mf`: a 70 mm head on a built-in comb, to check the supports snap off cleanly | grey | 1 | 16 g | ≈ 35 min |
 | 2 | `cat_cottage_H2D_on_legs_walls.3mf`: 4 corner modules, **3 walls**, with built-in combs under the window heads, the hatch top and the door top | grey | 4 | 2.62 kg | ≈ 46 h |
 | 3 | `cat_cottage_H2D_on_legs_tunnel_roof.3mf`: 4 roof panels, then both tunnel roofs | white | 6 | 2.01 kg | ≈ 36 h |
-| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing (deck frame on four posts) and ramp extension (on stringers, a comb under the lintel), on Bambu's painted tree supports, 8 mm brim each | green | 2 | 1.55 kg | ≈ 32 h |
+| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing box, its ramp (lying on its slab) and its vaulted base (upside down, 5 % infill); plate 4 is the door drill guide, only needed for corners printed before 2026-12-05. No supports | green | 4 | 1.13 kg | ≈ 19.5 h |
 | 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles, Bambu's painted tree supports and a 30 mm brim | green | 1 | 0.29 kg | ≈ 6.2 h |
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 3), latch buttons, window retainers, inner door ring | green | 3 | 0.49 kg | ≈ 8.8 h |
@@ -319,17 +321,17 @@ into the parts (see Material and print settings), so leave supports off. The gen
 |---|---|---|---|
 | White: roof, tunnel roofs, test pieces | 2.1 kg | 4 | ≈ 1.9 kg |
 | Grey: 4 corner modules, breakaway test | 2.65 kg | 3 | ≈ 0.35 kg |
-| Green: trim and tunnel | 2.51 kg | 3 | ≈ 0.49 kg |
+| Green: trim and tunnel | 2.09 kg | 3 | ≈ 0.91 kg |
 
-In all: about 7.3 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 146 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
+In all: about 6.9 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 134 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
 lines that's a 1.9 mm shell each side, slightly more than the 4 × 0.42 mm the strength checks assumed, and
 it keeps the grey within 3 spools. The other parts keep 4 walls.
 
 - Print the front-left corner first, and check it for warping and for the fit of its seam flanges before
   printing the other three.
 - After each corner, snip the combs' tabs with flush cutters and twist the combs out (window, hatch, door).
-- The landing prints standing on its four posts' 40 mm feet, with Bambu's tree supports on the bed between
-  them; the ramp the same way.
+- The tunnel's base prints upside down and its ramp lying on its slab (see the tunnel); snip the ramp's two
+  window combs out afterwards.
 - Each corner takes 640–680 g. Three spools hold four corners only with the AMS switching to the next grey
   spool part-way through, so keep two grey spools loaded with auto-refill on.
 
@@ -350,7 +352,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 2 | M4 × 20 button head + rubber washer + nyloc nut | Turn-button pivots (head inside the house) |
 | 8 | Roofing screws | Fixed slope: 2 into each gable top, 2 into the eave corbels per panel |
 | 4 | Roofing screws | Latch keepers to the lid (2 each) |
-| 6 | M4 × 25 button head + washers + nyloc nut | Door surround and inner ring (with the tunnel, 4 of them hold the tunnel instead) |
+| 6 | M4 × 25 button head + washers + nyloc nut | Door surround and inner ring (with the mounted tunnel, 4 of them hold the tunnel instead; the on-legs tunnel has its own four M4 × 30) |
 | 4 | M4 × 20 countersunk + washer + nyloc nut | Escape-hatch frame (heads flush in the frame, nuts inside) |
 | 1 | M4 stainless threaded rod, 175 mm, + 2 acorn nuts | Escape-hatch hinge pin |
 | 4 | 6 × 3 mm neodymium disc magnets (8 × 3 mm if wind lifts the flap) | Escape-hatch catch, glued into the pockets |
@@ -399,13 +401,14 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 
 | Qty | Part | Where |
 |---|---|---|
-| 4 | of the door's M4 × 25 bolts (listed above) | Mounted: the tunnel's round boss and the inner ring, through the wall. On legs: only 1 of them, see below |
+| 4 | of the door's M4 × 25 bolts (listed above) | Mounted only: the tunnel's round boss and the inner ring, through the wall |
 | 4 | Roofing screws | Tunnel roof onto its tabs |
 | 0.3 m | EPDM foam tape, 10 × 3 mm (from the roll above) | On the tunnel roof's upstand against the wall |
 | | Silicone | Round the back of the tunnel's boss |
-| *On legs, also:* | | |
-| 4 | M4 × 16 button head + washers + nyloc nut | Splice plates: ramp extension into the landing |
-| 1 | M4 × 30 button head + washers + nyloc nut | The ramp's boss and splice plate to the house, through the door ring's side hole (the other side takes one of the door's M4 × 25) |
+| *On legs, instead of the door's six bolts:* | | |
+| 4 | M4 × 30 button head + EPDM-bonded sealing washer + washer + nyloc nut | Landing box to the house, through the wall and the inner ring (head in the tunnel) |
+| 4 | M4 × 16 button head + washers + nyloc nut | Ramp onto the landing box's tongues |
+| 4 | Stainless countersunk self-tapping screw, #8 (4.2 mm) × 32 mm | Landing box onto its base, from inside |
 | 4 | Roofing screws | The ramp's own roof |
 | 4 | 2 mm UV-stabilised clear polycarbonate, cut to 78 × 88 mm (88 upright) | Tunnel windows, set in silicone |
 
@@ -509,8 +512,9 @@ change `iw` in `tools/cushion_mat.scad` too.
 7. **Door.** Hold the door surround outside with the hood on top, and the inner ring inside. Bolt them
    through the wall with 6 × M4 × 25. They also lock the front seam. With the optional entrance tunnel, fit it instead of the
    surround (see [Entrance tunnel](#entrance-tunnel-optional)).
-   The front corners have the six holes since 2026-12-04. Corners printed before that have none: hold the inner
-   ring in place inside (its holes are the template) and drill 4.5 mm through the wall, square to it.
+   The front corners have the six holes since 2026-12-04, and the on-legs tunnel's four since 2026-12-05.
+   Corners printed before that: print `door_drill_jig`, push it into the door opening from outside (point up)
+   and drill through its guides, 4 mm then 4.5 mm (see [TUNNEL.md](TUNNEL.md)).
 8. **Roof.** On each slope, run a continuous bead of neutral-cure silicone down one face of the standing
    seam's upstand, push the front and back panels together, slide the seam cap over the rib from the eave
    end, and bolt cap and seam together (3 × M4 × 20). Carry the bead on past the seam's top end to the
@@ -618,66 +622,57 @@ the mouth, turns and reaches the door. Rain driven by the wind can't follow the 
 
 ![Entrance tunnel on legs: a ramp down to the ground](renders/tunnel_legs.png)
 
-![The deck frame under the tunnel: corner posts, knee braces, beams, and the ramp on its stringers](renders/tunnel_legs_below.png)
+![The base under the landing: four pillars and two crossing vaults](renders/tunnel_legs_below.png)
 
 With the house on its legs, the tunnel reaches down to the ground (`tun_ground`, on automatically when
-`mount = "none"`). The cat comes in at ground level, walks up a 30° ramp with grip ridges to a flat landing
-at the door, and turns the same corner.
+`mount = "none"`). The cat comes in at ground level, walks up a 27° ramp with grip ridges to a flat landing
+at the door, and turns the same corner. Redesigned 2026-12-05: [TUNNEL.md](TUNNEL.md) has the reasons, the
+options that were compared, and the drilling instructions for corners that are already printed.
 
-- **A deck underneath.** Below the floor it's framed like a timber deck, and every piece carries load (see
-  STRUCTURAL.md section 9):
-  - The landing's floor sits on three joists across the tunnel.
-  - The joists sit on beams round the landing's edge. The back beam is the ledger against the house, held
-    by the door bolts.
-  - The beams sit on four corner posts with flared feet.
-  - Knee braces at each post's head stop the frame racking either way.
-  - The ramp is built like a stair: two stringers under its walls, hung from the landing at the top and
-    resting on the ground at the foot, with cleats across them under the floor.
-  - `tun_base = "keel"` brings back the earlier V-belly and keel.
-- **Two printed pieces and a second roof.**
-  - The door section (`tunnel_body`) is the landing.
-  - The ramp extension (`tunnel_ramp`) carries the whole ramp, down to the mouth 300 mm along from the door
-    centre. It slides into the landing on two splice plates (4 × M4 × 16 with nuts).
-  - The main tunnel roof spans both pieces and screws into both, which ties them together. A second, lower
+![Exploded: box, base, ramp and roofs](renders/tunnel_legs_exploded.png)
+
+- **Three printed pieces and two roofs.**
+  - The landing box (`tunnel_body`): walls, floor and door boss, with a flat underside.
+  - The base (`tunnel_base`): four pillars with flared feet under two crossing pointed vaults. The box is
+    screwed onto it from inside (4 countersunk #8 self-tapping screws into the pillar heads).
+  - The ramp (`tunnel_ramp`): a flat slab between two walls, down to the mouth 300 mm along from the door
+    centre. It slides over two tongues on the box (4 × M4 × 16 with nuts), which carry its upper end; its lower
+    end rests on the ground.
+  - The main tunnel roof spans the box and the top of the ramp and screws into both. A second, lower
     roof (`tunnel_ramp_roof`) covers the rest of the ramp, sloping down under the house's eave, and tucks
-    under the main roof.
+    under the main roof. Both roofs are unchanged.
 - **Cottage look.** The outer wall has the same horizontal siding grooves as the house, and four clear
   windows with raised trim frames: 78 × 88 mm panes (88 upright) of 2 mm polycarbonate in pockets on the inside, sealed
   with silicone. The cat can see out, and the tunnel is light inside. `tun_windows = false` or
   `tun_siding = false` leaves them out.
 - **Drainage.**
-  - The landing falls 1.5° towards the ramp, away from the door, with four drain holes at its low end. Water
-    a wet cat brings in can't run into the house.
-  - The ramp's grip ridges have gaps, so water runs straight down and out of the mouth, where more drain
-    holes let it into the ground.
+  - The landing falls 1.5° towards the ramp, away from the door, and ends 1 mm above the ramp. Water
+    a wet cat brings in runs onto the ramp, not into the house. There are no drain holes.
+  - The ramp's grip ridges have gaps, so water runs straight down and out of the mouth.
   - The window trims have sloped sills.
-- **Printing (2026-12-04).** Both pieces print standing up, in one piece each, on **Bambu Studio's own tree
-  supports**: the one exception to the rule of supports built into the parts. The first landing printed on a
-  modelled support tree, and the nozzle knocked the tree over at the joists; the modelled trees are still in the
-  model, off (`tun_deck_slicer_supports`).
-  - The project file sets them on the two parts: organic trees, manual (only where painted), from the bed only,
-    40° threshold, and "critical regions only" on the landing. `tools/fix_3mf.py` keeps those settings.
-  - Painted: the undersides of the landing's joists, beams and floor, and of the ramp's floor, cleats and
-    stringers. `tools/carry_paint.py` carries the painting across a mesh swap.
-  - The lintel keeps its built-in comb.
-- **Rain.** Dry in every case tested (up to 43 mph), because the mouth is farther from the door.
-- **Bolting to the house (2026-12-04).** The posts carry the weight; two bolts through the door ring's side
-  holes, at door height, hold the tunnel against the wall. (Corners printed before 2026-12-04 have no door holes:
-  drill them, see Assembly step 7.) The other four holes stay empty: the top two fall in
-  the open doorway and the bottom two inside the landing's floor.
-  - Beside the closed end, the landing has an **ear** against the wall. Its bolt (M4 × 25) goes from the inner
-    ring inside the house, through the wall and the ear; the nut is on the ear, outside the tunnel.
-  - Beside the joint, the ramp carries the round boss on. Its bolt (**M4 × 30**) goes through the wall, the
-    boss, the ramp's back wall and the splice plate behind it; the nut is on the splice plate inside the
-    tunnel: reach in through the door to hold it.
+- **Printing.** No slicer supports and the default 5 mm brim: every piece lies on a broad flat face.
+  - The box prints floor down (91 % of its footprint on the bed).
+  - The base prints **upside down**, on its flat top (78 %), so the vaults have no overhang. 5 % infill.
+  - The ramp prints **lying on its slab** (75 %), tilted 27° so its walls stay upright. Its two window heads
+    have built-in breakaway combs: snip the tabs and twist them out.
+  - `python3 -I tools/overhang_check.py stl/<part>.stl` lists what overhangs are left in a part.
+- **Rain.** Dry in every case tested (up to 43 mph), because the mouth is farther from the door. On legs
+  there is no lintel over the mouth (see RAIN.md).
+- **Bolting to the house.** The tunnel stands on its own feet. Four M4 × 30 hold it against the wall: on
+  the door's bolt circle, 40° above and below the horizontal each side, through the box's back wall and
+  boss, the house wall and the inner ring. Their heads are inside the tunnel on sealing washers, the nuts
+  inside the house. The box's holes are upright slots, so nothing is forced if the ground settles.
+  - Corners printed before 2026-12-05 don't have these four holes: drill them with the printed guide
+    (`door_drill_jig`, see [TUNNEL.md](TUNNEL.md)).
+  - The door ring's own six holes aren't used on legs. If the two side ones are drilled, plug them (M4 × 12
+    with a sealing washer, or silicone); the box hides the other four.
 - **Fitting.**
-  1. Run a bead of silicone round the back of the landing's boss and ear, and of the ramp's boss piece.
-  2. Stand the landing in place, its boss in the cut-out round the door and its ear against the wall.
-  3. Slide the extension's splice plates inside the landing's open end and bolt them (4 × M4 × 16).
-  4. Bolt both to the house: M4 × 25 through the ear, M4 × 30 through the ramp's boss and splice plate, both
-     with the inner ring inside.
-  5. Set the panes in silicone.
-  6. Screw on both roofs (8 roofing screws).
+  1. Screw the box onto the base (4 screws, from inside the box).
+  2. Run a bead of silicone round the back of the box's boss. Stand the tunnel against the house, boss in the
+     cut-out round the door, and bolt it (4 × M4 × 30, inner ring inside) once its feet sit firmly.
+  3. Slide the ramp over the box's tongues and bolt it (4 × M4 × 16).
+  4. Set the panes in silicone.
+  5. Screw on both roofs (8 roofing screws).
 
 ## Printed support brackets (optional)
 
