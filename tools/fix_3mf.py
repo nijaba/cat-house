@@ -35,9 +35,12 @@ FORCE = ['brim_type', 'brim_width', 'enable_support', 'support_type', 'wall_loop
 FORCE_FILAMENT = ['activate_air_filtration', 'during_print_exhaust_fan_speed', 'complete_print_exhaust_fan_speed']
 # printer settings we change: the H2D's cooling filter (it has no "air filtration" of its own)
 MACHINE_SET = {'cooling_filter_enabled': '1'}
-# filament colour shown in Bambu Studio, by project file: white roof, grey walls, green trim, black ASA-CF pane guides
-COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', '#3F7D4E'), ('_tunnel_body', '#3F7D4E'), ('_ridge_beam', '#3F7D4E'),
-           ('_test_coupons', '#FFFFFF'), ('_test_breakaway', '#A7ABAD'), ('_pane_jig', '#000000')]
+# filament colour shown in Bambu Studio, by project file: white roof, grey walls, green trim, black ASA-CF pane guides.
+# GREEN is the owner's green ASA as saved from Bambu Studio (2026-12-06). Only the first filament, the one the parts
+# print with, is set: other filaments a file was saved with (the printer's AMS spools) keep their own colours.
+GREEN = '#00A6A0'
+COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', GREEN), ('_tunnel_body', GREEN), ('_ridge_beam', GREEN),
+           ('_test_coupons', '#FFFFFF'), ('_test_key', GREEN), ('_test_breakaway', '#A7ABAD'), ('_pane_jig', '#000000')]
 # Brim rule (ASA): every part gets the project's 5 mm outer brim against warping. A part taller than 100 mm whose
 # first layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm, set on the part
 # itself. Measured 2026-11-26: ridge caps 272 mm tall on 8 %; 10 mm wasn't enough for them, 30 mm held (trim1,
@@ -151,8 +154,10 @@ def fix(path):
             f = [diff_keys(cfg, flatten('filament', n)) if n in index('filament') else '' for n in fils]
             f = [';'.join(sorted(set(filter(None, x.split(';'))) | {k for k in FORCE_FILAMENT if k in cfg})) for x in f]
             for key, colour in COLOURS:
-                if key in os.path.basename(path) and 'filament_colour' in cfg:
-                    cfg['filament_colour'] = [colour] * len(cfg['filament_colour'])
+                if key in os.path.basename(path):
+                    for k in ('filament_colour', 'filament_multi_colour'):
+                        if cfg.get(k):
+                            cfg[k] = [colour] + list(cfg[k][1:])
             for k, v in MACHINE_SET.items():
                 if k in cfg:
                     cfg[k] = v
