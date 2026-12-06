@@ -2,10 +2,11 @@
 in stl/ (or stl/test/, stl/jig/) with the same bounding box, triangle count and volume. An object split into parts
 in Bambu Studio (trim1's ridge caps) is compared as a whole.
 
-Usage: python3 -I tools/check_3mf.py release/*.3mf   (exit 1 on any mismatch; *_sliced.3mf files are skipped)
+Usage: python3 -I tools/check_3mf.py [file.3mf ...]   (default: every release/*.3mf; *_sliced.3mf files are skipped;
+       exit 1 on any mismatch, a missing file, or no file checked)
 Run tools/swap_meshes.py on a file that fails.
 """
-import os, re, struct, sys, zipfile
+import glob, os, re, struct, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -50,9 +51,13 @@ def object_tris(files, top, oid):
 
 def main():
     cache, bad = {}, 0
-    for path in sys.argv[1:]:
-        if path.endswith('_sliced.3mf'):
-            continue
+    paths = [p for p in sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'release', '*.3mf'))) if not p.endswith('_sliced.3mf')]
+    missing = [p for p in paths if not os.path.isfile(p)]
+    if missing:
+        raise SystemExit(f'no such file: {", ".join(missing)}')
+    if not paths:
+        raise SystemExit('no .3mf file to check')
+    for path in paths:
         with zipfile.ZipFile(path) as z:
             files = {n: z.read(n) for n in z.namelist()}
         ms = files['Metadata/model_settings.config'].decode()
@@ -82,7 +87,7 @@ def main():
                 print(f'{os.path.basename(path)}: {name}: {problem}')
             seen[name] = seen.get(name, 0) + 1
         print(f'{os.path.basename(path)}: {sum(seen.values())} objects checked')
-    print(f'{bad} mismatch(es)')
+    print(f'{len(paths)} file(s) checked, {bad} mismatch(es)')
     sys.exit(1 if bad else 0)
 
 
