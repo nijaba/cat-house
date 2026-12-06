@@ -969,15 +969,17 @@ module tunnel_roof_local() {
     union() {
       translate([x0, y0, 0]) cube([x1 - x0, -y0 - 2, t]);   // 2 mm off the siding: the double slope leans the back edge in
       translate([x0, -6, 0]) cube([90 - x0, 4, t + 10]);    // flashing upstand against the wall (stops short of the roof latch)
-      // fish-scale shingles, courses running along x and stepping down towards the outer edge
-      translate([0, 0, t - roof_t]) multmatrix([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0]])
-        translate([y0, 0, 0]) shingles_strip(x0 + 2, x1 - 2, -y0 - 6);
+      // fish-scale shingles: courses run across the roof and step down towards the mouth, the way it falls
+      // (tun_ax = 9 degrees that way, only tun_ay = 3 outwards; before 2026-12-06 they stepped towards the outer edge)
+      tun_roof_shingles(x1, y0, x1 - x0 - 2, t);
     }
     for (p = tun_tabs) translate([p[0], p[1], -1]) cylinder(d = screw_clear, h = 20, $fn = 16);
   }
 }
-// the shingles module works along u from an eave at u = 0; here the eave is the outer edge
-module shingles_strip(vA, vB, Lsh) shingles(vA, vB, Lsh);
+// the shingles module works along u from an eave at u = 0; here the eave is the low end at x = xe, and u runs back
+// up the roof towards -x
+module tun_roof_shingles(xe, y0, Lsh, t) translate([0, 0, t - roof_t]) multmatrix([[-1, 0, 0, xe], [0, 1, 0, 0], [0, 0, 1, 0]])
+  shingles(y0, -6, Lsh);
 module tunnel_roof_world() scale([entry_sx, 1, 1]) tun_plane() tunnel_roof_local();
 
 // siding on the outer face of the front wall above the walking surface: V-grooves every 25 mm, like the house
@@ -1252,8 +1254,7 @@ module tunnel_ramp_roof_local() {
   difference() {
     union() {
       translate([0.5, y0, 0]) cube([x1 - 0.5, -y0 - 2, t]);
-      translate([0, 0, t - roof_t]) multmatrix([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0]])
-        translate([y0, 0, 0]) shingles_strip(16, x1 - 2, -y0 - 6);
+      tun_roof_shingles(x1, y0, x1 - 16, t);   // the first 14 mm tuck under the door section's roof
     }
     for (p = tun_ramp_tabs) translate([p[0], p[1], -1]) cylinder(d = screw_clear, h = 20, $fn = 16);
   }
