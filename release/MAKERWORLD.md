@@ -1,6 +1,6 @@
 # MakerWorld release plan: Cat Cottage
 
-Status (2026-11-20): files and texts are ready. Publishing is **blocked on real print photos**: MakerWorld
+Status (2026-12-06): files and texts are ready. Publishing is **blocked on real print photos**: MakerWorld
 won't accept the model without them (see section 1).
 
 ## 1. What MakerWorld requires, and where we stand
@@ -18,7 +18,7 @@ on 2026-11-20.
 | Upload type | "Original", since it isn't a remix. | ✅ |
 | Files | Raw model files (STL, SCAD and STEP are all accepted) plus a Bambu Studio 3MF as the print profile. Don't split one model across several uploads or profiles; variants go on separate plates. | ✅ `stl/*.stl`, `cat_house.scad`, and two profiles in this folder (see section 2). |
 | Cloud slicing check | Each profile is re-sliced in the cloud: 5 min per plate, 15 min per file. It must use Bambu printer and filament presets only, and parts must stay clear of the plate edges and avoidance zones. | ✅ Local slicing with the stock Bambu ASA / H2D presets takes about 20–60 s per plate. Re-check the edge clearance in Bambu Studio after naming the plates. |
-| Printer compatibility | The upload page lists the printers to check. | ⚠️ The corner modules are 317 mm tall, so only the H2 series fits (H2D and H2S). Untick the X1, P1, A1 and P2S. |
+| Printer compatibility | The upload page lists the printers to check. | ⚠️ The corner modules are 320 mm tall, so only the H2 series fits (H2D and H2S). Untick the X1, P1, A1 and P2S. |
 | Title, description, category, tags | Required, and they must match the files. Profile titles must not say "fast", "best", "perfect", "guaranteed" or "official". | ✅ Drafted in section 3. |
 | Licence | Choose one: Standard Digital File License, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, CC BY-ND, CC BY-NC-ND or CC0. (CC0 additionally needs a photo of your own print.) | ✅ **CC BY-NC-SA 4.0** (decided 2026-11-20). |
 | AI-generated content | MakerWorld asks creators to label models that are "mostly or entirely AI-generated" as AIGC; mislabelled models can lose visibility or be removed. AI-generated images are not allowed as model photos. | ✅ **Tick the AIGC label** (decided 2026-11-20) and keep the one-line note at the end of the description. The OpenSCAD renders are not AI images, but keep them in the gallery after the real photos, not as the cover. |
@@ -29,28 +29,43 @@ on 2026-11-20.
 
 ## 2. Files to upload
 
-- **Raw files:** every STL in `stl/` (44 files, plus the test pieces in `stl/test/`), `cat_house.scad`, and the README as the printing guide
-  (paste its key sections into the description).
-- **Print profile 1 — "On legs":** `release/cat_cottage_H2D_on_legs.3mf`, 12 plates on the H2D with a
-  0.6 mm nozzle, 0.30 mm layers, Bambu ASA, the textured PEI plate, 4 walls, 15 % gyroid and a 5 mm brim.
-  The big parts (corners, roof panels) get a plate each; the small parts share plates.
+- **Raw files:** every STL in `stl/` (49 files, the cushion mat tile, the door drill guide and the optional ridge beam included), the 8 test
+  pieces in `stl/test/` and the 3 pane-cutting guides in `stl/jig/`, `cat_house.scad`, and the README as the
+  printing guide (paste its key sections into the description).
+- **Print profile 1 — "On legs":** `release/cat_cottage_H2D_on_legs.3mf`, 13 plates on the H2D with a
+  0.6 mm nozzle, 0.30 mm layers, Bambu ASA, the textured PEI plate, 4 walls, 15 % gyroid and a 5 mm brim
+  (wider on the parts the README's brim rule names). The big parts (corners, roof panels) get a plate each; the
+  small parts share plates, and the ridge caps get the last plate to themselves (painted tree supports,
+  30 mm brim).
 - **Print profile 2 — "Fence or tree mount with landing ledge":** `release/cat_cottage_H2D_mounted.3mf`
-  (13 plates). It uses the `_mount` corners and roof panels, the step-less door surround and the ledge, and
+  (14 plates). It uses the `_mount` corners and roof panels, the step-less door surround and the ledge, and
   holds both mount sets, so the description says to print either the fence or the tree plates.
 - **Print profile 3 — "Printed support brackets (optional)":** `release/cat_cottage_H2D_printed_brackets.3mf`
   (2 plates, one bracket each, 6 walls and 40 % gyroid). For mounted houses that use printed brackets
   instead of steel ones.
-- **Print profile 4 — "Entrance tunnel (optional)":** `release/cat_cottage_H2D_entrance_tunnel.3mf`
+- **Print profile 4 — "Entrance tunnel, mounted (optional)":** `release/cat_cottage_H2D_entrance_tunnel.3mf`
   (2 plates: body and roof). The `_away` STLs are for wall mounting.
+- **Print profile 4b — "Entrance tunnel on legs (optional)":** `release/cat_cottage_H2D_tunnel_body.3mf`
+  (4 plates: landing box, ramp, base upside down at 5 % infill, door drill guide). The landing box has Bambu's
+  tree (auto) supports under its window heads, set on the part. The two tunnel roofs are in the per-colour roof
+  file below; for this profile, add them as raw STLs or as two more plates.
+- Profiles 2–4b are allowed as separate profiles because each is a variant with different parts.
 - **Print profile 5 — "TPU mesh mat under the cushion (optional)":** `release/cat_cottage_H2D_cushion_mat.3mf`
   (1 plate, print it 4 times). This one needs a **0.8 mm hot end** and **Bambu TPU 95A HF** from the
   external spool: 0.56 mm layers, 1 wall, no top or bottom layers, gyroid graded from 20 % to 7 %.
   About 1.6 h and 82 g per tile. Say so in the profile description, since it is the only profile that
   does not use the 0.6 mm nozzle and ASA.
-- **Plate names** are set in every release 3MF by `tools/name_plates.py` ("Corner FL + ridge caps + small parts", …,
-  "Tree plate (tree mount only)"); run it again after re-exporting a project file. Open each 3MF once in
-  Bambu Studio and slice to confirm before uploading. This is allowed as a separate profile
-  because it is a variant with different parts.
+- **Print profile 6 — "Pane cutting guides (optional)":** `release/cat_cottage_H2D_pane_jig.3mf` (1 plate), in
+  ASA-CF, which needs a hardened nozzle; about 0.11 kg and 2.4 h.
+- **Print profile 7 — "Ridge beam (optional)":** `release/cat_cottage_H2D_ridge_beam.3mf` (1 plate: the beam
+  and its 2 end plates, no supports), about 125 g and 2.2 h. For a roof cats will sit on.
+- **Per-colour files for the on-legs build with the tunnel** (what I printed): `on_legs_walls` (4 plates),
+  `on_legs_tunnel_roof` (6), `tunnel_body` (4), `trim1_ridge_caps` (1), `trim2_supported` (2) and
+  `trim3_small` (3). A profile is one 3MF, so these can't be one profile; attach them as raw files and point to
+  the README's print order.
+- **Plate names** are set in every release 3MF by `tools/name_plates.py` (for example "Corner FL + small parts"
+  in `on_legs`, "Tunnel base (upside down)" in `tunnel_body`); run it again after re-exporting a
+  project file. Open each 3MF once in Bambu Studio and slice to confirm before uploading.
 
 ## 3. Listing text (draft)
 
@@ -80,24 +95,27 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 > screws on a fence, or on a strapped tree plate; two steel shelf brackets carry it from below.
 > Checked by hand for a 20 kg load.
 >
-> **Prints without supports** on a Bambu Lab **H2D or H2S**. The corner modules are 317 mm tall, so
-> it needs an H2-series build volume. There are 4 corner modules that bolt together, 4 roof panels,
-> a ridge cap, the door surround and the legs.
+> **Supports are built in** as breakaway combs that snap out; only the ridge caps (and the on-legs tunnel's
+> landing box) use the slicer's tree supports, already set in the profiles. Prints on a Bambu Lab **H2D or
+> H2S**: the corner modules are 320 mm tall, so it needs an H2-series build volume. There are 4 corner modules
+> that bolt together, 4 roof panels, a ridge cap, the door surround, the escape hatch and the legs.
 >
 > **Material:** ASA is strongly recommended for outdoor use; PLA softens in summer sun. Light colours
 > keep it cooler.
-> **Filament:** 4.2 kg on legs, 4.5 kg on a fence, 5.1 kg on a tree, so buy 5–6 × 1 kg spools.
+> **Filament** (0.6 mm nozzle): 5.7 kg on legs, 6.0 kg on a fence, about 6.7 kg on a tree, so buy 6–8 × 1 kg
+> spools in one colour. On legs with the entrance tunnel, in three colours: 6.7 kg, 9 spools.
 > **Opening roof:** one slope lifts on a ridge hinge and stays open on its own, held shut by two
 > turn-button latches, so you can swap the cushion without tools. A rib under the ridge cap and foam
 > under the lid keep it watertight. A glazed peek window shows whether the cat is home.
 > A one-way escape flap in the back wall lets the cat out but stays shut against wind.
-> **Print time:** about 130 h with a 0.4 mm nozzle; a 0.6 mm nozzle is much faster on the big parts.
+> **Print time:** about 100 h on legs with the 0.6 mm nozzle, about 120 h with the entrance tunnel. A 0.4 mm
+> nozzle takes about half as long again.
 > **Optional mesh mat:** four TPU tiles fill the floor under the cushion and keep it off the wet. They
 > print in TPU 95A HF on a 0.8 mm hot end (about 1.6 h each); the rest of the house is ASA.
 > **Hardware:** stainless M4/M5/M6 bolts and #8 roofing screws with EPDM washers (full list in the
 > BOM).
 >
-> **Assembly:** (paste the 8 assembly steps from the README)
+> **Assembly:** (paste the 12 assembly steps from the README)
 >
 > *Designed in OpenSCAD with the help of an AI assistant (Claude); every part was test-sliced, and the
 > photos show my own print.*
@@ -105,10 +123,13 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 > Source (OpenSCAD, build script, guide): https://github.com/nijaba/cat-house
 
 **Print profile titles:**
-- `H2D 0.6 · ASA · On legs · 12 plates`
-- `H2D 0.6 · ASA · Fence/tree mount + landing ledge · 13 plates`
+- `H2D 0.6 · ASA · On legs · 13 plates`
+- `H2D 0.6 · ASA · Fence/tree mount + landing ledge · 14 plates`
 - `H2D 0.6 · ASA · Printed support brackets · 2 plates`
-- `H2D 0.6 · ASA · Entrance tunnel · 2 plates`
+- `H2D 0.6 · ASA · Entrance tunnel, mounted · 2 plates`
+- `H2D 0.6 · ASA · Entrance tunnel on legs · 4 plates`
+- `H2D 0.6 · ASA-CF · Pane cutting guides · 1 plate`
+- `H2D 0.6 · ASA · Ridge beam · 1 plate`
 - `H2D 0.8 · TPU 95A HF · Mesh mat under the cushion · print 4×`
 
 ## 4. Where to announce, in order
@@ -137,10 +158,10 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 
 **Bambu forum / r/BambuLab**
 
-> **Title:** I designed a weatherproof outdoor cat cottage for the H2D: 4 kg of ASA, no supports
+> **Title:** I designed a weatherproof outdoor cat cottage for the H2D: 6 kg of ASA, supports built in
 >
 > Our outdoor cat needed a proper house for Florida weather, so I designed one to use the H2D's full
-> build height. It has 4 corner modules (317 mm tall) that bolt together, a fish-scale shingle roof in
+> build height. It has 4 corner modules (320 mm tall) that bolt together, a fish-scale shingle roof in
 > 4 panels, and a round door with a rain hood. The floor has drainage ribs and sits on legs, and louvres
 > vent the heat.
 >
@@ -148,14 +169,14 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 > MakerWorld's Customize button. You can stand it on legs or mount it on a fence, wall or tree, with
 > a landing ledge to the door.
 >
-> Print profiles for the H2D are included (10–11 plates, Bambu ASA, about 130 h). Free on MakerWorld:
+> Print profiles for the H2D are included (13–14 plates, Bambu ASA, about 100 h). Free on MakerWorld:
 > [link]
 >
 > Happy to answer questions about the design, ASA on the H2D, or holding up in a hurricane season.
 
 **r/functionalprint**
 
-> **Title:** Outdoor cat house that drains, vents and survives the Florida sun (ASA, 4 kg)
+> **Title:** Outdoor cat house that drains, vents and survives the Florida sun (ASA, 6 kg)
 >
 > [photo of the cat in the house] Bolt-together modules, shingled roof with a standing seam, raised
 > floor with 124 drain holes, slanted louvres. Stainless hardware throughout. Hangs on a fence with a
@@ -180,7 +201,7 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 
 **Short-video caption**
 
-> Printed a cottage for our outdoor cat 🐈 4 kg of ASA, 130 hours, zero supports. Free files on
+> Printed a cottage for our outdoor cat 🐈 6 kg of ASA, 100 hours, supports built in. Free files on
 > MakerWorld. #3Dprinting #BambuLab #H2D #cathouse #catsofinstagram
 
 ## 6. Remaining to-do before publishing

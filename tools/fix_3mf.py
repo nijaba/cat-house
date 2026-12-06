@@ -9,23 +9,26 @@ Supports are built into the parts (breakaway combs and lattices in cat_house.sca
 Only the hinge test coupon, the ridge caps and the on-legs landing box (its window heads) get slicer supports; any per-object support switched on
 by an older version of this script is removed from the other parts.
 
+It also blanks the Bambu account number Bambu Studio writes into a project it saves (DesignerUserId, ...).
+Stops with an error, before writing, if a file is not laid out as expected.
+
 Usage: python3 -I tools/fix_3mf.py release/*.3mf
 """
 import json, os, re, sys, zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # (python3 -I leaves the script's folder out)
+sys.dont_write_bytecode = True   # no tools/__pycache__
+from find_tools import bambu_profiles
+
 # Bambu Studio's built-in profiles: $BAMBU_PROFILES, the macOS app, or the Linux flatpak
-BBL = next((p for p in [os.environ.get('BAMBU_PROFILES', ''), '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL']
-            + [os.path.join(r, 'files/share/BambuStudio/profiles/BBL') for base in
-               (os.path.expanduser('~/.local/share/flatpak/app/com.bambulab.BambuStudio/current/active'),
-                '/var/lib/flatpak/app/com.bambulab.BambuStudio/current/active') for r in [base]]
-            if p and os.path.isdir(p)), '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL')
+BBL = bambu_profiles()
 SKIP = {'name', 'from', 'inherits', 'setting_id', 'instantiation', 'version', 'compatible_printers',
         'compatible_printers_condition', 'renamed_from', 'type', 'description', 'filament_id',
         'print_settings_id', 'filament_settings_id', 'printer_settings_id'}
 # the on-legs landing box (2026-12-05, the owner's test in Bambu Studio): tree(auto) holds up its window heads
-NEEDS_SUPPORT = {'hinge_cap.stl', 'ridge_pair.stl', 'tunnel_body.stl'}
+NEEDS_SUPPORT = {'hinge_cap.stl', 'ridge_pair.stl', 'ridge_front.stl', 'ridge_back.stl', 'tunnel_body.stl'}
 SUPPORT_KEYS = ('enable_support', 'support_type', 'support_threshold_angle', 'support_on_build_plate_only',
-                'support_critical_regions_only', 'max_bridge_length', 'support_style')
+                'support_critical_regions_only', 'max_bridge_length', 'support_style', 'bridge_no_support')
 # settings Bambu's built-in profile may leave to the app's own defaults: always record them as ours
 FORCE = ['brim_type', 'brim_width', 'enable_support', 'support_type', 'wall_loops', 'sparse_infill_density',
          'sparse_infill_pattern', 'top_shell_layers', 'bottom_shell_layers']
@@ -33,23 +36,30 @@ FORCE_FILAMENT = ['activate_air_filtration', 'during_print_exhaust_fan_speed', '
 # printer settings we change: the H2D's cooling filter (it has no "air filtration" of its own)
 MACHINE_SET = {'cooling_filter_enabled': '1'}
 # filament colour shown in Bambu Studio, by project file: white roof, grey walls, green trim, black ASA-CF pane guides
-COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', '#3F7D4E'), ('_tunnel_body', '#3F7D4E'),
+COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', '#3F7D4E'), ('_tunnel_body', '#3F7D4E'), ('_ridge_beam', '#3F7D4E'),
            ('_test_coupons', '#FFFFFF'), ('_test_breakaway', '#A7ABAD'), ('_pane_jig', '#000000')]
 # Brim rule (ASA): every part gets the project's 5 mm outer brim against warping. A part taller than 100 mm whose
 # first layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm, set on the part
-# itself. Measured 2026-11-26: ridge caps 272 mm tall on 8 %. The on-legs tunnel's parts (2026-12-05 redesign) keep
+# itself. Measured 2026-11-26: ridge caps 272 mm tall on 8 %; 10 mm wasn't enough for them, 30 mm held (trim1,
+# 2026-12-05), whether printed as the pair or one by one. The on-legs tunnel's parts (2026-12-05 redesign) keep
 # the 5 mm: the landing box sits on 91 % of its footprint, the ramp on 75 % and the base, upside down, on 78 %.
-BRIM = {'ridge_front.stl': 10, 'ridge_back.stl': 10, 'ridge_pair.stl': 30, 'hinge_cap.stl': 8, 'leg.stl': 6}
+BRIM = {'ridge_front.stl': 30, 'ridge_back.stl': 30, 'ridge_pair.stl': 30, 'hinge_cap.stl': 8, 'leg.stl': 6}
 # Sparser infill where the walls carry the load and the infill only holds up the top skin: the on-legs tunnel's base
 # (four pillars and two vaults, printed upside down).
 INFILL = {'tunnel_base.stl': 5}
 OBJECT_SUPPORT = [('enable_support', '1'), ('support_type', 'tree(auto)'), ('support_threshold_angle', '30'),
                   ('support_on_build_plate_only', '0')]
 # the ridge caps (2026-12-05, the owner's settings when printing trim1): painted organic trees in critical regions
-# only, on top of the built-in knuckle lattices, and a 30 mm brim (BRIM). (The on-legs tunnel had Bambu's trees too,
-# from 2026-12-04 until its redesign the next day; now only the landing box gets tree(auto), for its window heads.)
-TUNNEL_SUPPORT = {'ridge_pair.stl': [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
-                                     ('support_on_build_plate_only', '1'), ('support_critical_regions_only', '1')]}
+# only, on top of the built-in knuckle lattices, and a 30 mm brim (BRIM). The painting lives in the part's mesh (Bambu
+# Studio's paint_supports), which tools/swap_meshes.py and tools/set_objects.py can't carry over: a part listed here
+# whose mesh has no painting left gets OBJECT_SUPPORT, tree(auto), instead, so it isn't left with no supports at all.
+# (The on-legs tunnel had Bambu's trees too, from 2026-12-04 until its redesign the next day; now only the landing box
+# gets tree(auto), for its window heads.)
+PAINTED_SUPPORT = {'ridge_pair.stl': [('enable_support', '1'), ('support_type', 'tree(manual)'), ('support_style', 'tree_organic'),
+                                      ('support_on_build_plate_only', '1'), ('support_critical_regions_only', '1'),
+                                      ('bridge_no_support', '1')]}
+# metadata Bambu Studio fills in from the logged-in account: blanked in 3D/3dmodel.model
+ACCOUNT_META = r'DesignerUserId|[A-Za-z]*User(?:Id|Name)|[A-Za-z_]*user_(?:id|name)'
 
 _idx = {}
 
@@ -90,13 +100,33 @@ def diff_keys(project, system):
     return ';'.join(sorted(keys))
 
 
+def painted_objects(files):
+    """ids of the objects (as in model_settings.config) that have painted supports in their mesh"""
+    top = files['3D/3dmodel.model'].decode()
+    out = set()
+    for m in re.finditer(r'<object id="(\d+)"[^>]*>\s*<components>(.*?)</components>', top, re.S):
+        for path, sub in re.findall(r'<component p:path="/?([^"]+)" objectid="(\d+)"', m.group(2)):
+            mesh = re.search(r'<object id="%s"[^>]*>.*?</object>' % sub, files.get(path, b'').decode(), re.S)
+            if mesh and 'paint_supports="' in mesh.group(0):
+                out.add(m.group(1))
+    return out
+
+
 def fix(path):
+    def fail(what):
+        raise SystemExit(f'{path}: {what}; nothing written')
     z = zipfile.ZipFile(path)
     items = [(i, z.read(i.filename)) for i in z.infolist()]
     z.close()
+    files = {i.filename: d for i, d in items}
+    for need in ('Metadata/model_settings.config', 'Metadata/project_settings.config', '3D/3dmodel.model'):
+        if need not in files:
+            fail(f'no {need}')
     out = []
-    names = set(re.findall(r'<metadata key="name" value="([^"]+\.stl)"/>',
-                           next(d for i, d in items if i.filename == 'Metadata/model_settings.config').decode()))
+    names = set(re.findall(r'<metadata key="name" value="([^"]+\.stl)"/>', files['Metadata/model_settings.config'].decode()))
+    if not names:
+        fail('no object named *.stl in Metadata/model_settings.config')
+    painted = painted_objects(files)
     for info, data in items:
         if info.filename == 'Metadata/project_settings.config':
             cfg = json.loads(data)
@@ -106,8 +136,15 @@ def fix(path):
             # mismatch with the printer and reloads its default settings (2 walls, 3 shells, grid...), so match it
             if cfg.get('nozzle_diameter'):
                 cfg['extruder_nozzle_diameter'] = list(cfg['nozzle_diameter'])
+            # Bambu Studio 2.9.2 (2026-12) records each extruder's nozzle as "<volume type>#<count>"; its command line
+            # stops with "No valid nozzle found" on a file exported before that leaves the list empty
+            if not cfg.get('extruder_nozzle_stats') and cfg.get('nozzle_volume_type'):
+                cfg['extruder_nozzle_stats'] = [f'{v}#1' for v in cfg['nozzle_volume_type']]
             if cfg['print_settings_id'] not in index('process'):   # an older export renamed the profile
                 cfg['print_settings_id'] = cfg['print_settings_id'].rsplit(' ', 1)[0]
+            for kind, key in (('process', 'print_settings_id'), ('machine', 'printer_settings_id')):
+                if cfg.get(key) not in index(kind):
+                    fail(f'{key} "{cfg.get(key)}" is not one of Bambu Studio\'s {kind} profiles in {BBL}')
             p = diff_keys(cfg, flatten('process', cfg['print_settings_id']))
             p = ';'.join(sorted(set(filter(None, p.split(';'))) | {k for k in FORCE if k in cfg}))
             fils = cfg.get('filament_settings_id') or []
@@ -129,12 +166,20 @@ def fix(path):
 
             def add(m):
                 block = m.group(0)
-                name = re.search(r'<metadata key="name" value="([^"]+)"', block).group(1)
+                name = re.search(r'<metadata key="name" value="([^"]+)"', block)
+                if not name:
+                    fail(f'object {m.group(1)} has no name in Metadata/model_settings.config')
+                name = name.group(1)
                 kv = []
                 # drop any slicer supports set before, then set them again on the parts that need them
                 block = re.sub(r'\n\s*<metadata key="(%s)" value="[^"]*"/>' % '|'.join(SUPPORT_KEYS), '', block)
                 if name in NEEDS_SUPPORT:
-                    kv += TUNNEL_SUPPORT.get(name, OBJECT_SUPPORT)
+                    if name in PAINTED_SUPPORT and m.group(1) in painted:
+                        kv += PAINTED_SUPPORT[name]
+                    else:
+                        if name in PAINTED_SUPPORT:
+                            print(f'    {name}: no painted supports in its mesh, so tree(auto)')
+                        kv += OBJECT_SUPPORT
                 if name in BRIM:   # (replacing any brim an older version of this script set)
                     block = re.sub(r'\n\s*<metadata key="(brim_type|brim_width)" value="[^"]*"/>', '', block)
                     kv += [('brim_type', 'outer_only'), ('brim_width', str(BRIM[name]))]
@@ -146,11 +191,18 @@ def fix(path):
                 extra = ''.join(f'\n    <metadata key="{k}" value="{v}"/>' for k, v in kv)
                 return re.sub(r'(<metadata key="name" value="[^"]+"/>)', r'\1' + extra, block, count=1)
 
-            text, n = re.subn(r'<object id="\d+">.*?</object>', add, text, flags=re.S)
+            text, n = re.subn(r'<object id="(\d+)">.*?</object>', add, text, flags=re.S)
+            if not n:
+                fail('no <object id="..."> in Metadata/model_settings.config')
             hits = len(re.findall(r'<metadata key="enable_support" value="1"/>', text))
             brims = len(re.findall(r'<metadata key="brim_width" value="\d+"/>', text))
             if hits or brims:
                 print(f"    per-object: supports on {hits}, wider brim {brims}")
+            data = text.encode()
+        elif info.filename == '3D/3dmodel.model':
+            text, n = re.subn(r'(<metadata name="(?:%s)">)[^<]+(</metadata>)' % ACCOUNT_META, r'\1\2', data.decode())
+            if n:
+                print(f'{os.path.basename(path)}: blanked {n} account field(s) in 3D/3dmodel.model')
             data = text.encode()
         out.append((info, data))
     tmp = path + '.tmp'

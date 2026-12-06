@@ -21,7 +21,7 @@ Not yet test-printed. The numbers below come from the model, `tools/overhang_che
 ## What stays as it is
 
 - Both tunnel roofs (`tunnel_roof`, `tunnel_ramp_roof`): same sizes, same tabs, same screw positions.
-- The four polycarbonate panes (78 × 88 mm) and their pockets and openings.
+- The four polycarbonate panes (77 × 88 mm, in 78.6 × 88.6 mm pockets) and their openings.
 - The four corner modules. They need four more holes (below); nothing else.
 - The mouth (300 mm from the door centre), the landing's height and its 1.5° fall away from the door.
 
@@ -49,7 +49,9 @@ one: arches and vaults have no overhang when they are printed crown down.
 
 - **`tunnel_body`, the landing box.** The landing's walls, floor and door boss, with a flat underside. Prints floor
   down: 192 × 164 × 183 mm, 91 % of its footprint on the bed. The doorway is an open teardrop, so its sides rise
-  at 45° and need nothing under them. The only bridges are the 20 mm window heads. Those print on Bambu's tree (auto) supports, set on the part in the project file (the owner's
+  at 45° and need nothing under them. The two windows are 70 mm wide, but their top corners are cut at 45°
+  (25 mm each side), so each head is a 20 mm flat; the pane pockets above them have 45° roofs. The box prints
+  on Bambu's tree (auto) supports under the window heads, set on the part in the project file (the owner's
   test, 2026-12-05).
 - **`tunnel_base`, the base.** Four pillars with flared feet, joined by two crossing pointed barrel vaults of
   true circular arcs, like a cathedral crossing. Prints upside down on its flat top: 198 × 180 × 108 mm, 78 %
@@ -58,19 +60,19 @@ one: arches and vaults have no overhang when they are printed crown down.
 - **`tunnel_ramp`, the ramp.** A flat 6 mm slab at 27° between two walls, with the ramp's two windows. Prints lying
   on the slab (the part is rotated 27°, so its walls stay upright): 306 × 161 × 169 mm, 75 % contact. The window
   heads have built-in breakaway combs. Its layer lines run at 27° to the siding grooves; that is the visible cost.
-- **No lintel on legs.** The rain test with this tunnel shows the doorway dry in all 25 wind directions without
-  it (RAIN.md), and without it the ramp needs no bridge.
+- **No lintel on legs.** The rain test with this tunnel shows the doorway dry in all 25 cases (8 directions ×
+  3 angles plus vertical, RAIN.md) without it, and without it the ramp needs no bridge.
 - **No drain holes.** The landing falls 1.5° and runs over a 1 mm step onto the ramp, which runs out of the mouth.
 
-Sliced in Bambu Studio 2.09.02 (0.6 mm nozzle, 0.30 mm layers, ASA, supports off):
+Sliced in Bambu Studio 2.09.02 (0.6 mm nozzle, 0.30 mm layers, ASA, tree (auto) supports on the landing box):
 
 | Plate | ASA | Time |
 |---|---|---|
-| Landing box | 387 g | ≈ 6.7 h |
+| Landing box | 394 g | ≈ 6.8 h |
 | Ramp | 403 g | ≈ 6.9 h |
-| Base, upside down, 5 % infill | 267 g | ≈ 4.5 h |
+| Base, upside down, 5 % infill | 267 g | ≈ 4.4 h |
 | Door drill guide | 70 g | ≈ 1.5 h |
-| In all | 1.13 kg | ≈ 19.5 h |
+| In all | 1.13 kg | ≈ 19.6 h |
 
 The old landing and ramp took 1.55 kg and about 32 h.
 
@@ -142,7 +144,7 @@ To take it off: roofs, the four tongue bolts, the four house bolts. The box and 
 
 - **Printability.** `python3 -I tools/overhang_check.py stl/tunnel_body.stl` (and the others) lists every
   downward face shallower than 45° that isn't on the bed. What's left: the box's 20 mm window-head bridges and
-  bolt-hole tops, the ramp's window heads (on their combs) and a few 2 mm ledges.
+  bolt-hole tops (the heads on tree supports), the ramp's window heads (on their combs) and a few 2 mm ledges.
 - **Fit.** `tools/tunnel_clash.scad` intersects the tunnel's parts with each other, the house, the roofs and the
   legs. Every pair comes out empty or as a zero-volume contact face.
 - **Load.** STRUCTURAL.md, sections 8 and 9.

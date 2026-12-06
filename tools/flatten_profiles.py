@@ -8,7 +8,11 @@ asa_cf.json (ASA-CF, for the pane-cutting guides).
 """
 import json, os, sys
 
-BBL = '/Applications/BambuStudio.app/Contents/Resources/profiles/BBL'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # (python3 -I leaves the script's folder out)
+sys.dont_write_bytecode = True   # no tools/__pycache__
+from find_tools import bambu_profiles
+
+BBL = bambu_profiles()   # $BAMBU_PROFILES, the macOS app or the Linux flatpak
 NOZZLE = sys.argv[2] if len(sys.argv) > 2 else '0.4'
 MACHINE = f'Bambu Lab H2D {NOZZLE} nozzle'
 PROCESS = {'0.4': '0.20mm Standard @BBL H2D', '0.6': '0.30mm Standard @BBL H2D 0.6 nozzle'}[NOZZLE]

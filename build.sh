@@ -3,17 +3,23 @@
 # Usage: ./build.sh [stl|png|all]   (default: all)
 set -euo pipefail
 cd "$(dirname "$0")"
-OS="${OPENSCAD:-/Applications/OpenSCAD-2021.01.app/Contents/MacOS/OpenSCAD}"
+# OpenSCAD: $OPENSCAD, the macOS app, openscad on the PATH or the Linux flatpak (tools/find_tools.py), as an array
+# of arguments; the flatpak is also given any folder named here outside the repository
+find_openscad() {
+  local cmd; cmd="$(python3 -I tools/find_tools.py openscad "$@")" || exit 1
+  OS=(); while IFS= read -r a; do OS+=("$a"); done <<< "$cmd"
+}
+find_openscad
 what="${1:-all}"
 mkdir -p stl renders
 
 parts=(corner_fl corner_fr corner_bl corner_br roof_fl roof_fr roof_bl roof_br
-       ridge_front ridge_back ridge_pair ridge_saddle seam_cap door_surround door_inner_ring tunnel_body tunnel_roof tunnel_ramp tunnel_ramp_roof tunnel_base door_drill_jig leg center_leg
+       ridge_front ridge_back ridge_pair ridge_beam ridge_beam_end ridge_saddle seam_cap door_surround door_inner_ring tunnel_body tunnel_roof tunnel_ramp tunnel_ramp_roof tunnel_base door_drill_jig leg center_leg
        bowtie_key fence_house_cleat fence_post_cleat fence_standoff tree_plate support_bracket landing latch_keeper latch_button window_retainer hatch_frame hatch_flap)
 
 if [[ "$what" == stl || "$what" == all ]]; then
   jobs_max=$(sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4)
-  run() { "$OS" -o "stl/$1.stl" "${@:2}" cat_house.scad >/dev/null 2>"stl/.$1.log" && echo "ok   $1" || echo "FAIL $1 (see stl/.$1.log)"; }
+  run() { "${OS[@]}" -o "stl/$1.stl" "${@:2}" cat_house.scad >/dev/null 2>"stl/.$1.log" && echo "ok   $1" || echo "FAIL $1 (see stl/.$1.log)"; }
   for p in "${parts[@]}"; do
     while (( $(jobs -r | wc -l) >= jobs_max )); do sleep 1; done
     run "$p" -D "part=\"$p\"" &
@@ -27,28 +33,29 @@ fi
 
 if [[ "$what" == png || "$what" == all ]]; then
   common=(--colorscheme=Tomorrow)
-  "$OS" -o renders/assembly_front.png --imgsize=1600,1300 --camera=0,0,110,72,0,330,1650 "${common[@]}" cat_house.scad
-  "$OS" -o renders/assembly_back.png --imgsize=1600,1300 --camera=0,0,110,55,0,170,1750 "${common[@]}" cat_house.scad
-  "$OS" -o renders/assembly_front_gable.png --imgsize=1600,1300 --camera=0,0,120,68,0,8,1750 "${common[@]}" cat_house.scad
-  "$OS" -o renders/assembly_fence_mount.png --imgsize=1600,1300 --camera=60,0,60,74,0,42,2200 -D 'mount="fence"' -D 'show_legs=false' "${common[@]}" cat_house.scad
-  "$OS" -o renders/assembly_tree_mount.png --imgsize=1600,1300 --camera=60,0,60,74,0,42,2300 -D 'mount="tree"' -D 'show_legs=false' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel.png --imgsize=1400,1100 --camera=60,-150,110,62,0,35,1500 -D 'mount="fence"' -D 'show_legs=false' -D 'door_tunnel=true' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel_legs.png --imgsize=1400,1100 --camera=70,-200,40,80,0,18,1750 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel_legs_below.png --imgsize=1400,1100 --camera=60,-305,-10,78,0,30,1050 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel_legs_inside.png --imgsize=1400,1000 --camera=20,-300,90,70,0,200,900 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel_legs_exploded.png --imgsize=1400,1100 --camera=90,-330,60,72,0,28,1500 -D 'door_tunnel=true' -D 'part="tunnel_exploded"' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel_legs_plates.png --imgsize=1800,900 --camera=540,160,60,55,0,20,1500 -D 'part="tunnel_plates"' "${common[@]}" cat_house.scad
-  "$OS" -o renders/door_drill_jig.png --imgsize=1200,1000 --camera=0,-225,120,72,0,25,800 -D 'part="drill_view"' "${common[@]}" cat_house.scad
-  "$OS" -o renders/tunnel_wall.png --imgsize=1400,1100 --camera=-60,-150,110,62,0,325,1500 -D 'mount="fence"' -D 'show_legs=false' -D 'door_tunnel=true' -D 'tun_dir="away"' "${common[@]}" cat_house.scad
-  "$OS" -o renders/landing.png --imgsize=1400,1100 --camera=150,-150,40,62,0,40,1150 -D 'mount="fence"' -D 'show_legs=false' "${common[@]}" cat_house.scad
-  "$OS" -o renders/roof_open.png --imgsize=1600,1300 --camera=-60,0,170,52,0,22,1900 -D 'open_angle=115' "${common[@]}" cat_house.scad
-  "$OS" -o renders/exploded.png --imgsize=1600,1400 --camera=0,0,150,68,0,330,2500 -D 'part="exploded"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/assembly_front.png --imgsize=1600,1300 --camera=0,0,110,72,0,330,1650 "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/assembly_back.png --imgsize=1600,1300 --camera=0,0,110,55,0,170,1750 "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/assembly_front_gable.png --imgsize=1600,1300 --camera=0,0,120,68,0,8,1750 "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/assembly_fence_mount.png --imgsize=1600,1300 --camera=60,0,60,74,0,42,2200 -D 'mount="fence"' -D 'show_legs=false' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/assembly_tree_mount.png --imgsize=1600,1300 --camera=60,0,60,74,0,42,2300 -D 'mount="tree"' -D 'show_legs=false' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/tunnel.png --imgsize=1400,1100 --camera=60,-150,110,62,0,35,1500 -D 'mount="fence"' -D 'show_legs=false' -D 'door_tunnel=true' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/tunnel_legs.png --imgsize=1400,1100 --camera=70,-200,40,80,0,18,1750 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/tunnel_legs_below.png --imgsize=1400,1100 --camera=60,-305,-10,78,0,30,1050 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/tunnel_legs_inside.png --imgsize=1400,1000 --camera=20,-300,90,70,0,200,900 -D 'door_tunnel=true' -D 'part="tunnel_view"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/tunnel_legs_exploded.png --imgsize=1400,1100 --camera=90,-330,60,72,0,28,1500 -D 'door_tunnel=true' -D 'part="tunnel_exploded"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/tunnel_legs_plates.png --imgsize=1800,900 --camera=540,160,60,55,0,20,1500 -D 'part="tunnel_plates"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/door_drill_jig.png --imgsize=1200,1000 --camera=0,-225,120,72,0,25,800 -D 'part="drill_view"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/tunnel_wall.png --imgsize=1400,1100 --camera=-60,-150,110,62,0,325,1500 -D 'mount="fence"' -D 'show_legs=false' -D 'door_tunnel=true' -D 'tun_dir="away"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/landing.png --imgsize=1400,1100 --camera=150,-150,40,62,0,40,1150 -D 'mount="fence"' -D 'show_legs=false' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/roof_open.png --imgsize=1600,1300 --camera=-60,0,170,52,0,22,1900 -D 'open_angle=115' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/exploded.png --imgsize=1600,1400 --camera=0,0,150,68,0,330,2500 -D 'part="exploded"' "${common[@]}" cat_house.scad
   # single-part views from the exported STL (needs ./build.sh stl first)
   if [[ -f stl/corner_fl.stl ]]; then
     v="$(mktemp -d -p "${TMPDIR:-/tmp}")/view.scad"
+    find_openscad "$(dirname "$v")"
     echo "color(\"#A7ABAD\") import(\"$PWD/stl/corner_fl.stl\");" > "$v"
-    "$OS" -o renders/corner_fl_outside.png --imgsize=1200,1100 --camera=-110,-110,160,70,0,325,1000 "${common[@]}" "$v"
-    "$OS" -o renders/corner_fl_inside.png --imgsize=1200,1100 --camera=-110,-110,160,62,0,140,1000 "${common[@]}" "$v"
+    "${OS[@]}" -o renders/corner_fl_outside.png --imgsize=1200,1100 --camera=-110,-110,160,70,0,325,1000 "${common[@]}" "$v"
+    "${OS[@]}" -o renders/corner_fl_inside.png --imgsize=1200,1100 --camera=-110,-110,160,62,0,140,1000 "${common[@]}" "$v"
   fi
-  "$OS" -o renders/plate_layout.png --imgsize=2000,1300 --camera=880,-360,0,0,0,0,3300 --projection=ortho -D 'part="layout"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/plate_layout.png --imgsize=2000,1300 --camera=880,-360,0,0,0,0,3300 --projection=ortho -D 'part="layout"' "${common[@]}" cat_house.scad
 fi

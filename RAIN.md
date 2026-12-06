@@ -32,6 +32,9 @@ section below.
    those angles mean wind speeds of about 5, 10 and 19 m/s (11, 22 and 43 mph).
 4. **Water in** = rainfall rate ÷ cos(angle) × opening area seen by the rain. Rainfall is 100 mm/h, a heavy
    Florida thunderstorm.
+5. **Limits.** One drop speed (7 m/s) for every case, and wind only up to 43 mph: stronger wind drives rain
+   flatter than the 70° case, and smaller drops fall slower and slant more. The tunnel-length table below was
+   run on the mounted tunnel, not the on-legs one.
 
 Run it again with `tools/rain_test.sh` (about 30 s). It writes the views and pixel counts to `tools/rain/`.
 
@@ -79,14 +82,17 @@ The lintel over the mouth (underside at 155 mm) is what stops near-horizontal ra
 tunnel roof to the doorway. Raising it to 160 mm let it back in.
 
 **On legs** the tunnel has no lintel (2026-12-05). Its mouth is 300 mm from the door centre, at the bottom of
-the ramp and under the lower ramp roof, and the same line-of-sight test (25 wind directions, up to 43 mph)
+the ramp and under the lower ramp roof, and the same line-of-sight test (25 cases: 8 directions × 3 angles plus
+vertical, up to 43 mph)
 finds no path from the mouth to the doorway. The landing has no drain holes: it falls 1.5° and runs over a
 1 mm step onto the ramp, which drains out of the mouth.
 
 ## Joints and drainage (not covered by the line-of-sight test)
 
-- **Roof field:** shingles shed downslope. The lid's storm-screw holes are blind (0.8 mm skin) until
-  drilled.
+- **Roof field:** shingles shed downslope. The lid has no screw holes in its field: the only holes through it are
+  the four latch-keeper screws, with EPDM washers, and the ridge-cap bolts, under the cap. ✅
+- **Fixed slope on the gables:** EPDM foam tape along the gable tops under the fixed slope, as on the lid side,
+  closes the joint between each gable and the roof. Its 8 roofing screws have EPDM washers. ✅
 - **Standing seams:** silicone between the upstands, then the printed cap over the top. Two seals in a
   row. ✅
 - **Ridge on the hinge side:** the weather rib on the fixed slope sits in a groove under the cap, so water
@@ -98,6 +104,14 @@ finds no path from the mouth to the doorway. The landing has no drain holes: it 
 - **Lid edges:** EPDM foam tape on the gable rafters and the eave plate. ✅
 - **Walls:** battens over the vertical seams, sloped tops on every ledge, and slanted louvres (outside
   lower than inside). ✅
+- **Wall seams behind the battens:** each batten laps its neighbour with no clearance, which makes a capillary
+  path for wind-driven rain. A thin bead of silicone (or a strip of butyl tape) on the seam's flange faces,
+  put on when the corners are bolted together, closes it. ⚠️
+- **Escape-hatch frame:** water running down the back gable reaches the frame's top edge. A bead of silicone
+  between the frame plate and the wall along its top and both sides keeps it out; the bottom stays open so
+  anything behind can drain. ⚠️
+- **Door surround:** the same, a bead round the top half of its flange against the wall, the bottom half left
+  open. (With the tunnel, the bead goes round the back of the tunnel's boss instead.) ⚠️
 - **Floor:** ribs keep the cushion off the slab, and 124 × 6 mm holes drain the channels. Any water that
   does get in drains out, but the cushion soaks it up first. ✅ for the house, ❌ for the bed.
 

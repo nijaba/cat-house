@@ -4,6 +4,8 @@ for it, side by side and centred, standing on the bed as exported. Old thumbnail
 (Bambu Studio redraws them), and any painting is lost.
 
 Usage: python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl[,part.stl...]" ...
+  part.stl@X:Y puts that part's bounding-box centre at X, Y on its plate (mm from the bed's front-left corner)
+  instead of in the row, for parts that only fit side by side some other way (check the plate in Bambu Studio).
 Then run tools/fix_3mf.py on the file.
 """
 import json, os, re, struct, sys, uuid, zipfile
@@ -64,22 +66,30 @@ def build(path, plates):
     objects, rels, build_items, ms_objects, ms_plates, assemble, n = [], [], [], [], [], [], 0
     for pi, (pname, parts) in enumerate(plates):
         ox, oy = (pi % cols) * bed[0] * 1.2, -(pi // cols) * bed[1] * 1.2
-        meshes = [(s,) + mesh(read_stl(os.path.join(ROOT, 'stl', s))) for s in parts]
-        total = sum(m[3][0] for m in meshes) + GAP * (len(meshes) - 1)
-        if total > bed[0] - 12 or max(m[3][1] for m in meshes) > bed[1] - 12:
-            raise SystemExit(f'{pname}: the parts need {total:.0f} x {max(m[3][1] for m in meshes):.0f} mm, more than the bed')
+        at = [tuple(map(float, s.split('@', 1)[1].split(':'))) if '@' in s else None for s in parts]
+        meshes = [(s.split('@', 1)[0],) + mesh(read_stl(os.path.join(ROOT, 'stl', s.split('@', 1)[0]))) for s in parts]
+        row = [m for m, a in zip(meshes, at) if a is None]
+        total = sum(m[3][0] for m in row) + GAP * (len(row) - 1)
+        if row and (total > bed[0] - 12 or max(m[3][1] for m in row) > bed[1] - 12):
+            raise SystemExit(f'{pname}: the parts need {total:.0f} x {max(m[3][1] for m in row):.0f} mm, more than the bed')
+        for m, a in zip(meshes, at):
+            if a and not all(6 <= a[i] - m[3][i] / 2 and a[i] + m[3][i] / 2 <= bed[i] - 6 for i in range(2)):
+                raise SystemExit(f'{pname}: {m[0]} at {a[0]:g}:{a[1]:g} is not 6 mm inside the bed')
         # the H2D's bed is 350 wide but each nozzle reaches only 325 of it: these projects print with the right-hand
         # one (filament_maps 2), which can't reach the left 25 mm, so wide parts are centred in what it reaches
         x = ox + (bed[0] - total) / 2 + (NOZZLE_SHIFT if total > bed[0] - 4 * NOZZLE_SHIFT else 0)
         inst = []
-        for stl, body, faces, size, centre in meshes:
+        for (stl, body, faces, size, centre), a in zip(meshes, at):
             n += 1
             part_id, obj_id = 2 * n - 1, 2 * n
             objects.append((f'3D/Objects/object_{n}.model', HEAD + ' <metadata name="BambuStudio:3mfVersion">1</metadata>\n <resources>\n'
                             f'  <object id="{part_id}" p:UUID="{n:08x}-81cb-4c03-9d28-80fed5dfa1dc" type="model">\n   <mesh>\n    {body}\n   </mesh>\n  </object>\n </resources>\n</model>\n'))
             rels.append(f' <Relationship Target="/3D/Objects/object_{n}.model" Id="rel-{n}" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n')
-            pos = (x + size[0] / 2, oy + bed[1] / 2, size[2] / 2)
-            x += size[0] + GAP
+            if a:
+                pos = (ox + a[0], oy + a[1], size[2] / 2)
+            else:
+                pos = (x + size[0] / 2, oy + bed[1] / 2, size[2] / 2)
+                x += size[0] + GAP
             build_items.append((obj_id, part_id, n, pos))
             off = ' '.join(f'{v:.6g}' for v in centre)
             ms_objects.append(f'  <object id="{obj_id}">\n    <metadata key="name" value="{stl}"/>\n    <metadata key="extruder" value="1"/>\n'

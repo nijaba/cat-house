@@ -3,8 +3,10 @@
 A parametric outdoor cat house in plain OpenSCAD, sized for a cat of about 5 kg. It looks like a small
 cottage, with lap siding, board-and-batten gables, shuttered windows, a fish-scale shingle roof, and a
 round entrance with a hood and step. It is built for Florida weather: UV, heat, humidity and
-hurricane-season rain. Every part fits a **Bambu Lab H2D** on a single nozzle (325 × 320 × 325 mm). Only
-three need supports: the ridge caps, the latch keepers and the escape-hatch flap.
+hurricane-season rain. Every part fits a **Bambu Lab H2D** on a single nozzle (325 × 320 × 325 mm). Most
+supports are built into the parts as breakaway combs. Bambu's tree supports, already set in the project files,
+are used on only two house parts, the ridge caps and the on-legs tunnel's landing box, and on the old hinge test
+coupon.
 
 ![Front](renders/assembly_front.png)
 
@@ -91,18 +93,23 @@ for a 45 cm bed, set `pitch = 25` and `eave_ov = 35` so the corner modules and r
 | Path | What it is |
 |---|---|
 | `cat_house.scad` | The model. Its parameters are grouped and show in OpenSCAD's Customizer. |
-| `build.sh` | Exports every STL to `stl/` and renders the previews in `renders/`. Run `./build.sh` (about 2 minutes). |
+| `build.sh` | Exports the parts of `cat_house.scad` to `stl/` and renders the previews in `renders/`. Run `./build.sh` (about 2 minutes). It doesn't build `stl/test/`, `stl/jig/` or `stl/cushion_mat_tile.stl`: those come from `tools/test_coupons.scad`, `tools/breakaway_test.scad`, `tools/pane_jig.scad` and `tools/cushion_mat.scad`. |
 | `stl/` | One STL per part with the default settings, already in print orientation. |
 | `renders/` | The preview images, including `plate_layout.png`, which shows how the parts fit on the build plates. |
 | `release/` | Ready-made Bambu Studio project files: per colour for the on-legs build with the tunnel, generic ones per build, and the test prints. All are set up for the 0.6 mm nozzle. |
-| `STRUCTURAL.md`, `RAIN.md` | Strength checks for a 20 kg load, and the driven-rain check. |
+| `STRUCTURAL.md`, `RAIN.md` | Strength checks for a 20 kg load and for wind, and the driven-rain check. |
 | `tools/` | The rain test, the test-print coupons, the pane-cutting guides (`pane_jig.scad`, STLs in `stl/jig/`), the cushion mat (`cushion_mat.scad`), the plate names for the project files (`name_plates.py`), and the scripts that build the slicer profiles and fix the project files. |
 
 To export one part from the command line:
 
 ```bash
-/Applications/OpenSCAD-2021.01.app/Contents/MacOS/OpenSCAD -o stl/corner_fl.stl -D 'part="corner_fl"' cat_house.scad
+openscad -o stl/corner_fl.stl -D 'part="corner_fl"' cat_house.scad
 ```
+
+If `openscad` isn't on your PATH, use its full path instead (on macOS,
+`/Applications/OpenSCAD-2021.01.app/Contents/MacOS/OpenSCAD`; with the Linux flatpak,
+`flatpak run org.openscad.OpenSCAD`). `build.sh` finds it by itself (`tools/find_tools.py`): `$OPENSCAD` if it
+is set, otherwise the macOS app, `openscad` on the PATH or the Linux flatpak.
 
 ## Parts list
 
@@ -116,7 +123,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `corner_fl` | 1 | 239 × 236 × 320 | floor down (with the tunnel on a wall: `corner_fl_away`, see below) |
 | `corner_bl` | 1 | 239 × 225 × 320 | floor down; carries the escape-hatch opening |
 | `roof_fl`, `roof_bl` | 1 each | 311 × 272 × 26 | shingles up; the lid slope (no screw pads) |
-| `ridge_front`, `ridge_back` | 1 each | 72 × 57 × 272 | **standing on end**, built-in lattices under the knuckles, 10 mm brim; or both as one object, `ridge_pair` (72 × 157 × 272) |
+| `ridge_front`, `ridge_back` | 1 each | 72 × 57 × 272 | **standing on end**, built-in lattices under the knuckles, painted tree supports, 30 mm brim; or both as one object, `ridge_pair` (72 × 157 × 272) |
 | `ridge_saddle` | 1 | 55 × 50 × 25 | as exported |
 | `door_inner_ring` | 1 | Ø208 × 4 | flat |
 | `bowtie_key` | 4 | 54 × 35 × 13 | flat, upside down (the wide stopper on the bed) |
@@ -124,6 +131,8 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `latch_button` | 2 | 30 × 18 × 9 | flat, grip up |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
 | `hatch_flap` | 1 | 157 × 164 × 12 | inside face down |
+| `ridge_beam` | (1) | 304 × 304 × 20 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
+| `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
 
 ### On legs
 
@@ -172,34 +181,45 @@ See `renders/plate_layout.png` for how the parts fit on the plates.
 
 ### How much ASA to buy
 
-These weights come from slicing every STL in Bambu Studio 2.x (re-sliced 2026-11-26 with all current parts). The settings were the H2D 0.4 mm nozzle,
-"0.20mm Standard @BBL H2D" with 4 walls, 5 top and 5 bottom layers, 15 % gyroid infill and a 5 mm brim, and
-Bambu ASA on the textured PEI plate. Times are for that profile; a 0.6 mm nozzle on the big parts roughly
-halves them.
+These weights and times are Bambu Studio slices of the project files in `release/`, which all use the 0.6 mm
+nozzle: "0.30mm Standard @BBL H2D 0.6 nozzle", 4 walls (3 for the corner modules), 5 top and 5 bottom layers,
+15 % gyroid infill, a 5 mm brim (wider where the brim rule below says so), Bambu ASA on the textured PEI plate.
+A 0.4 mm nozzle uses less filament but takes half as long again: the on-legs house with its tunnel sliced at
+about 5.7 kg and 180 h with the 0.4 mm nozzle (2026-11-26, 4 walls everywhere), against 6.7 kg and 120 h here.
 
 | Build | Filament | Print time | Buy (1 kg spools, one colour) |
 |---|---|---|---|
-| On its legs (no mount) | 4.4 kg | ≈ 150 h | **5 spools** |
-| Fence mount + landing ledge | 4.6 kg | ≈ 154 h | **5 spools** (6 to be safe) |
-| Tree mount + landing ledge | 5.2 kg | ≈ 175 h | **6 spools** |
-| Printed support brackets (optional, 2; 6 walls, 40 % infill) | +0.51 kg | +≈ 21 h | add 1 spool |
-| Entrance tunnel on legs (landing box, base, ramp and both roofs, less the door surround) | +1.3 kg | +≈ 30 h | add 2 spools |
-| Entrance tunnel, mounted (body and roof, less the door surround) | +0.47 kg | +≈ 14 h | add 1 spool (the wall layout's longer landing adds 40 g) |
+| On its legs (no mount), `on_legs.3mf` | 5.7 kg | ≈ 100 h | **6 spools** (7 to be safe) |
+| On its legs with the entrance tunnel, the per-colour files (see [Print order](#print-order-on-legs-three-colours-with-the-entrance-tunnel)) | 6.7 kg | ≈ 120 h | **8 spools** in one colour; 9 split into three colours (below) |
+| Fence mount + landing ledge, `mounted.3mf` without the tree plate | 6.0 kg | ≈ 103 h | **7 spools** |
+| Tree mount + landing ledge, `mounted.3mf` without the fence post cleat | ≈ 6.7 kg | ≈ 115 h | **7 spools** (8 to be safe) |
+| Printed support brackets (optional, 2; 6 walls, 40 % infill) | +0.60 kg | +≈ 10.7 h | add 1 spool |
+| Entrance tunnel, mounted (body 527 g and roof 219 g, less the 145 g door surround) | +0.60 kg | +≈ 10 h | add 1 spool |
+| Ridge beam (optional, beam and 2 end plates) | +0.13 kg | +≈ 2.2 h | from the trim's leftover |
 
-Splitting the colours the way the renders show takes more spools, because each colour has its own leftover:
+The fence and tree builds share one project file. The tree plate is a plate of its own, so the fence build is
+the slice less that plate. The fence post cleat shares a plate with a corner, so the tree build is estimated:
+the whole file (6.8 kg, 117.5 h) less the cleat, about 0.15 kg and 2.5 h going by its volume against the tree
+plate's.
 
-| Colour | Parts | On legs | Fence + ledge | Tree + ledge |
-|---|---|---|---|---|
-| Walls (grey) | 4 corner modules | 2.25 kg → 3 spools | 2.26 kg → 3 spools | 2.26 kg → 3 spools |
-| Roof (white) | 4 roof panels | 1.26 kg → 2 spools | 1.18 kg → 2 spools | 1.18 kg → 2 spools |
-| Trim (green) | ridge, seam caps, door, keys, latches, windows, hatch, legs, ledge, mount | 0.86 kg → 1 spool | 1.13 kg → 2 spools | 1.70 kg → 2 spools |
+Splitting the colours the way the renders show takes more spools, because each colour has its own leftover.
+The walls are given with 3 walls on the corners, as in the per-colour walls file (2.62 kg sliced; the mount
+corners have almost the same volume); the generic files use 4 and take about 0.3 kg more. The roof figures are
+sliced plates. The trim is the rest of each generic file, after taking off its corners (about 2.94 kg with
+4 walls, estimated from the one corner that has a plate to itself) and its roof panels, so it is approximate.
 
-With the tunnel, its walls are printed in the trim colour and its roofs with the roof: on legs 1.06 kg trim and
-0.27 kg roof, mounted 0.42 kg trim and 0.17 kg roof. On legs that means a 2nd trim spool.
+| Colour | Parts | On legs | On legs, with the tunnel | Fence + ledge | Tree + ledge |
+|---|---|---|---|---|---|
+| Walls (grey) | 4 corner modules (with the tunnel, also the breakaway test) | 2.62 kg → 3 spools | 2.64 kg → 3 spools | ≈ 2.62 kg → 3 spools | ≈ 2.62 kg → 3 spools |
+| Roof (white) | 4 roof panels; with the tunnel also both tunnel roofs and the test coupons | 1.65 kg → 2 spools | 2.13 kg → 3 spools | 1.55 kg → 2 spools | 1.55 kg → 2 spools |
+| Trim (green) | ridge, seam caps, keys, latches, window retainers, hatch, legs, door; the tunnel; mounted the ledge and mount | ≈ 1.14 kg → 2 spools | 2.10 kg → 3 spools | ≈ 1.50 kg → 2 spools | ≈ 2.2 kg → 3 spools |
 
-The heaviest single prints are the tree plate (about 680 g, 25 h) and the back-right corner module
-(about 610 g, 17.5 h), so start each of them on a spool with at least 750 g left. With the AMS's auto-refill, a second spool of the same ASA takes over if the first
-runs out. The margins above cover a failed print or two and the purge lines. They don't cover a full
+Three grey spools hold the four corners only with the AMS switching to the next spool part-way through a corner,
+and only at 3 walls.
+
+The heaviest single prints are the tree plate (835 g, about 15 h) and the corner modules, 640–680 g each with
+3 walls (up to about 790 g with 4). Start each of them on a full spool, or keep a second spool of the same ASA loaded: with the AMS's auto-refill it takes over if
+the first runs out. The margins above cover a failed print or two and the purge lines. They don't cover a full
 reprint of a corner module.
 
 ![Plates](renders/plate_layout.png)
@@ -215,7 +235,8 @@ lighter of the two.
 
 Starting settings for Bambu Studio (generic ASA profile on the H2D):
 
-- Nozzle 0.4 mm at 0.20 mm layers, or **0.6 mm at 0.30 mm** (a third faster; every project file in `release/` uses 0.6)
+- Nozzle 0.4 mm at 0.20 mm layers, or **0.6 mm at 0.30 mm** (about a third less time, more filament; every
+  project file in `release/` uses 0.6)
 - 4 walls, 5 top and 5 bottom layers, 15–20 % gyroid infill
 - Nozzle 260 °C, bed 100 °C, door closed, chamber heating on. Keep the cooling fan low (10–30 %) except on
   bridges.
@@ -228,19 +249,25 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
   printer filter the air. On the H2D this printer setting is the one that counts; the filament's "air
   filtration" option (on in Bambu ASA's profile, exhaust fan 70 %) applies to printers that support it.
   The project files have both switched on.
-- **Mostly built-in supports.** Most supports are built into the parts and print with them:
+- **Supports.** Most supports are built into the parts as breakaway combs and print with them:
   - thin combs under the corner modules' window heads (70 mm), the escape-hatch top (98 mm) and the half
     door top on each front corner (35 mm, free at the seam);
   - a comb under the entrance tunnel's lintel (80 mm) on the mounted tunnel bodies, and under the two window
     heads of the on-legs tunnel's ramp;
-  - small lattices under the ridge caps' hinge knuckles and stop ears (since 2026-12-05 the ridge caps also get
-    Bambu's organic tree supports where painted, in critical regions only).
-  - Exception: the on-legs tunnel's landing box (`tunnel_body`) gets Bambu's tree (auto) supports, set on the
-    part in the project file, to hold up its window heads.
+  - small lattices under the ridge caps' hinge knuckles and stop ears.
+
   Each stops one 0.30 mm layer short of the surface it holds and 1 mm from the sides, so it doesn't fuse, and
   stands on small tabs. After printing, snip the tabs with flush cutters and lift or twist the comb out. Bambu
-  Studio still shades those surfaces red in its overhang preview; that's expected. The few slicer supports a
-  part does need are already set on that part in its project file, so keep the files' settings as they are.
+  Studio still shades those surfaces red in its overhang preview; that's expected.
+
+  Slicer supports (Bambu's tree supports) are used on exactly three parts, and are already set on those parts
+  in the project files, so keep the files' support settings as they are:
+  - the ridge caps: painted organic trees in critical regions only, on top of the built-in lattices, with the
+    30 mm brim;
+  - the on-legs tunnel's landing box (`tunnel_body`): tree (auto), under its window heads;
+  - the old hinge test coupon (`hinge_cap`): tree (auto).
+
+  The latch keepers and the hatch flap need none.
 - **Design rule for every part:** a flat underside may bridge at most 40 mm, which is Bambu's figure for ASA
   (community tests see sag start at about 40 mm), and any flat with a free end longer than about 3 mm needs
   holding up. Where a surface can be reshaped to 45° without hurting the design it is; otherwise it gets a
@@ -251,7 +278,7 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
 ## Test print first
 
 Before the big parts, print `release/cat_cottage_H2D_test_coupons.3mf` with the nozzle you'll use for the
-house. It's one plate: about 110 g and 2.6 h with a 0.6 mm nozzle. It holds small pieces cut from the real parts, in their real print
+house. It's one plate: about 120 g and 2.7 h with a 0.6 mm nozzle. It holds small pieces cut from the real parts, in their real print
 orientation, so they show whether the joints fit on your printer and filament:
 
 | Pieces | Check | If it's off, change in `cat_house.scad` |
@@ -296,7 +323,7 @@ line, run `python3 -I tools/fix_3mf.py release/*.3mf`. It records which settings
 built-in profile, which Bambu Studio needs in order to keep them, and keeps slicer supports off (only the
 hinge coupon, the ridge caps and the on-legs landing box get them). After changing a part, `./build.sh stl` and
 then `python3 -I tools/swap_meshes.py release/<file>.3mf` put the new mesh into a project file without moving
-anything on its plates; run `fix_3mf.py` on it afterwards. When the parts on the plates change (a new part, another size), `python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl" ...` rebuilds the plates from `stl/` and keeps the settings. `tools/overhang_check.py` lists a part's unsupported overhangs, and `tools/tunnel_clash.scad` checks the on-legs tunnel's parts for clashes. `tools/breakaway_test.scad` makes the breakaway
+anything on its plates; run `fix_3mf.py` on it afterwards. When the parts on the plates change (a new part, another size), `python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl" ...` rebuilds the plates from `stl/` and keeps the settings. `set_objects.py` also takes `part.stl@X:Y` to place a part's centre at X, Y on its plate. `python3 -I tools/check_3mf.py` checks every object in every release project file against its STL in `stl/` (size, triangle count, volume) and fails on a mismatch. `tools/overhang_check.py` lists a part's unsupported overhangs, and `tools/tunnel_clash.scad` checks the on-legs tunnel's parts for clashes. `tools/breakaway_test.scad` makes the breakaway
 test piece.
 
 ## Print order: on legs, three colours, with the entrance tunnel
@@ -314,18 +341,19 @@ so keep the files' support settings as they are. The generic files (`on_legs`, `
 | 1b | `cat_cottage_H2D_test_breakaway.3mf`: a 70 mm head on a built-in comb, to check the supports snap off cleanly | grey | 1 | 16 g | ≈ 35 min |
 | 2 | `cat_cottage_H2D_on_legs_walls.3mf`: 4 corner modules, **3 walls**, with built-in combs under the window heads, the hatch top and the door top | grey | 4 | 2.62 kg | ≈ 46 h |
 | 3 | `cat_cottage_H2D_on_legs_tunnel_roof.3mf`: 4 roof panels, then both tunnel roofs | white | 6 | 2.01 kg | ≈ 36 h |
-| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing box, its ramp (lying on its slab) and its vaulted base (upside down, 5 % infill); plate 4 is the door drill guide, only needed for corners printed before 2026-12-05. Tree (auto) supports on the landing box only | green | 4 | 1.13 kg | ≈ 19.5 h |
+| 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing box, its ramp (lying on its slab) and its vaulted base (upside down, 5 % infill); plate 4 is the door drill guide, only needed for corners printed before 2026-12-05. Tree (auto) supports on the landing box only | green | 4 | 1.13 kg | ≈ 19.6 h |
 | 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles, Bambu's painted tree supports and a 30 mm brim | green | 1 | 0.29 kg | ≈ 6.2 h |
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
-| 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 3), latch buttons, window retainers, inner door ring | green | 3 | 0.49 kg | ≈ 8.8 h |
+| 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 3), latch buttons, window retainers, inner door ring | green | 3 | 0.49 kg | ≈ 8.9 h |
+| 7b | `cat_cottage_H2D_ridge_beam.3mf` (optional): the ridge beam and its 2 end plates, flat, no supports (see [Strength](#strength)) | green | 1 | 0.13 kg | ≈ 2.2 h |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
 | 9 | `cat_cottage_H2D_cushion_mat.3mf`: one tile of the mesh mat under the cushion, in **TPU 95A HF** on a **0.8 mm hot end**, from the external spool; **print it 4 times** (see below) | TPU | 1 (× 4) | 82 g each, 0.33 kg in all | ≈ 1.6 h each, 6.5 h in all |
 
 | Colour | Needed | Spools on hand | Spare |
 |---|---|---|---|
 | White: roof, tunnel roofs, test pieces | 2.1 kg | 4 | ≈ 1.9 kg |
-| Grey: 4 corner modules, breakaway test | 2.65 kg | 3 | ≈ 0.35 kg |
-| Green: trim and tunnel | 2.09 kg | 3 | ≈ 0.91 kg |
+| Grey: 4 corner modules, breakaway test | 2.64 kg | 3 | ≈ 0.35 kg |
+| Green: trim and tunnel | 2.10 kg | 3 | ≈ 0.9 kg |
 
 In all: about 6.9 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 134 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
 lines that's a 1.9 mm shell each side, slightly more than the 4 × 0.42 mm the strength checks assumed, and
@@ -352,27 +380,31 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 6 | M4 × 20 button head + washers + nyloc nut | Standing seams and their caps (3 per slope) |
 | 4 | M4 × 16 button head + washers + nyloc nut | Ridge caps to the lid slope |
 | 2 | M4 × 20 button head + washers + nyloc nut | Saddle, ridge caps and lid at the centre joint |
-| 2 | M4 stainless threaded rod, 265 mm (or 4 mm stainless rod), + 4 acorn nuts + 4 washers | Hinge pins, one per ridge cap |
+| 1 | M4 stainless threaded rod, cut to 558–560 mm, + 2 washers (9 mm OD) + 2 acorn nuts | Hinge pin: one rod through both ridge caps and the fixed slope's knuckles |
 | 2 | M4 × 20 button head + rubber washer + nyloc nut | Turn-button pivots (head inside the house) |
 | 8 | Roofing screws | Fixed slope: 2 into each gable top, 2 into the eave corbels per panel |
 | 4 | Roofing screws | Latch keepers to the lid (2 each) |
 | 6 | M4 × 25 button head + washers + nyloc nut | Door surround and inner ring (with the mounted tunnel, 4 of them hold the tunnel instead; the on-legs tunnel has its own four M4 × 30) |
 | 4 | M4 × 20 countersunk + washer + nyloc nut | Escape-hatch frame (heads flush in the frame, nuts inside) |
 | 1 | M4 stainless threaded rod, 175 mm, + 2 acorn nuts | Escape-hatch hinge pin |
-| 4 | 6 × 3 mm neodymium disc magnets (8 × 3 mm if wind lifts the flap) | Escape-hatch catch, glued into the pockets |
+| 4 | 6 × 3 mm neodymium disc magnets (8 × 3 mm if wind lifts the flap), **epoxy-coated**, not plain nickel-plated (that rusts outdoors) | Escape-hatch catch, set in epoxy in the pockets |
+| | 2-part epoxy, 5-minute or slower | Magnets (bedded and skinned over); bowtie keys if you glue them |
 | 0.6 m | Closed-cell foam tape, about 1.5 mm thick | Escape-hatch gasket, round the opening on the frame |
-| 2 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive | Seal under the lid (gable rafters and eave plate) |
-| | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid |
-| | Outdoor CA glue or epoxy | Bowtie keys (optional: their stopper already stops them falling through) |
+| 3 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive | Under the lid (gable rafters and eave plate) and under the fixed slope (gable tops) |
+| 1 cartridge (about 300 mL) | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid, wall-seam flanges, hatch frame, door surround |
+| (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
+| (2 + 4) | M4 × 25 + washers + nyloc nut (in place of the two z = 245 gable seam bolts), and M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
+| (1) | UV-resistant cord, about 1 m, with a stainless snap hook or small carabiner (optional) | Lid stay: holds the open lid in a breeze (see [Opening the roof](#opening-the-roof)) |
 
 ### On legs
 
 | Qty | Part | Where |
 |---|---|---|
-| 4 | M6 × 70 flat (countersunk) head + M6 nut | Corner legs (the nut sits in the hex pocket under the foot) |
-| 4 | M6 × 20 flat head + M6 nut | Centre leg |
+| 4 | M6 × 70 flat (countersunk) head + M6 nyloc nut | Corner legs: the nut sits in the 10 mm hex pocket under the foot, 4 mm above the ground. Legs printed before 2026-12-06 have a 6 mm pocket: use a plain M6 nut with threadlocker (a nyloc wouldn't reach its nylon), or M6 × 75 with a nyloc, trimmed 3 mm |
+| 4 | M6 × 20 flat head + plain M6 nut and threadlocker, or M6 × 25 + nyloc | Centre leg (the longer bolt ends in free air under the plate) |
 | 4 | 2 mm UV-stabilised clear polycarbonate, cut to 77 × 97 mm | Window panes |
 | 16 | M3 × 12 pan head + nut | Window retainers, 4 per window |
+| 4 | Anchors, one per corner foot (see [Wind and anchoring](STRUCTURAL.md#10-on-legs-wind-and-anchoring)): a concrete paver with a stainless two-hole strap and 2 stainless concrete screws, or an earth anchor with stainless wire rope and 2 wire-rope clips | Holds the house down in wind |
 
 ### Mounted
 
@@ -414,18 +446,20 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 4 | M4 × 16 button head + washers + nyloc nut | Ramp onto the landing box's tongues |
 | 4 | Stainless countersunk self-tapping screw, #8 (4.2 mm) × 32 mm | Landing box onto its base, from inside |
 | 4 | Roofing screws | The ramp's own roof |
-| 4 | 2 mm UV-stabilised clear polycarbonate, cut to 78 × 88 mm (88 upright) | Tunnel windows, set in silicone |
+| 4 | 2 mm UV-stabilised clear polycarbonate, cut to 77 × 88 mm (88 upright) | Tunnel windows, set in silicone |
 
 ## Cutting the window panes
 
 All the panes come from one 12 × 24 in (305 × 610 mm) polycarbonate sheet. The pockets are drawn for
 2 mm sheet; 0.093 in (2.4 mm) sheet also fits, sitting 0.4 mm proud, and the silicone bead covers that.
-Every pocket is a plain rectangle, so the panes need no corners trimmed.
+Every pocket is a plain rectangle, so the corners need no trimming. The house panes do need four notches each,
+drilled once the pane sits in its window (see [Notching the house panes](#notching-the-house-panes)); the tunnel
+panes don't.
 
 | Panes | Size | Pocket | Opening |
 |---|---|---|---|
 | 4 house windows (2 when mounted) | 77 × 97 mm, 97 upright | 78 × 98 mm | 70 × 90 mm |
-| 4 tunnel windows (on legs) | 78 × 88 mm, 88 upright | 78.6 × 88.6 mm | 70 × 80 mm |
+| 4 tunnel windows (on legs) | 77 × 88 mm, 88 upright | 78.6 × 88.6 mm | 70 × 80 mm |
 
 **Layout.** Cut four strips across the sheet's 305 mm width, then cut the strips into panes. This uses
 370 mm of the sheet and leaves a spare piece about 235 × 305 mm for re-cuts.
@@ -445,7 +479,7 @@ and come out closer to size. Carbon fibre wears out brass nozzles: print it with
 |---|---|---|
 | `strip97` | 97 mm | Strips A and D, across the sheet |
 | `strip88` | 88 mm | Strips B and C, across the sheet |
-| `pane77` | 77 mm | Panes from the end of each strip. The tunnel panes come out 77 × 88 mm; their pockets are 78.6 mm wide over a 70 mm opening, so they still overlap it by 3.5 mm each side. |
+| `pane77` | 77 mm | Panes from the end of each strip. The tunnel panes are 77 × 88 mm in 78.6 × 88.6 mm pockets over a 70 × 80 mm opening, so they overlap it by 3.5 mm each side. |
 
 Lay the guide on the piece you are keeping, with its two lips hooked over the sheet's edge (or the end
 of the strip) and pressed against it. Hold or clamp it there and run the knife along the guide's far edge,
@@ -474,6 +508,25 @@ method.
 clearance, a burr stops the pane going in. Test-fit each pane in its pocket, and peel the film only just
 before setting it in silicone.
 
+### Notching the house panes
+
+Each house window is clamped by four M3 bolts through the wall and the retainer, 38 mm each side of the
+window's centre and 35 mm above and below it. The pane's long edges are 38.5 mm from the centre, so each bolt
+(36.5–39.5 mm out) passes through the pane's edge. Each pane needs four half-round notches, two in each 97 mm
+edge, centred 13.5 mm from its ends, about 4 mm wide and 2.5 mm deep. The bottom of each notch is then 36 mm
+from the centre, 1 mm outside the 70 mm opening and under the retainer, and the bolts centre the pane to
+±0.5 mm. A 4 mm round file makes them, but drilling through the bolt holes with the pane in place is easier:
+
+1. Seat the pane in its pocket on the inside of the wall, film still on, and back it with the retainer (or a
+   scrap of wood) held firmly against it so the polycarbonate can't chip or crack as the drill breaks through.
+2. From outside, drill 3.5–4 mm through each of the four bolt holes in the window frame, square to the wall, at
+   a slow speed with light pressure.
+3. Take the pane out, deburr the four notches with a knife or a file, and blow out the chips.
+
+Then fit the pane for good (assembly step 5). The tunnel panes have no bolts (they are set in silicone) and
+need no notches. Retainers printed after 2026-12-06 have their nut pockets turned so a flat faces the opening;
+older retainers work just as well.
+
 ## Mesh mat under the cushion
 
 A TPU mat fills the floor under the cushion (`release/cat_cottage_H2D_cushion_mat.3mf`, model in
@@ -501,21 +554,29 @@ change `iw` in `tools/cushion_mat.scad` too.
 2. **Floor keys.** Drop the four bowtie keys into the pockets across the floor seams from above, narrow end
    first, and press them down until their wide upper part sits on the floor slab. The pockets go right through the
    floor; that stopper is what keeps a key from falling out underneath. Add a drop of glue if you like.
-3. **Seams.** Bolt the inner flanges with M4 × 20 bolts: 3 per side seam, 3 at the front (below and above
-   the door), and 6 at the back. Tighten them evenly so the battens close the outside gaps.
+3. **Seams.** Run a thin bead of silicone (or lay a strip of butyl tape) down the middle of one flange face of
+   each wall seam, from the floor to the top. The battens lap their neighbours with no clearance, which makes a
+   capillary path for wind-driven rain; the bead closes it behind them. Then bolt the inner flanges with
+   M4 × 20 bolts: 3 per side seam, 3 at the front (below and above the door), and 6 at the back. Tighten them
+   evenly so the battens close the outside gaps, and wipe off what squeezes out inside.
 4. **Legs (skip when mounted).** Drop the M6 × 70 countersunk bolts through the floor at the corners into the legs,
-   with the nut in the hex pocket under each foot. Bolt the centre leg under the middle of the floor with
-   4 × M6 × 20.
-5. **Windows.** For each window, run a thin bead of silicone round the pocket on the inside, press
-   the polycarbonate pane in, and clamp it with the printed retainer (4 × M3 × 12, heads outside in the
+   with a nyloc nut in the hex pocket under each foot (legs from before 2026-12-06: see the hardware list). Bolt
+   the centre leg under the middle of the floor with 4 × M6 × 20 and threadlocker, or M6 × 25 with nylocs.
+5. **Windows.** First notch each pane for the four clamp bolts (see
+   [Notching the house panes](#notching-the-house-panes)). Then run a thin bead of silicone round the pocket on
+   the inside, press the pane in, and clamp it with the printed retainer (4 × M3 × 12, heads outside in the
    window frame, nuts in the retainer's pockets). Wipe off any silicone that squeezes out.
-6. **Escape hatch.** Glue two magnets into the frame's pockets and two into the flap's (check the polarity so
-   they attract). Stick the foam gasket on the frame round the opening. Bolt the frame over the back-wall
-   opening (4 × M4 × 20 countersunk from outside, nuts inside). Hang the flap between the cheeks on the M4
-   rod and cap it with acorn nuts.
-7. **Door.** Hold the door surround outside with the hood on top, and the inner ring inside. Bolt them
-   through the wall with 6 × M4 × 25. They also lock the front seam. With the optional entrance tunnel, fit it instead of the
-   surround (see [Entrance tunnel](#entrance-tunnel-optional)).
+6. **Escape hatch.** Set two epoxy-coated magnets into the frame's pockets and two into the flap's in 2-part
+   epoxy (check the polarity so they attract), then skin each one over with a thin layer of epoxy so no metal
+   shows. CA glue doesn't seal them, and a bare magnet rusts. Stick the foam gasket on the frame round the
+   opening. Run a bead of silicone on the back of the frame plate along its top and both sides, not the bottom:
+   water runs down the back gable onto the frame's top edge, and anything that gets behind it can still drain
+   out underneath. Bolt the frame over the back-wall opening (4 × M4 × 20 countersunk from outside, nuts
+   inside). Hang the flap between the cheeks on the M4 rod and cap it with acorn nuts.
+7. **Door.** Run a bead of silicone on the back of the door surround's flange round its top half, leaving the
+   bottom half open to drain. Hold the surround outside with the hood on top, and the inner ring inside. Bolt
+   them through the wall with 6 × M4 × 25. They also lock the front seam. With the optional entrance tunnel,
+   fit it instead of the surround (see [Entrance tunnel](#entrance-tunnel-optional)).
    The front corners have the six holes since 2026-12-04, and the on-legs tunnel's four since 2026-12-05.
    Corners printed before that: print `door_drill_jig`, push it into the door opening from outside (point up)
    and drill through its guides, 4 mm then 4.5 mm (see [TUNNEL.md](TUNNEL.md)).
@@ -523,16 +584,24 @@ change `iw` in `tools/cushion_mat.scad` too.
    seam's upstand, push the front and back panels together, slide the seam cap over the rib from the eave
    end, and bolt cap and seam together (3 × M4 × 20). Carry the bead on past the seam's top end to the
    panels' ridge edge, so the short plain stretch under the ridge cap is sealed too. Wipe off the excess.
-   The right slope is fixed: set it so its eave overhangs evenly and drive its 8 roofing
+   The right slope is fixed: stick a strip of the EPDM foam tape along the tops of the right-hand gable
+   rafters, as on the lid side (step 10), set the slope so its eave overhangs evenly and drive its 8 roofing
    screws through the bosses into the pilot holes (2 into each gable top, 2 into the eave corbels per panel).
    Snug them so the EPDM washers just compress; don't crush them. The left slope is the lid: set it in
    place, but don't screw it down.
+   *Ridge beam (optional, see [Strength](#strength)):* with the lid off, bolt the two end plates to the beam
+   (4 × M4 × 20). At the front and back gable seams, take out the seam bolt at 245 mm above the floor, hang an
+   end plate on each flange with an M4 × 25 in its place, push the beam up against the fixed slope's panels
+   (there is a 0.2 mm gap) and tighten. It goes under the fixed slope whichever side that is.
 9. **Ridge and hinge.** Lay the two ridge caps along the peak so their knuckles mesh with the knuckles on
-   the right slope. Slide a hinge pin (threaded rod) through each set from the gable end and cap both ends
-   with washers and acorn nuts. Bolt the caps to the lid (left) slope only (4 × M4 × 16), with a bead of
-   silicone under the lid-side leg (they never come apart), so storm wind can't push water up under it. Put
-   the saddle over the joint between them, with a dab of silicone in that joint, and bolt its left leg
-   (2 × M4 × 20).
+   the right slope. Slide one M4 rod, cut to 558–560 mm, through all the knuckles from one gable end, so it
+   runs through both caps and stands about 7.5 mm proud at each end of the roof. Put a washer and an acorn nut
+   on each end. Don't clamp: the washers bear on the ends of the lid's caps, which turn with the lid. Run each
+   acorn nut on until it bottoms on the rod (or lock it with threadlocker) and leave about 1 mm of end float.
+   Two shorter rods butted at mid-ridge don't work: nothing would stop each one sliding out. Bolt the caps to
+   the lid (left) slope only (4 × M4 × 16), with a bead of silicone under the lid-side leg (they never come
+   apart), so storm wind can't push water up under it. Put the saddle over the joint between them, with a dab
+   of silicone in that joint, and bolt its left leg (2 × M4 × 20).
 10. **Seal and latches.** Stick the EPDM foam tape along the tops of the left-hand gable rafters and the
    left eave plate, where the lid rests. Screw each latch keeper under the lid's gable overhang, front and back (2 × #8 × 1"
    roofing screws each, through the bosses). Bolt a turn button to each gable wall, below and beside its
@@ -556,6 +625,16 @@ change `iw` in `tools/cushion_mat.scad` too.
     - From inside, drive the 4 lock screws, with fender washers, through the wall into the post or plate:
       2 through the house cleat and 2 through the standoff.
     - Do the proof test in [STRUCTURAL.md](STRUCTURAL.md) before letting the cat in.
+12. **Anchor it (on legs).** The house on its legs is light for its size: by the estimate in
+    [STRUCTURAL.md](STRUCTURAL.md#10-on-legs-wind-and-anchoring) a gust of about 25 mph can slide it and about
+    35 mph can tip it over. Hold each corner foot down, with no new holes in the printed parts:
+    - *On pavers:* stand each corner foot on a concrete paver (30 × 30 cm or larger), bend a stainless two-hole
+      strap (a conduit strap for 1¼ in pipe fits) over the foot's cone, and fix it to the paver with two
+      stainless concrete screws in drilled holes.
+    - *On soil or sand:* screw an earth anchor (an auger-type tie-down) into the ground beside each corner foot,
+      loop stainless wire rope round the leg just above the foot's cone, and clamp it tight to the anchor with two
+      wire-rope clips. The cone stops the loop sliding up.
+    Do the proof test in [STRUCTURAL.md](STRUCTURAL.md) before letting the cat in.
 
 ## Opening the roof
 
@@ -565,8 +644,19 @@ Turn both buttons up and lift the left eave. The whole left slope, with the ridg
 hinge just below the ridge. Stop ears on the knuckles land on the fixed slope at about 118°, past the
 balance point (about 111°), so the lid stays open on its own while you swap the cushion. It opens away
 from the mount, so a post or tree is not in the way. To close it, lower the lid and turn the buttons flat.
+
+The open lid rests only about 7° past its balance point, so a breeze from the fixed side can blow it shut.
+Outdoors, hold it open: clip a cord with a stainless snap hook or small carabiner round a latch keeper's foot
+and tie it down to the fixed side (a leg on that side when on legs, the post, plate or fence when mounted), or
+prop the lid with a stick.
+
 The lid's ridge edge stops 4 mm short of the fixed slope so it clears as it swings; the ridge cap covers
 that gap when closed.
+
+**Lid in a storm.** The two turn buttons hold the lid against ordinary storm gusts (about 20 N on each at
+60 mph, by the estimate in [STRUCTURAL.md](STRUCTURAL.md#10-on-legs-wind-and-anchoring)), but they are plastic
+on a single bolt and can work loose. When a strong storm is forecast, also strap the lid: a 25 mm ratchet strap
+round the house over the roof, snug, not cranked.
 
 ### Keeping the opening roof watertight
 
@@ -615,8 +705,9 @@ the mouth, turns and reaches the door. Rain driven by the wind can't follow the 
      holes fall in the open doorway).
   4. Stick EPDM foam tape on the roof's back upstand.
   5. Screw the roof onto the four tabs with 4 roofing screws (#8 × 1", EPDM washers).
-- **Printing.** Both parts print without supports. The doorway in the body's back wall is open to the top,
-  so it needs no bridge. The lintel over the mouth has 45° haunches, so it bridges only 80 mm.
+- **Printing.** Both parts print without slicer supports. The doorway in the body's back wall is open to the
+  top, so it needs no bridge. The lintel over the mouth has 45° haunches, and its 80 mm flat between them, too
+  long to bridge, stands on a built-in breakaway comb: snip its tabs and twist it out.
 - **Roof latch.** The tunnel's closed end stops 25 mm short of the front latch button, and its roof overhangs
   only 2 mm there, so the button's grip (21–45 mm from the tunnel) can still be turned. With the wall layout
   (`tun_dir = "away"`) the tunnel runs under the latch: you reach over the tunnel roof and about 7 cm under
@@ -646,7 +737,7 @@ options that were compared, and the drilling instructions for corners that are a
     roof (`tunnel_ramp_roof`) covers the rest of the ramp, sloping down under the house's eave, and tucks
     under the main roof. Both roofs are unchanged.
 - **Cottage look.** The outer wall has the same horizontal siding grooves as the house, and four clear
-  windows with raised trim frames: 78 × 88 mm panes (88 upright) of 2 mm polycarbonate in pockets on the inside, sealed
+  windows with raised trim frames: 77 × 88 mm panes (88 upright) of 2 mm polycarbonate in pockets on the inside, sealed
   with silicone. The cat can see out, and the tunnel is light inside. `tun_windows = false` or
   `tun_siding = false` leaves them out.
 - **Drainage.**
@@ -687,14 +778,16 @@ Set `brackets = "printed"` to see them in the assembly.
 
 - **Print them lying on the web**, as exported, so the arm, upright and diagonal are all loaded along their
   layers, never across them. Use **6 walls, 40 % gyroid infill and 6 top and bottom layers** (the
-  included `release/cat_cottage_H2D_printed_brackets.3mf` already has these). Each takes about 257 g and
-  10.5 h.
-- **Strength.** At the 20 kg design load the highest stress is about 4 MPa, and under everyday load (house
-  plus a resting cat) about 1 MPa. ASA's allowable stress here is about 10 MPa (see
+  included `release/cat_cottage_H2D_printed_brackets.3mf` already has these). Each takes about 301 g and
+  5.4 h with its 0.6 mm profile.
+- **Strength.** At the 20 kg design load, on the far side of the floor, the highest stress is about 7.5 MPa, and
+  under everyday load (house plus a resting cat) about 1–2 MPa. ASA's allowable stress for a short load is
+  about 10 MPa for a light-coloured part, less for a darker one (see
   [STRUCTURAL.md](STRUCTURAL.md#2b-printed-support-brackets)).
-- **Heat.** ASA creeps slowly when hot and loaded. Print them in a light colour, keep them in shade under
-  the house where possible, and check after the first hot month that the arm hasn't sagged (a level on the
-  floor is enough). If it has dropped more than 3 mm, swap to steel.
+- **Heat.** ASA creeps slowly when hot and loaded, and the brackets carry the house's weight all the time.
+  Print them in a light colour (white or the wall grey, not the green trim of the renders), keep them in shade
+  under the house where possible, and check after the first hot month that the arm hasn't sagged (a level on
+  the floor is enough). If it has dropped more than 3 mm, swap to steel.
 - **When to choose steel instead:** a heavier cat (over 7 kg), two cats, or a spot in full afternoon sun.
 
 ## Escape hatch
@@ -736,8 +829,15 @@ Rain: see [RAIN.md](RAIN.md) for a driven-rain check. The door is the only real 
 rain straight at it. Fit the optional entrance tunnel, or face the door away from the usual storm wind.
 
 Checked by hand for a 20 kg load: on the floor, on the roof and on the ledge, standing on legs or mounted.
-See [STRUCTURAL.md](STRUCTURAL.md). In short: on its legs it is fine as printed. **Mounted, it needs the two
-brackets underneath** (steel, or the printed ones). Do the 20 kg proof test before first use.
+See [STRUCTURAL.md](STRUCTURAL.md). In short: on its legs it is fine as printed, but it must be anchored
+against wind. **Mounted, it needs the two brackets underneath** (steel, or the printed ones). Do the proof test
+before first use.
+
+Nothing holds the ridge up between the two gables. If it sags in the proof test, or from the start if cats will
+sit on the roof, fit the optional ridge beam (`ridge_beam` and 2 × `ridge_beam_end`, three flat prints; set
+`ridge_beam = true` to see it): it hangs under the fixed slope's ridge edge from the two gable seam flanges, on
+the existing seam bolts, with no new holes. Instead of printing it, a 430 × 65 × 3 mm aluminium flat bar on
+edge works too (see [STRUCTURAL.md](STRUCTURAL.md#4b-ridge-at-mid-span)).
 
 ## Placing it in Florida
 
@@ -745,8 +845,12 @@ brackets underneath** (steel, or the printed ones). Do the 20 kg proof test befo
   sprinklers.
 - On the ground, the legs have wide 84 mm feet (`leg_foot_d`), about 9 times the old foot's area, so they
   don't sink into sand. Pavers or gravel under them still help the floor drain and stay dry.
+- **Anchor it.** On its legs the house weighs only about 5–6 kg: an estimated 25 mph gust can slide it and
+  35 mph tip it, well within a Florida thunderstorm. Fix each corner foot to a paver or an earth anchor
+  (assembly step 12, and [STRUCTURAL.md](STRUCTURAL.md#10-on-legs-wind-and-anchoring)).
 - **Hurricane watch:** bring it inside, or at least take the roof off and store it. A mounted house with its
-  anti-lift screws will ride out ordinary summer storms, not a hurricane.
+  anti-lift screws, or an anchored house on legs, will ride out ordinary summer storms, not a hurricane.
+  For a strong storm short of that, strap the lid down (see [Opening the roof](#opening-the-roof)).
 - Once a year, check the screws and straps, clear the drain holes and louvres, and wash it with mild soap.
   Avoid solvents on ASA.
 

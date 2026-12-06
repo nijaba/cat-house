@@ -1,3 +1,5 @@
+// Cat Cottage (model files, OpenSCAD source, renders and documentation): https://github.com/nijaba/cat-house
+// This work is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0); see LICENSE.
 // =====================================================================
 //  Cat Cottage: a parametric outdoor cat house for 3D printing
 //  Plain OpenSCAD (2021.01 or newer), no libraries.
@@ -13,7 +15,7 @@
 
 /* [What to render] */
 // assembly, exploded, layout, or one printable part
-part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_button, window_retainer, hatch_frame, hatch_flap]
+part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_button, window_retainer, hatch_frame, hatch_flap]
 // Optional mount on one eave (long side) wall, so the door in the front gable stays reachable from the
 // tree or fence. Anything but "none" adds bolt holes to the two corner modules on that side, drops the
 // windows there and shortens the roof overhang on that side.
@@ -84,6 +86,18 @@ latch_x = 150;       // keeper position from the centre line (on the lid side)
 latch_pivot_x = 115; // turn-button pivot
 latch_pivot_z = 204.5; // the tongue presses the keeper down 1.5 mm, compressing the foam seal under the lid
 rib_u = 14;          // weather rib on the fixed slope, under the ridge cap, this far up-slope from the hinge axis
+
+/* [Ridge beam] */
+// Optional beam inside the house, under the fixed slope's ridge edge. Nothing else carries the ridge at mid-span:
+// the panels, the ridge caps and the standing seams all end at the same joint. A beam and two end plates
+// (ridge_beam, 2 x ridge_beam_end), hung from the gable seam flanges on their z = 245 bolts.
+ridge_beam = false;
+rb_t = 6;            // beam web
+rb_end_t = 5;        // end plates, between the seam flange and the beam
+rb_len = 400;        // the beam alone fits the bed on the diagonal; with the drops to the bolts on it, it would not
+rb_depth = [60, 41]; // underside below the apex: middle, ends
+rb_fl = [14, 5];     // top flange under the roof panel: reach, thickness
+rb_clear = 0.2;      // gap left under the roof panel; push the beam up against it before tightening
 
 /* [Escape hatch] */
 // One-way flap in the back wall: the cat can push it open from inside; from outside it only closes
@@ -215,16 +229,12 @@ tp = tan(pitch);
 function roof_z(x) = wall_h + (hx - abs(x))*tp;
 apex = roof_z(0);
 x_eave = hx + eave_ov;
-z_eave = wall_h - eave_ov*tp;
 yf = -(hy + front_ov);
 yb = hy + back_ov;
 ysplit = (yf + yb)/2;
 door_r = door_d/2;
 door_z = door_sill + door_r;
 R_out = door_r + surround_w;
-Lu = (x_eave + roof_t + shingle_t)/cos(pitch) + 2;
-Lsh = x_eave/cos(pitch) - ridge_leg - 4;
-u_ridge = Lsh + 4 + ridge_leg/2;
 // per-side eave (the mount side gets a short overhang)
 mount_sx = mount_side == "left" ? -1 : 1;
 function eave_of(sx) = (mount != "none" && sx == mount_sx) ? mount_eave_ov : eave_ov;
@@ -709,12 +719,19 @@ module latch_button_local() difference() {
 }
 
 // inner frame that clamps the window pane into its pocket (M3 bolts, nuts in pockets on the room side)
+// The holes are 3 mm from the opening (they match the printed corners), so a nut pocket's corner broke through the
+// frame's inner edge. Now a flat of each pocket faces the opening and the frame is 1.2 mm wider there.
 module window_retainer() difference() {
-  translate([-win_w/2 - 10, -win_h/2 - 10, 0]) cube([win_w + 20, win_h + 20, 3]);
-  translate([-win_w/2, -win_h/2, -1]) cube([win_w, win_h, 5]);
+  union() {
+    difference() {
+      translate([-win_w/2 - 10, -win_h/2 - 10, 0]) cube([win_w + 20, win_h + 20, 3]);
+      translate([-win_w/2, -win_h/2, -1]) cube([win_w, win_h, 5]);
+    }
+    for (dx = [-1, 1], dz = [-1, 1]) translate([dx*(win_w/2 - 0.6), dz*(win_h/2 - 10), 1.5]) cube([1.21, 10, 3], center = true);
+  }
   for (dx = [-1, 1], dz = [-1, 1]) translate([dx*(win_w/2 + 3), dz*(win_h/2 - 10), 0]) {
     translate([0, 0, -1]) cylinder(d = 3.4, h = 5, $fn = 12);
-    translate([0, 0, 1]) cylinder(r = 5.5/sqrt(3) + 0.2, h = 5, $fn = 6);
+    translate([0, 0, 1]) rotate([0, 0, 30]) cylinder(r = 5.5/sqrt(3) + 0.2, h = 5, $fn = 6);
   }
 }
 // which corner modules get a glazed window, and where it sits along that wall (face frame)
@@ -808,6 +825,50 @@ module ridge_cap(sy, saddle = false) {
       if (!(hinge_on && sx == hinge_sx)) let(e = eave_of(sx)) side_frame(sx) translate([u_ridge_e(e), v, -1]) cylinder(d = m4, h = 40, $fn = 16);
     if (hinge_on && !saddle) side_frame(hinge_sx) translate([u_ax(), 0, w_ax]) rotate([90, 0, 0]) cylinder(d = hinge_pin, h = 1200, center = true, $fn = 20);
   }
+}
+
+// ---- optional ridge beam (built for a fixed slope on the right, mirrored for the left) ----
+// The beam is an upright web with a sloped flange on top, under the fixed panels 10 to 30 mm from their ridge edge.
+// It can't be one piece: only the z = 245 seam bolts can carry it (at z = 280 the rafters' undersides leave no
+// room for a nut on anything added to the flange), and a beam with drops to those bolts is 429 x 66, too big for
+// the bed even on the diagonal. So the drops are two end plates, bolted to the beam where it carries no bending.
+// All three print lying on the face nearest the seam: layers run along the span, the flange leans 30 degrees.
+rb_x0 = gap + flange_t;                    // the seam flange's face
+rb_x1 = rb_x0 + rb_end_t;
+rb_bolt = [idp/2 - flange_d/2, 245];       // the seam bolt at each gable: [y, z]
+rb_lap = [[165, 279], [190, 279]];         // beam to end plate, M4: [y, z]
+rb_raf = 0.8;                              // kept clear of the rafters' 45 degree undersides
+function rb_raf_w(y) = -21 + (idp/2 + 1 - abs(y))*22/21 - rb_raf;   // that limit, below the roof plane (see rafters())
+rb_yk = idp/2 + 1 - (21 + rb_raf - rb_clear)*21/22;                  // where it reaches the roof panel
+module rb_x_holes(pts) for (sy = [-1, 1], p = pts) translate([0, sy*p[0], p[1]]) rotate([0, 90, 0]) cylinder(d = m4, h = 100, center = true, $fn = 16);
+module ridge_beam_local() let(Y = rb_len/2) difference() {
+  intersection() {
+    union() {
+      translate([rb_x1, -Y, 200]) cube([rb_t, rb_len, 200]);
+      intersection() {
+        scale([-1, 1, 1]) slope_frame() translate([0, -Y, -rb_clear - rb_fl[1]]) cube([400, rb_len, rb_fl[1]]);
+        translate([rb_x1 + rb_t - 0.01, -Y, 200]) cube([rb_fl[0] + 0.01, rb_len, 200]);
+      }
+    }
+    // under the roof panel, and under the rafters at the tips
+    scale([-1, 1, 1]) slope_frame() rotate([90, 0, 90]) linear_extrude(400)
+      polygon([[-Y, -300], [-Y, rb_raf_w(Y)], [-rb_yk, -rb_clear], [rb_yk, -rb_clear], [Y, rb_raf_w(Y)], [Y, -300]]);
+    // fish-belly underside: deepest in the middle, where the bending is
+    rotate([90, 0, 90]) linear_extrude(100)
+      polygon([[-Y, apex - rb_depth[1]], [-110, apex - rb_depth[0]], [110, apex - rb_depth[0]], [Y, apex - rb_depth[1]], [Y, 400], [-Y, 400]]);
+  }
+  rb_x_holes(rb_lap);
+}
+// end plate (the one at the back; the front one is the same part turned over). Its top corner at the gable is cut
+// away round the z = 280 seam bolt, which stays as it is.
+module ridge_beam_end_local() let(ye = idp/2 - 0.4) difference() {
+  translate([rb_x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(rb_end_t)
+    polygon([[ye, 237], [ye, 273], [ye - 11.1, 273], [ye - 11.1, 288], [152, 288], [152, 266], [203, 237]]);
+  rb_x_holes(concat([rb_bolt], rb_lap));
+}
+module ridge_beam_world() scale([hinge_sx, 1, 1]) {
+  ridge_beam_local();
+  for (sy = [-1, 1]) scale([1, sy, 1]) ridge_beam_end_local();
 }
 
 // =====================================================================
@@ -1201,6 +1262,7 @@ module tunnel_ramp_roof_world() scale([entry_sx, 1, 1]) tun_ramp_plane() tunnel_
 // =====================================================================
 //  Legs and floor keys
 // =====================================================================
+leg_nut_h = 10;
 module leg() difference() {
   union() {
     cylinder(d1 = 28, d2 = 40, h = leg_h);
@@ -1210,7 +1272,9 @@ module leg() difference() {
     }
   }
   translate([0, 0, -1]) cylinder(d = m6, h = leg_h + 2);
-  translate([0, 0, -0.01]) cylinder(r = 10/sqrt(3) + 0.25, h = 6, $fn = 6);   // M6 nut
+  // M6 nut. 10 deep (was 6: an M6 x 70 reached only 3 to 4 mm into the nut), so a nyloc is fully on the thread
+  // and stays 4 mm above the ground. The foot round it is solid and 72 mm across at the pocket's roof.
+  translate([0, 0, -0.01]) cylinder(r = 10/sqrt(3) + 0.25, h = leg_nut_h, $fn = 6);
   if (leg_foot_d == 0) translate([0, 0, 10]) rotate_extrude() translate([14 + 10*6/leg_h, 0]) circle(r = 1.4, $fn = 4);
 }
 
@@ -1534,6 +1598,9 @@ module print_part(p) {
   if (p == "ridge_saddle") ridge_print(-1, true);
   // both ridge caps as one object with a fixed gap, so their supports and brims can't collide on the plate
   if (p == "ridge_pair") { ridge_print(-1); translate([0, 100, 0]) ridge_print(1); }
+  // lying on the face nearest the seam; the beam goes on the bed's diagonal
+  if (p == "ridge_beam") translate([276, -7, -rb_x1]) rotate([0, 0, 45]) translate([apex, rb_len/2, 0]) rotate([0, -90, 0]) ridge_beam_local();
+  if (p == "ridge_beam_end") translate([288, -152, -rb_x0]) rotate([0, -90, 0]) ridge_beam_end_local();
   if (p == "seam_cap") seam_cap_print(eave_of(mount_sx));
   if (p == "door_surround") door_surround(step = !landing_on);
   // on legs: the landing box, floor down; mounted: the whole body, floor down
@@ -1577,6 +1644,7 @@ module assembly(e = 0) {
   if (seam_cap) color(c_trim) for (sx = [-1, 1]) translate([sx*e*90, 0, e*220])
     lid_open(hinge_on && sx == lid_sx ? open_angle : 0) side_frame(sx) seam_cap_local(eave_of(sx));
   color(c_trim) translate([0, 0, e*300]) lid_open(hinge_on ? open_angle : 0) ridge_cap(-1, true);
+  if (ridge_beam) color(c_trim) ridge_beam_world();
   if (e == 0) peek_window_world();
   if (hatch) color(c_trim) translate([0, e*100, 0]) { hatch_frame_world(); hatch_open(hatch_open_angle) hatch_flap_world(); }
   if (hinge_on) color(c_trim) for (f = [true, false]) {
