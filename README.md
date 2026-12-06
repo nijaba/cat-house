@@ -228,7 +228,7 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
   printer filter the air. On the H2D this printer setting is the one that counts; the filament's "air
   filtration" option (on in Bambu ASA's profile, exhaust fan 70 %) applies to printers that support it.
   The project files have both switched on.
-- **No slicer supports.** The supports are built into the parts and print with them:
+- **Mostly built-in supports.** Most supports are built into the parts and print with them:
   - thin combs under the corner modules' window heads (70 mm), the escape-hatch top (98 mm) and the half
     door top on each front corner (35 mm, free at the seam);
   - a comb under the entrance tunnel's lintel (80 mm) on the mounted tunnel bodies, and under the two window
@@ -239,7 +239,8 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
     part in the project file, to hold up its window heads.
   Each stops one 0.30 mm layer short of the surface it holds and 1 mm from the sides, so it doesn't fuse, and
   stands on small tabs. After printing, snip the tabs with flush cutters and lift or twist the comb out. Bambu
-  Studio still shades those surfaces red in its overhang preview; that's expected, leave supports off.
+  Studio still shades those surfaces red in its overhang preview; that's expected. The few slicer supports a
+  part does need are already set on that part in its project file, so keep the files' settings as they are.
 - **Design rule for every part:** a flat underside may bridge at most 40 mm, which is Bambu's figure for ASA
   (community tests see sag start at about 40 mm), and any flat with a free end longer than about 3 mm needs
   holding up. Where a surface can be reshaped to 45° without hurting the design it is; otherwise it gets a
@@ -302,8 +303,9 @@ test piece.
 
 These files are set up for a **0.6 mm nozzle**: "0.30mm Standard @BBL H2D 0.6 nozzle", 4 walls (3 for the corners), 15 %
 gyroid, 5 top and bottom layers, Bambu ASA, textured PEI plate. There is one project file per colour, so a
-plate never changes filament part-way through. None of them needs slicer supports: the supports are built
-into the parts (see Material and print settings), so leave supports off. The generic files (`on_legs`, `mounted`, `entrance_tunnel`, `printed_brackets`) use the same 0.6 mm profile
+plate never changes filament part-way through. Most supports are built
+into the parts (see Material and print settings); the few slicer supports needed are already set on their parts,
+so keep the files' support settings as they are. The generic files (`on_legs`, `mounted`, `entrance_tunnel`, `printed_brackets`) use the same 0.6 mm profile
 (the brackets with 6 walls and 40 % infill).
 
 | Order | File | Colour | Plates | ASA | Time |
