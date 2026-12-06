@@ -194,7 +194,8 @@ holds it but its own web along the wall line and the gussets under it.
 ## 6. Joints
 
 - **Front and back seam bolts** (M4) carry the far half of the house as a cantilever (≈ 46 N·m over a
-  275 mm couple, ≈ 170 N in total). ✅
+  240 mm couple between the bolts at 5 and 245 mm, ≈ 190 N in total, far below an M4's shear strength). ✅
+  Two per side seam, two at the front and three at the back are enough (the owner's assembly, 2026-12-06).
 - **House cleat and standoff bolts** (8 × M5 each) carry the vertical shear, about 250 N in total. Bearing
   on the 5 mm wall is about 1.2 MPa. ✅
 

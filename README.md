@@ -376,7 +376,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 
 | Qty | Part | Where |
 |---|---|---|
-| 15 | M4 × 20 button head + 2 washers + nyloc nut | Corner-module seams (3 per side seam, 3 front, 6 back) |
+| 9 | M4 × 20 button head + 2 washers + nyloc nut | Corner-module seams (2 per side seam, 2 front, 3 back) |
 | 6 | M4 × 20 button head + washers + nyloc nut | Standing seams and their caps (3 per slope) |
 | 4 | M4 × 16 button head + washers + nyloc nut | Ridge caps to the lid slope |
 | 2 | M4 × 20 button head + washers + nyloc nut | Saddle, ridge caps and lid at the centre joint |
@@ -557,7 +557,7 @@ change `iw` in `tools/cushion_mat.scad` too.
 3. **Seams.** Run a thin bead of silicone (or lay a strip of butyl tape) down the middle of one flange face of
    each wall seam, from the floor to the top. The battens lap their neighbours with no clearance, which makes a
    capillary path for wind-driven rain; the bead closes it behind them. Then bolt the inner flanges with
-   M4 × 20 bolts: 3 per side seam, 3 at the front (below and above the door), and 6 at the back. Tighten them
+   M4 × 20 bolts: 2 per side seam, 2 at the front (below and above the door), and 3 at the back. Tighten them
    evenly so the battens close the outside gaps, and wipe off what squeezes out inside.
 4. **Legs (skip when mounted).** Drop the M6 × 70 countersunk bolts through the floor at the corners into the legs,
    with a nyloc nut in the hex pocket under each foot (legs from before 2026-12-06: see the hardware list). Bolt

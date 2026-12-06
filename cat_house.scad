@@ -510,9 +510,10 @@ module module_cuts(sx, sy) {
     translate([0, 0, zb - 1]) cylinder(d = m6, h = 20);
     translate([0, 0, -3.5]) cylinder(d1 = m6, d2 = 13.5, h = 3.51);
   }
-  // seam bolts
-  for (z = [25, 80, 135]) translate([sx*(iw/2 - flange_d/2), 0, z]) rotate([90, 0, 0]) cylinder(d = m4, h = 30, center = true);
-  for (z = (sy < 0 ? [5, 245, 280] : [5, 65, 125, 185, 245, 280]))
+  // seam bolts (2026-12-06, from the owner's assembly: 2 per side seam, 2 at the front, 3 at the back were plenty;
+  // the old top one at z = 280 had no room for a nut between the rafters, so it is gone at both gables)
+  for (z = [25, 135]) translate([sx*(iw/2 - flange_d/2), 0, z]) rotate([90, 0, 0]) cylinder(d = m4, h = 30, center = true);
+  for (z = (sy < 0 ? [5, 245] : [5, 125, 245]))
     translate([0, sy*(idp/2 - flange_d/2), z]) rotate([0, 90, 0]) cylinder(d = m4, h = 30, center = true);
   // pilot holes for the roof screws
   for (s = [-1, 1], p = roof_screws_left) scale([s, 1, 1]) screw_xf(p) translate([0, 0, -22]) cylinder(d = pilot, h = 23, $fn = 16);
@@ -860,7 +861,7 @@ module ridge_beam_local() let(Y = rb_len/2) difference() {
   rb_x_holes(rb_lap);
 }
 // end plate (the one at the back; the front one is the same part turned over). Its top corner at the gable is cut
-// away round the z = 280 seam bolt, which stays as it is.
+// away round where the z = 280 seam bolt was (houses printed before 2026-12-06 still have that hole).
 module ridge_beam_end_local() let(ye = idp/2 - 0.4) difference() {
   translate([rb_x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(rb_end_t)
     polygon([[ye, 237], [ye, 273], [ye - 11.1, 273], [ye - 11.1, 288], [152, 288], [152, 266], [203, 237]]);
