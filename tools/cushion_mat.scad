@@ -62,7 +62,7 @@ if (part == "print") translate([-a0, a1, mat_t]) rotate([180, 0, 0]) tile();  //
 if (part == "floor") {
   // the four tiles in place, over the slab, ribs, bosses and keys (grey)
   for (r = [0 : 90 : 270]) rotate(r) {
-    color("#3F7D4E") tile();
+    color("#00A6A0") tile();
     color("#BBBBBB") {
       translate([0, 0, -rib_h]) linear_extrude(rib_h) offset(delta = -cl) floor_obstacles();
       translate([-flange_hw, iw/2 - flange_d, -rib_h]) cube([2*flange_hw, flange_d, 30]);
@@ -73,7 +73,7 @@ if (part == "floor") {
 }
 if (part == "section") intersection() {   // a cut across the ribs, seen from the front
   union() {
-    color("#3F7D4E") tile();
+    color("#00A6A0") tile();
     color("#BBBBBB") {
       translate([0, 0, -rib_h]) linear_extrude(rib_h) offset(delta = -cl) floor_obstacles();
       translate([iw/2, 0, -rib_h - 5]) cube([5, iw/2, 35]);

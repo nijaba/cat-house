@@ -40,7 +40,9 @@ MACHINE_SET = {'cooling_filter_enabled': '1'}
 # print with, is set: other filaments a file was saved with (the printer's AMS spools) keep their own colours.
 GREEN = '#00A6A0'
 COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', GREEN), ('_tunnel_body', GREEN), ('_ridge_beam', GREEN),
-           ('_test_coupons', '#FFFFFF'), ('_test_key', GREEN), ('_test_breakaway', '#A7ABAD'), ('_pane_jig', '#000000')]
+           ('_test_coupons', '#FFFFFF'), ('_test_key', GREEN), ('_test_breakaway', '#A7ABAD'), ('_pane_jig', '#000000'),
+           # the all-in-one files: the trim colour; the printed brackets in the wall grey (print them light, STRUCTURAL.md)
+           ('_on_legs.', GREEN), ('_mounted.', GREEN), ('_entrance_tunnel.', GREEN), ('_printed_brackets', '#A7ABAD')]
 # Brim rule (ASA): every part gets the project's 5 mm outer brim against warping. A part taller than 100 mm whose
 # first layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm, set on the part
 # itself. Measured 2026-11-26: ridge caps 272 mm tall on 8 %; 10 mm wasn't enough for them, 30 mm held (trim1,

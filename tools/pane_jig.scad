@@ -56,5 +56,5 @@ module guide_part(name) {
 // printed upside down: the top lies on the bed, the lips point up
 if (part == "assembly") {
   color("#EEF6FA", 0.5) translate([-5, 0, -sheet_t]) cube([320, 305, sheet_t]);
-  color("#3F7D4E") guide_part("strip97");
+  color("#00A6A0") guide_part("strip97");
 } else translate([0, 0, t]) rotate([180, 0, 0]) guide_part(part);

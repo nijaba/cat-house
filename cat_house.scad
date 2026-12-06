@@ -1633,8 +1633,8 @@ module print_part(p) {
 // =====================================================================
 c_wall = "#A7ABAD";   // grey walls
 c_roof = "#F4F4F1";   // white roof: reflects the sun
-c_trim = "#3F7D4E";   // green trim
-c_leg = "#3F7D4E";
+c_trim = "#00A6A0";   // green trim: the owner's green ASA
+c_leg = "#00A6A0";
 
 module assembly(e = 0) {
   for (sx = [-1, 1], sy = [-1, 1]) color(c_wall) translate([sx*e*70, sy*e*70, 0]) corner(sx, sy);
