@@ -600,7 +600,8 @@ change `iw` in `tools/cushion_mat.scad` too.
    end plate on each flange with an M4 × 25 in the 245 hole, and an M4 × 20 in the hole 10 mm above it, at 255 mm
    (one washer under the head, a plain nut with threadlocker: a longer bolt won't go in past the rafter).
    (Corners printed before 2026-12-07 have no 255 hole: drill it 4.2 mm through both flanges, using the end plate
-   as the guide.) Push the beam up against the fixed slope's panels (there is a 0.2 mm gap) and tighten. Then
+   as the guide.) The beam's flange sits about 2 mm higher than the gable tops, to meet the fixed slope where it
+   rests on its EPDM foam tape: with the slope screwed down there is about a 0.2 mm gap. Push the beam up and tighten. Then
    fix the slope to the beam from underneath: a #8 × 3/8" pan-head screw up through each of the four tabs on
    the beam's top flange, into the pilot hole in the panel. Don't use a longer screw: it would come out through
    the roof. (Roof panels printed before 2026-12-07 have no pilots: drill 3.4 mm up through each tab hole with

@@ -849,25 +849,31 @@ rb_bolt = [idp/2 - flange_d/2, 245];       // the seam bolt at each gable: [y, z
 // was only 20-25, too little to get a bolt in), enough for an M4 x 20 with a plain nut (stack 15 + washer + nut).
 rb_bolt2 = [idp/2 - flange_d/2, 255];
 // screws up through the beam's top flange into the fixed panels' underside (2026-12-07): they tie the two fixed
-// panels to the beam on both sides of their mid-span joint. #8 x 3/8" pan head: 5 mm flange + 0.2 gap, so the tip
-// goes about 4.3 mm into the 6 mm panel and never through it. [distance from the house centre line, y]
+// panels to the beam on both sides of their mid-span joint. #8 x 3/8" pan head: 5 mm flange + 0.2 gap (with the foam
+// squeezed to rb_foam), so the tip goes about 4.3 mm into the 6 mm panel and never through it. [distance from the house centre line, y]
 // The flange grows into a 36 mm tab at each screw: square to the roof, a screw in the plain 14 mm flange would leave
 // a driver only about 14 mm before it met the web; at 28 mm out there is more than 45 mm (clash-checked, 9 mm across).
 rb_tab = [36, 20];                         // reach from the web, width along the beam
 rb_scr_x = rb_x1 + rb_t + 28;
 rb_scr_ys = [ysplit - 110, ysplit - 25, ysplit + 25, ysplit + 110];
 rb_scr_pilot_w = 4.6;                      // the pilot's depth into the panel, from its underside
+// The fixed slope sits on 10 x 3 mm EPDM foam tape along the gable tops, which its roofing screws squeeze to about
+// 2 mm, so the real panel underside is about 2 mm (square to the roof) above the model's. The beam's flange follows
+// the real panel (2026-12-07): without this the gap under the tabs was 2-3 mm and the screws got 1-2 threads in.
+// The tips still keep clear of the rafters, which the foam doesn't move. Thicker foam leaves a gap of up to about
+// 1.2 mm (3.3 mm of thread in the panel); squeezed thinner, the panel rests on the beam.
+rb_foam = 2;
 rb_lap = [[165, 279], [190, 279]];         // beam to end plate, M4: [y, z]
 rb_raf = 0.8;                              // kept clear of the rafters' 45 degree undersides
 function rb_raf_w(y) = -21 + (idp/2 + 1 - abs(y))*22/21 - rb_raf;   // that limit, below the roof plane (see rafters())
-rb_yk = idp/2 + 1 - (21 + rb_raf - rb_clear)*21/22;                  // where it reaches the roof panel
+rb_yk = idp/2 + 1 - (21 + rb_raf + rb_foam - rb_clear)*21/22;        // where it reaches the roof panel
 module rb_x_holes(pts) for (sy = [-1, 1], p = pts) translate([0, sy*p[0], p[1]]) rotate([0, 90, 0]) cylinder(d = m4, h = 100, center = true, $fn = 16);
 module ridge_beam_local() let(Y = rb_len/2) difference() {
   intersection() {
     union() {
       translate([rb_x1, -Y, 200]) cube([rb_t, rb_len, 200]);
       intersection() {
-        scale([-1, 1, 1]) slope_frame() translate([0, -Y, -rb_clear - rb_fl[1]]) cube([400, rb_len, rb_fl[1]]);
+        scale([-1, 1, 1]) slope_frame() translate([0, -Y, rb_foam - rb_clear - rb_fl[1]]) cube([400, rb_len, rb_fl[1]]);
         union() {
           translate([rb_x1 + rb_t - 0.01, -Y, 200]) cube([rb_fl[0] + 0.01, rb_len, 200]);
           for (y = rb_scr_ys) translate([rb_x1 + rb_t - 0.01, y - rb_tab[1]/2, 200]) cube([rb_tab[0] + 0.01, rb_tab[1], 200]);
@@ -876,14 +882,14 @@ module ridge_beam_local() let(Y = rb_len/2) difference() {
     }
     // under the roof panel, and under the rafters at the tips
     scale([-1, 1, 1]) slope_frame() rotate([90, 0, 90]) linear_extrude(400)
-      polygon([[-Y, -300], [-Y, rb_raf_w(Y)], [-rb_yk, -rb_clear], [rb_yk, -rb_clear], [Y, rb_raf_w(Y)], [Y, -300]]);
+      polygon([[-Y, -300], [-Y, rb_raf_w(Y)], [-rb_yk, rb_foam - rb_clear], [rb_yk, rb_foam - rb_clear], [Y, rb_raf_w(Y)], [Y, -300]]);
     // fish-belly underside: deepest in the middle, where the bending is
     rotate([90, 0, 90]) linear_extrude(100)
       polygon([[-Y, apex - rb_depth[1]], [-110, apex - rb_depth[0]], [110, apex - rb_depth[0]], [Y, apex - rb_depth[1]], [Y, 400], [-Y, 400]]);
   }
   rb_x_holes(rb_lap);
   // clearance holes in the top flange for the screws into the roof, square to the roof
-  for (y = rb_scr_ys) scale([-1, 1, 1]) screw_xf([-rb_scr_x, y]) translate([0, 0, -12]) cylinder(d = screw_clear, h = 12, $fn = 16);
+  for (y = rb_scr_ys) scale([-1, 1, 1]) screw_xf([-rb_scr_x, y]) translate([0, 0, -12]) cylinder(d = screw_clear, h = 12 + rb_foam + 1, $fn = 16);
 }
 // end plate (the one at the back; the front one is the same part turned over). Its top corner at the gable is cut
 // away round where the z = 280 seam bolt was (houses printed before 2026-12-06 still have that hole).
