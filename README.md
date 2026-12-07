@@ -795,7 +795,23 @@ options that were compared, and the drilling instructions for corners that are a
   2. Run a bead of silicone round the back of the box's boss. Stand the tunnel against the house, boss in the
      cut-out round the door, and bolt it (4 × M4 × 30, inner ring inside) once its feet sit firmly.
   3. Slide the ramp over the box's tongues and bolt it (4 × M4 × 16).
-  4. Set the panes in silicone.
+  4. Set the four panes in silicone, from inside, while the roofs are off. Each pane sits in a 2.2 mm pocket in
+     the inside face of the outer wall, on a 3.5 mm ledge round the opening: a cat leaning on it from inside,
+     or wind on that side, presses it onto the ledge; only the silicone holds it inward, so seal it all round.
+     (Unlike the house windows there is no retainer: the tunnel is a tight fit, and nothing may stick out into it
+     where it could catch the cat. See [TUNNEL.md](TUNNEL.md).) For each one:
+     - Snip off any support left under the window head, then wipe the pocket with isopropyl alcohol. Peel the
+       film off both sides of the pane.
+     - Run a thin, even bead of clear neutral-cure silicone round the ledge, about 2 mm from the opening's
+       edge, so it doesn't squeeze into view. Not acetoxy (vinegar-smelling) silicone: it can craze
+       polycarbonate.
+     - Press the pane into the pocket, centred, and hold it a few seconds so the bead spreads into an unbroken
+       seal.
+     - Fill the gap round the pane's edge (about 0.8 mm at the sides) with a small bead and smooth it with a wet
+       finger: this locks the pane in.
+     - Tape the pane in place with painter's tape until the silicone cures, about 24 hours: on wet silicone a
+       pane can slide down its pocket.
+     - Once cured, look from outside for gaps in the seal and fill any from outside.
   5. Screw on both roofs (8 roofing screws).
 
 ## Printed support brackets (optional)

@@ -84,7 +84,13 @@ The old landing and ramp took 1.55 kg and about 32 h.
 | Ramp to box | 4 × M4 × 16 button head, washers, nyloc nuts | Two tongues on the box slide inside the ramp's walls; two bolts each. These carry the ramp's upper end. |
 | Tunnel to house | 4 × M4 × 30 button head, EPDM-bonded sealing washer under the head, washer and nyloc nut | See below. |
 | Roofs | 8 roofing screws | As before. |
-| Panes | Silicone | As before. |
+| Panes | Silicone | No retainer, unlike the house windows (see below). |
+
+**Nothing may stick out into the tunnel.** It is a tight fit for the cat, so a bolt head, nut, retainer frame
+or tab on the inside could catch or scrape it. That is why the panes are set in silicone with no retainer
+(owner's decision, 2026-12-07). If they ever need one, it must sit flush with the inside walls: for example a
+frame in a recess printed round the pocket, held by countersunk screws from outside or by silicone, never by
+bolt heads or nuts inside. The same goes for any other change to the tunnel's inside faces.
 
 ### To the house
 
@@ -135,7 +141,7 @@ Corners printed from now on have all ten holes.
    the cut-out round the door, and fit the four M4 × 30 with the inner ring inside. Tighten them only once the
    feet sit firmly on the ground.
 3. Slide the ramp onto the box's tongues and fit the 4 × M4 × 16.
-4. Set the four panes in silicone.
+4. Set the four panes in silicone, from inside (step by step in the README's on-legs tunnel fitting).
 5. Screw on the main roof, then the ramp's roof (foam tape on the upstand against the wall, as before).
 
 To take it off: roofs, the four tongue bolts, the four house bolts. The box and base lift away as one.
