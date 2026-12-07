@@ -154,10 +154,13 @@ The beam (`ridge_beam = true`) is three flat prints under the fixed slope's ridg
   sloped 14 × 5 mm flange on top that sits 0.2 mm under the roof panels. It prints flat, across the bed's
   diagonal (304 × 304 × 20 mm), so its layers run along the span.
 - 2 × `ridge_beam_end`: 5 mm plates, 63 × 51 mm, between each gable seam flange and the beam.
-- It hangs on the seam bolts at z = 245 (M4 × 25 in their place) and, since 2026-12-07, a second M4 × 25 at
+- It hangs on the seam bolts at z = 245 (M4 × 25 in their place) and, since 2026-12-07, a second bolt at
   z = 255 through each plate and both flanges, so a plate can't pivot on a single bolt: an M4 × 20 with a plain
   nut, because the gable rafters leave about 35 mm of straight room either side there (263 left only 20–25 mm,
-  too little to get a bolt in). Corners printed before then need it drilled. 4 × M4 × 20 join the beam to the end plates.
+  too little to get a bolt in). Corners printed before then have no 255 hole, and it can't be drilled in place
+  (35–40 mm of straight room is too little for a drill): leave that bolt out. With one bolt per plate the beam and
+  plates could only lean about the line through the two 245 bolts, and the four tab screws tying the flange to
+  the fixed slope stop that. 4 × M4 × 20 join the beam to the end plates.
 - Since 2026-12-07 the top flange has four 36 mm tabs, and a #8 × 3/8" pan-head screw goes up through each into
   a blind pilot in the fixed panel's underside, 4.3 mm into the 6 mm panel. The fixed slope stands on 3 mm EPDM foam
   tape, squeezed to about 2 mm by its screws, so the flange is set 2 mm (square to the roof) above the gable tops
