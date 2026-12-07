@@ -155,8 +155,9 @@ The beam (`ridge_beam = true`) is three flat prints under the fixed slope's ridg
   diagonal (304 × 304 × 20 mm), so its layers run along the span.
 - 2 × `ridge_beam_end`: 5 mm plates, 63 × 51 mm, between each gable seam flange and the beam.
 - It hangs on the seam bolts at z = 245 (M4 × 25 in their place) and, since 2026-12-07, a second M4 × 25 at
-  z = 263 through each plate and both flanges, so a plate can't pivot on a single bolt. The 263 hole clears the
-  rafter above it; corners printed before then need it drilled. 4 × M4 × 20 join the beam to the end plates.
+  z = 255 through each plate and both flanges, so a plate can't pivot on a single bolt: an M4 × 20 with a plain
+  nut, because the gable rafters leave about 35 mm of straight room either side there (263 left only 20–25 mm,
+  too little to get a bolt in). Corners printed before then need it drilled. 4 × M4 × 20 join the beam to the end plates.
 - Since 2026-12-07 the top flange has four 36 mm tabs, and a #8 × 3/8" pan-head screw goes up through each into
   a blind pilot in the fixed panel's underside, 4.3 mm into the 6 mm panel. They tie the two fixed panels to the
   beam on both sides of their mid-span joint, so the joint can't open and the panels can't lift there. The screws
@@ -164,7 +165,7 @@ The beam (`ridge_beam = true`) is three flat prints under the fixed slope's ridg
   rafters leave no room for a nut), and a one-piece beam with its drops would be 429 × 66 mm, too big for the
   bed even on the diagonal. The joints are at the ends, where the bending is zero.
 - Clash-checked in the model against the corners, the closed roof, the lid open at 115°, the caps, saddle and
-  latches: clear, 0.8 mm from the rafters. Re-checked with the tabs and the 263 bolt's head and nut
+  latches: clear, 0.8 mm from the rafters. Re-checked with the tabs and the second bolt's head and nut
   (2026-12-07): clear.
 
 Check, 20 kg (196 N) at mid-span, 420 mm between the seam bolts, simply supported:
@@ -175,7 +176,7 @@ Check, 20 kg (196 N) at mid-span, 420 mm between the seam bolts, simply supporte
 - Not printed or tested yet, and creep under a hot roof isn't covered: it carries no load until something
   stands on the ridge, so that matters less than for the brackets.
 - A metal alternative: a 430 × 65 × 3 mm aluminium flat bar on edge against the same flange faces, its top
-  corners cut about 22 × 25 mm to clear the rafters, with Ø4.5 holes at y = ±210 mm, z = 245 and 263.
+  corners cut about 22 × 25 mm to clear the rafters, with Ø4.5 holes at y = ±210 mm, z = 245 and 255.
 
 ## 5. Landing ledge (a cat landing on its outer edge)
 

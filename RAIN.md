@@ -92,7 +92,7 @@ finds no path from the mouth to the doorway. The landing has no drain holes: it 
 - **Roof field:** shingles shed downslope. The lid has no screw holes in its field: the only holes through it are
   the four latch-keeper screws, with EPDM washers, and the ridge-cap bolts, under the cap. ✅
 - **Fixed slope on the gables:** EPDM foam tape along the gable tops under the fixed slope, as on the lid side,
-  closes the joint between each gable and the roof. Its 8 roofing screws have EPDM washers. ✅
+  closes the joint between each gable and the roof. Its 10 roofing screws have EPDM washers. ✅
 - **Standing seams:** silicone between the upstands, then the printed cap over the top. Two seals in a
   row. ✅
 - **Ridge on the hinge side:** the weather rib on the fixed slope sits in a groove under the cap, so water

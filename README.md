@@ -382,7 +382,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 2 | M4 × 20 button head + washers + nyloc nut | Saddle, ridge caps and lid at the centre joint |
 | 1 | M4 stainless threaded rod, cut to 558–560 mm, + 2 washers (9 mm OD) + 2 acorn nuts | Hinge pin: one rod through both ridge caps and the fixed slope's knuckles |
 | 2 | M4 × 20 button head + rubber washer + nyloc nut | Turn-button pivots (head inside the house) |
-| 8 | Roofing screws | Fixed slope: 2 into each gable top, 2 into the eave corbels per panel |
+| 10 | Roofing screws | Fixed slope: 3 into each gable top, 2 into the eave corbels per panel |
 | 4 | Roofing screws | Latch keepers to the lid (2 each) |
 | 6 | M4 × 25 button head + washers + nyloc nut | Door surround and inner ring (with the mounted tunnel, 4 of them hold the tunnel instead; the on-legs tunnel has its own four M4 × 30) |
 | 4 | M4 × 20 countersunk + washer + nyloc nut | Escape-hatch frame (heads flush in the frame, nuts inside) |
@@ -393,7 +393,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 3 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive | Under the lid (gable rafters and eave plate) and under the fixed slope (gable tops) |
 | 1 cartridge (about 300 mL) | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid, wall-seam flanges, hatch frame, door surround |
 | (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
-| (4 + 4) | M4 × 25 + washers + nyloc nut (2 in place of the z = 245 gable seam bolts, 2 in the z = 263 holes), and M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
+| (2 + 2 + 4) | M4 × 25 + washers + nyloc nut (in place of the z = 245 gable seam bolts); M4 × 20 + 1 washer + plain nut with threadlocker (in the z = 255 holes: there is no room for a longer bolt); M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
 | (4) | #8 (4.2 mm) × 3/8" (9.5 mm) stainless pan-head self-tapping screws, no longer (optional) | Ridge beam: up through its flange tabs into the fixed slope's underside |
 | (1) | UV-resistant cord, about 1 m, with a stainless snap hook or small carabiner (optional) | Lid stay: holds the open lid in a breeze (see [Opening the roof](#opening-the-roof)) |
 
@@ -559,7 +559,7 @@ change `iw` in `tools/cushion_mat.scad` too.
    each wall seam, from the floor to the top. The battens lap their neighbours with no clearance, which makes a
    capillary path for wind-driven rain; the bead closes it behind them. Then bolt the inner flanges with
    M4 × 20 bolts: 2 per side seam, 2 at the front (below and above the door), and 3 at the back (the gable holes at
-   263 mm are for the optional ridge beam). Tighten them
+   255 mm are for the optional ridge beam). Tighten them
    evenly so the battens close the outside gaps, and wipe off what squeezes out inside.
 4. **Legs (skip when mounted).** Drop the M6 × 70 countersunk bolts through the floor at the corners into the legs,
    with a nyloc nut in the hex pocket under each foot (legs from before 2026-12-06: see the hardware list). Bolt
@@ -587,14 +587,19 @@ change `iw` in `tools/cushion_mat.scad` too.
    end, and bolt cap and seam together (3 × M4 × 20). Carry the bead on past the seam's top end to the
    panels' ridge edge, so the short plain stretch under the ridge cap is sealed too. Wipe off the excess.
    The right slope is fixed: stick a strip of the EPDM foam tape along the tops of the right-hand gable
-   rafters, as on the lid side (step 10), set the slope so its eave overhangs evenly and drive its 8 roofing
-   screws through the bosses into the pilot holes (2 into each gable top, 2 into the eave corbels per panel).
+   rafters, as on the lid side (step 10), set the slope so its eave overhangs evenly and drive its 10 roofing
+   screws through the bosses into the pilot holes (3 into each gable top, 2 into the eave corbels per panel).
+   Panels and corners printed before 2026-12-07 have only 2 gable screws per panel: drill the third with the
+   slope in place, on the same line as the other two and 81 mm further up the slope from the upper one
+   (measured along the roof): 4.8 mm through the panel, then 3.4 mm about 22 mm deep into the gable top
+   below. There is no flat pad there, so put a dab of silicone under the EPDM washer.
    Snug them so the EPDM washers just compress; don't crush them. The left slope is the lid: set it in
    place, but don't screw it down.
    *Ridge beam (optional, see [Strength](#strength)):* with the lid off, bolt the two end plates to the beam
    (4 × M4 × 20). At the front and back gable seams, take out the seam bolt at 245 mm above the floor and hang an
-   end plate on each flange with two M4 × 25: one in the 245 hole and one in the hole above it at 263 mm.
-   (Corners printed before 2026-12-07 have no 263 hole: drill it 4.2 mm through both flanges, using the end plate
+   end plate on each flange with an M4 × 25 in the 245 hole, and an M4 × 20 in the hole 10 mm above it, at 255 mm
+   (one washer under the head, a plain nut with threadlocker: a longer bolt won't go in past the rafter).
+   (Corners printed before 2026-12-07 have no 255 hole: drill it 4.2 mm through both flanges, using the end plate
    as the guide.) Push the beam up against the fixed slope's panels (there is a 0.2 mm gap) and tighten. Then
    fix the slope to the beam from underneath: a #8 × 3/8" pan-head screw up through each of the four tabs on
    the beam's top flange, into the pilot hole in the panel. Don't use a longer screw: it would come out through
@@ -677,8 +682,9 @@ The lid is sealed the same way as the fixed roof, with no gap that faces the rai
   50 mm at the eave). The EPDM foam under it closes the joint, and the latches keep it compressed.
 - **Holes.** The lid has no storm-screw holes any more: the hinge and the two latches hold it. The only holes
   through the lid are the four keeper screws (same bosses and EPDM washers as the other roof screws) and the
-  six ridge-cap bolts under the cap. The fixed slope keeps 8 roofing screws, 2 into each gable top and 2 into
-  the eave per panel (the gable screw nearest the ridge was dropped: it sat under the hinge knuckles): it carries the hinge and is what holds the roof on. The pilot holes under the
+  six ridge-cap bolts under the cap. The fixed slope keeps 10 roofing screws, 3 into each gable top and 2 into
+  the eave per panel (the gable screw nearest the ridge was dropped: it sat under the hinge knuckles; a third
+  one 70 mm from the ridge line was added on 2026-12-07, clear of the caps and the lid's swing): it carries the hinge and is what holds the roof on. The pilot holes under the
   lid stay in the walls, hidden, in case you ever want to screw the lid down for a storm. The turn-button pivots sit under the gable overhang, with
   rubber washers.
 - **Hinge.** The knuckles sit on top of the fixed slope. Rain runs round them, and nothing under them

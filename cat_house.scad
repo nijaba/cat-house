@@ -270,8 +270,11 @@ win_w = 70;
 win_h = 90;
 mount_holes = mount != "none";
 // roof screws for the left slope (mirrored for the right): gable cores, then eave corbels
+// (70: a third gable screw higher up on the fixed slope, the owner's request 2026-12-07; clash-checked clear of the
+// ridge caps, the lid and its latch keepers through the lid's whole swing. 40 is used only without a hinge: on the
+// fixed slope it would sit under the ridge cap's knuckles)
 roof_screws_left = concat(
-  [for (s = [40, 140, 195], sy = [-1, 1]) [-s, sy*(idp/2 + 1.5)]],
+  [for (s = [40, 70, 140, 195], sy = [-1, 1]) [-s, sy*(idp/2 + 1.5)]],
   [for (y = [-(idp/2 - 40), -35, 35, idp/2 - 40]) [-(hx - wt/2), y]]
 );
 corbel_ys = [-(idp/2 - 40), -35, 35, idp/2 - 40];
@@ -513,8 +516,8 @@ module module_cuts(sx, sy) {
   // seam bolts (2026-12-06, from the owner's assembly: 2 per side seam, 2 at the front, 3 at the back were plenty;
   // the old top one at z = 280 had no room for a nut between the rafters, so it is gone at both gables)
   for (z = [25, 135]) translate([sx*(iw/2 - flange_d/2), 0, z]) rotate([90, 0, 0]) cylinder(d = m4, h = 30, center = true);
-  // (z = 263: the ridge beam end plate's second bolt, 2026-12-07; empty without the beam)
-  for (z = (sy < 0 ? [5, 245, 263] : [5, 125, 245, 263]))
+  // (z = 255: the ridge beam end plate's second bolt, 2026-12-07; empty without the beam)
+  for (z = (sy < 0 ? [5, 245, 255] : [5, 125, 245, 255]))
     translate([0, sy*(idp/2 - flange_d/2), z]) rotate([0, 90, 0]) cylinder(d = m4, h = 30, center = true);
   // pilot holes for the roof screws
   for (s = [-1, 1], p = roof_screws_left) scale([s, 1, 1]) screw_xf(p) translate([0, 0, -22]) cylinder(d = pilot, h = 23, $fn = 16);
@@ -842,8 +845,9 @@ rb_x0 = gap + flange_t;                    // the seam flange's face
 rb_x1 = rb_x0 + rb_end_t;
 rb_bolt = [idp/2 - flange_d/2, 245];       // the seam bolt at each gable: [y, z]
 // a second bolt through each end plate and the seam flanges (2026-12-07), so the plate can't pivot on the first one;
-// it clears the rafter above and is 10 mm below the plate's top edge at the flange
-rb_bolt2 = [idp/2 - flange_d/2, 263];
+// At 255 there is 35 mm of straight room either side before the gable rafters (checked in the model; at 263 there
+// was only 20-25, too little to get a bolt in), enough for an M4 x 20 with a plain nut (stack 15 + washer + nut).
+rb_bolt2 = [idp/2 - flange_d/2, 255];
 // screws up through the beam's top flange into the fixed panels' underside (2026-12-07): they tie the two fixed
 // panels to the beam on both sides of their mid-span joint. #8 x 3/8" pan head: 5 mm flange + 0.2 gap, so the tip
 // goes about 4.3 mm into the 6 mm panel and never through it. [distance from the house centre line, y]
