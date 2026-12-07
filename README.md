@@ -131,7 +131,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `latch_button` | 2 | 30 × 18 × 9 | flat, grip up |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
 | `hatch_flap` | 1 | 157 × 164 × 12 | inside face down |
-| `ridge_beam` | (1) | 304 × 304 × 20 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
+| `ridge_beam` | (1) | 304 × 304 × 42 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
 | `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
 
 ### On legs
@@ -393,7 +393,8 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 3 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive | Under the lid (gable rafters and eave plate) and under the fixed slope (gable tops) |
 | 1 cartridge (about 300 mL) | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid, wall-seam flanges, hatch frame, door surround |
 | (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
-| (2 + 4) | M4 × 25 + washers + nyloc nut (in place of the two z = 245 gable seam bolts), and M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
+| (4 + 4) | M4 × 25 + washers + nyloc nut (2 in place of the z = 245 gable seam bolts, 2 in the z = 263 holes), and M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
+| (4) | #8 (4.2 mm) × 3/8" (9.5 mm) stainless pan-head self-tapping screws, no longer (optional) | Ridge beam: up through its flange tabs into the fixed slope's underside |
 | (1) | UV-resistant cord, about 1 m, with a stainless snap hook or small carabiner (optional) | Lid stay: holds the open lid in a breeze (see [Opening the roof](#opening-the-roof)) |
 
 ### On legs
@@ -557,7 +558,8 @@ change `iw` in `tools/cushion_mat.scad` too.
 3. **Seams.** Run a thin bead of silicone (or lay a strip of butyl tape) down the middle of one flange face of
    each wall seam, from the floor to the top. The battens lap their neighbours with no clearance, which makes a
    capillary path for wind-driven rain; the bead closes it behind them. Then bolt the inner flanges with
-   M4 × 20 bolts: 2 per side seam, 2 at the front (below and above the door), and 3 at the back. Tighten them
+   M4 × 20 bolts: 2 per side seam, 2 at the front (below and above the door), and 3 at the back (the gable holes at
+   263 mm are for the optional ridge beam). Tighten them
    evenly so the battens close the outside gaps, and wipe off what squeezes out inside.
 4. **Legs (skip when mounted).** Drop the M6 × 70 countersunk bolts through the floor at the corners into the legs,
    with a nyloc nut in the hex pocket under each foot (legs from before 2026-12-06: see the hardware list). Bolt
@@ -590,9 +592,15 @@ change `iw` in `tools/cushion_mat.scad` too.
    Snug them so the EPDM washers just compress; don't crush them. The left slope is the lid: set it in
    place, but don't screw it down.
    *Ridge beam (optional, see [Strength](#strength)):* with the lid off, bolt the two end plates to the beam
-   (4 × M4 × 20). At the front and back gable seams, take out the seam bolt at 245 mm above the floor, hang an
-   end plate on each flange with an M4 × 25 in its place, push the beam up against the fixed slope's panels
-   (there is a 0.2 mm gap) and tighten. It goes under the fixed slope whichever side that is.
+   (4 × M4 × 20). At the front and back gable seams, take out the seam bolt at 245 mm above the floor and hang an
+   end plate on each flange with two M4 × 25: one in the 245 hole and one in the hole above it at 263 mm.
+   (Corners printed before 2026-12-07 have no 263 hole: drill it 4.2 mm through both flanges, using the end plate
+   as the guide.) Push the beam up against the fixed slope's panels (there is a 0.2 mm gap) and tighten. Then
+   fix the slope to the beam from underneath: a #8 × 3/8" pan-head screw up through each of the four tabs on
+   the beam's top flange, into the pilot hole in the panel. Don't use a longer screw: it would come out through
+   the roof. (Roof panels printed before 2026-12-07 have no pilots: drill 3.4 mm up through each tab hole with
+   tape on the bit 9.5 mm from its tip, so the hole stops inside the 6 mm panel.) The screws tie both fixed
+   panels to the beam across their joint at mid-span. It goes under the fixed slope whichever side that is.
 9. **Ridge and hinge.** Lay the two ridge caps along the peak so their knuckles mesh with the knuckles on
    the right slope. Slide one M4 rod, cut to 558–560 mm, through all the knuckles from one gable end, so it
    runs through both caps and stands about 7.5 mm proud at each end of the roof. Put a washer and an acorn nut
@@ -835,8 +843,8 @@ before first use.
 
 Nothing holds the ridge up between the two gables. If it sags in the proof test, or from the start if cats will
 sit on the roof, fit the optional ridge beam (`ridge_beam` and 2 × `ridge_beam_end`, three flat prints; set
-`ridge_beam = true` to see it): it hangs under the fixed slope's ridge edge from the two gable seam flanges, on
-the existing seam bolts, with no new holes. Instead of printing it, a 430 × 65 × 3 mm aluminium flat bar on
+`ridge_beam = true` to see it): it hangs under the fixed slope's ridge edge from the two gable seam flanges, two
+bolts at each, and four short screws tie the fixed panels down to it. Instead of printing it, a 430 × 65 × 3 mm aluminium flat bar on
 edge works too (see [STRUCTURAL.md](STRUCTURAL.md#4b-ridge-at-mid-span)).
 
 ## Placing it in Florida

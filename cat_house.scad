@@ -513,7 +513,8 @@ module module_cuts(sx, sy) {
   // seam bolts (2026-12-06, from the owner's assembly: 2 per side seam, 2 at the front, 3 at the back were plenty;
   // the old top one at z = 280 had no room for a nut between the rafters, so it is gone at both gables)
   for (z = [25, 135]) translate([sx*(iw/2 - flange_d/2), 0, z]) rotate([90, 0, 0]) cylinder(d = m4, h = 30, center = true);
-  for (z = (sy < 0 ? [5, 245] : [5, 125, 245]))
+  // (z = 263: the ridge beam end plate's second bolt, 2026-12-07; empty without the beam)
+  for (z = (sy < 0 ? [5, 245, 263] : [5, 125, 245, 263]))
     translate([0, sy*(idp/2 - flange_d/2), z]) rotate([0, 90, 0]) cylinder(d = m4, h = 30, center = true);
   // pilot holes for the roof screws
   for (s = [-1, 1], p = roof_screws_left) scale([s, 1, 1]) screw_xf(p) translate([0, 0, -22]) cylinder(d = pilot, h = 23, $fn = 16);
@@ -659,6 +660,9 @@ module roof_panel(sx, sy, holes = true) {
     if (holes && !is_lid) for (p = roof_screws_left) if (!(is_hinge && abs(p[0]) < 50)) screw_xf(p) translate([0, 0, -1]) cylinder(d = screw_clear, h = roof_t + shingle_t + 5, $fn = 16);
     if (holes) if (!is_hinge) for (v = ridge_hole_vs(front)) slope_frame(e) translate([u_ridge_e(e), v, -1]) cylinder(d = m4, h = roof_t + 20, $fn = 16);
     if (is_hinge) slope_frame(e) translate([u_ax(), 0, w_ax]) rotate([90, 0, 0]) cylinder(d = hinge_pin, h = 1200, center = true, $fn = 20);
+    // blind pilots from underneath for the optional ridge beam's screws (they stop 1.4 mm short of the top)
+    if (holes && is_hinge) for (y = rb_scr_ys) if (y > v0 + 10 && y < v1 - 10)
+      screw_xf([-rb_scr_x, y]) translate([0, 0, -1]) cylinder(d = pilot, h = rb_scr_pilot_w + 1, $fn = 16);
     if (holes) if (is_lid) for (p = keeper_screws(front)) screw_xf(p) translate([0, 0, -1]) cylinder(d = screw_clear, h = roof_t + shingle_t + 5, $fn = 16);
   }
 }
@@ -837,6 +841,18 @@ module ridge_cap(sy, saddle = false) {
 rb_x0 = gap + flange_t;                    // the seam flange's face
 rb_x1 = rb_x0 + rb_end_t;
 rb_bolt = [idp/2 - flange_d/2, 245];       // the seam bolt at each gable: [y, z]
+// a second bolt through each end plate and the seam flanges (2026-12-07), so the plate can't pivot on the first one;
+// it clears the rafter above and is 10 mm below the plate's top edge at the flange
+rb_bolt2 = [idp/2 - flange_d/2, 263];
+// screws up through the beam's top flange into the fixed panels' underside (2026-12-07): they tie the two fixed
+// panels to the beam on both sides of their mid-span joint. #8 x 3/8" pan head: 5 mm flange + 0.2 gap, so the tip
+// goes about 4.3 mm into the 6 mm panel and never through it. [distance from the house centre line, y]
+// The flange grows into a 36 mm tab at each screw: square to the roof, a screw in the plain 14 mm flange would leave
+// a driver only about 14 mm before it met the web; at 28 mm out there is more than 45 mm (clash-checked, 9 mm across).
+rb_tab = [36, 20];                         // reach from the web, width along the beam
+rb_scr_x = rb_x1 + rb_t + 28;
+rb_scr_ys = [ysplit - 110, ysplit - 25, ysplit + 25, ysplit + 110];
+rb_scr_pilot_w = 4.6;                      // the pilot's depth into the panel, from its underside
 rb_lap = [[165, 279], [190, 279]];         // beam to end plate, M4: [y, z]
 rb_raf = 0.8;                              // kept clear of the rafters' 45 degree undersides
 function rb_raf_w(y) = -21 + (idp/2 + 1 - abs(y))*22/21 - rb_raf;   // that limit, below the roof plane (see rafters())
@@ -848,7 +864,10 @@ module ridge_beam_local() let(Y = rb_len/2) difference() {
       translate([rb_x1, -Y, 200]) cube([rb_t, rb_len, 200]);
       intersection() {
         scale([-1, 1, 1]) slope_frame() translate([0, -Y, -rb_clear - rb_fl[1]]) cube([400, rb_len, rb_fl[1]]);
-        translate([rb_x1 + rb_t - 0.01, -Y, 200]) cube([rb_fl[0] + 0.01, rb_len, 200]);
+        union() {
+          translate([rb_x1 + rb_t - 0.01, -Y, 200]) cube([rb_fl[0] + 0.01, rb_len, 200]);
+          for (y = rb_scr_ys) translate([rb_x1 + rb_t - 0.01, y - rb_tab[1]/2, 200]) cube([rb_tab[0] + 0.01, rb_tab[1], 200]);
+        }
       }
     }
     // under the roof panel, and under the rafters at the tips
@@ -859,13 +878,15 @@ module ridge_beam_local() let(Y = rb_len/2) difference() {
       polygon([[-Y, apex - rb_depth[1]], [-110, apex - rb_depth[0]], [110, apex - rb_depth[0]], [Y, apex - rb_depth[1]], [Y, 400], [-Y, 400]]);
   }
   rb_x_holes(rb_lap);
+  // clearance holes in the top flange for the screws into the roof, square to the roof
+  for (y = rb_scr_ys) scale([-1, 1, 1]) screw_xf([-rb_scr_x, y]) translate([0, 0, -12]) cylinder(d = screw_clear, h = 12, $fn = 16);
 }
 // end plate (the one at the back; the front one is the same part turned over). Its top corner at the gable is cut
 // away round where the z = 280 seam bolt was (houses printed before 2026-12-06 still have that hole).
 module ridge_beam_end_local() let(ye = idp/2 - 0.4) difference() {
   translate([rb_x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(rb_end_t)
     polygon([[ye, 237], [ye, 273], [ye - 11.1, 273], [ye - 11.1, 288], [152, 288], [152, 266], [203, 237]]);
-  rb_x_holes(concat([rb_bolt], rb_lap));
+  rb_x_holes(concat([rb_bolt, rb_bolt2], rb_lap));
 }
 module ridge_beam_world() scale([hinge_sx, 1, 1]) {
   ridge_beam_local();

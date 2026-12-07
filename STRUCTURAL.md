@@ -154,21 +154,28 @@ The beam (`ridge_beam = true`) is three flat prints under the fixed slope's ridg
   sloped 14 × 5 mm flange on top that sits 0.2 mm under the roof panels. It prints flat, across the bed's
   diagonal (304 × 304 × 20 mm), so its layers run along the span.
 - 2 × `ridge_beam_end`: 5 mm plates, 63 × 51 mm, between each gable seam flange and the beam.
-- It hangs on the existing seam bolts at z = 245 (M4 × 25 in their place), with 4 × M4 × 20 from beam to end
-  plates. No new holes. It is in three pieces because only the z = 245 bolts can carry it (at z = 280 the
+- It hangs on the seam bolts at z = 245 (M4 × 25 in their place) and, since 2026-12-07, a second M4 × 25 at
+  z = 263 through each plate and both flanges, so a plate can't pivot on a single bolt. The 263 hole clears the
+  rafter above it; corners printed before then need it drilled. 4 × M4 × 20 join the beam to the end plates.
+- Since 2026-12-07 the top flange has four 36 mm tabs, and a #8 × 3/8" pan-head screw goes up through each into
+  a blind pilot in the fixed panel's underside, 4.3 mm into the 6 mm panel. They tie the two fixed panels to the
+  beam on both sides of their mid-span joint, so the joint can't open and the panels can't lift there. The screws
+  sit 28 mm out from the web so a driver has more than 45 mm of room before it meets the web (clash-checked). It is in three pieces because only the z = 245 bolts can carry it (at z = 280 the
   rafters leave no room for a nut), and a one-piece beam with its drops would be 429 × 66 mm, too big for the
   bed even on the diagonal. The joints are at the ends, where the bending is zero.
 - Clash-checked in the model against the corners, the closed roof, the lid open at 115°, the caps, saddle and
-  latches: clear, 0.8 mm from the rafters.
+  latches: clear, 0.8 mm from the rafters. Re-checked with the tabs and the 263 bolt's head and nut
+  (2026-12-07): clear.
 
 Check, 20 kg (196 N) at mid-span, 420 mm between the seam bolts, simply supported:
 - M = 196 × 0.42 / 4 ≈ 20.6 N·m. With the flange, I ≈ 85 800 mm⁴: **σ ≈ 7.0 MPa** in tension at the bottom
   edge, 5.1 MPa at the top. ✅ Deflection about 1.8 mm (E = 2 000 MPa).
-- Each end takes 98 N: about 4.9 MPa of bearing on the end plate at the seam bolt. ✅
+- Each end takes 98 N: about 4.9 MPa of bearing on the end plate at the seam bolt with one bolt, half that
+  shared between the two. ✅
 - Not printed or tested yet, and creep under a hot roof isn't covered: it carries no load until something
   stands on the ridge, so that matters less than for the brackets.
 - A metal alternative: a 430 × 65 × 3 mm aluminium flat bar on edge against the same flange faces, its top
-  corners cut about 22 × 25 mm to clear the rafters, with Ø4.5 holes at y = ±210 mm, z = 245.
+  corners cut about 22 × 25 mm to clear the rafters, with Ø4.5 holes at y = ±210 mm, z = 245 and 263.
 
 ## 5. Landing ledge (a cat landing on its outer edge)
 
