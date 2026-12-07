@@ -131,7 +131,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `latch_button` | 2 | 30 × 18 × 9 | flat, grip up |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
 | `hatch_flap` | 1 | 157 × 164 × 11.5 | inside face down |
-| `ridge_beam` | (1) | 304 × 304 × 42 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
+| `ridge_beam` | (1) | 304 × 304 × 62 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
 | `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
 | `roof_drill_jig` | (1) | 170 × 66 × 16 | flat top down, pegs up; two jigs, one per fixed panel. Only to drill the third gable screw in on-legs fixed panels printed before 2026-12-07 (for a mounted build, export it with `mount="fence"`) |
 
@@ -395,7 +395,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 1 cartridge (about 300 mL) | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid, wall-seam flanges, hatch frame, door surround |
 | (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
 | (2 + 2 + 4) | M4 × 25 + washers + nyloc nut (in place of the z = 245 gable seam bolts); M4 × 20 + 1 washer + plain nut with threadlocker (in the z = 255 holes: there is no room for a longer bolt); M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
-| (4) | #8 (4.2 mm) × 3/8" (9.5 mm) stainless pan-head self-tapping screws, no longer (optional) | Ridge beam: up through its flange tabs into the fixed slope's underside |
+| (4) | M4 × 25 stainless button head + M4 bonded sealing washer (steel with an EPDM face, about 10 mm across) + flat washer + nyloc nut (optional) | Ridge beam: down through the fixed slope into the tabs on its top flange |
 | (1) | UV-resistant cord, about 1 m, with a stainless snap hook or small carabiner (optional) | Lid stay: holds the open lid in a breeze (see [Opening the roof](#opening-the-roof)) |
 
 ### On legs
@@ -610,13 +610,16 @@ change `iw` in `tools/cushion_mat.scad` too.
    end plate on each flange with an M4 × 25 in the 245 hole, and an M4 × 20 in the hole 10 mm above it, at 255 mm
    (one washer under the head, a plain nut with threadlocker: a longer bolt won't go in past the rafter).
    (Corners printed before 2026-12-07 have no 255 hole: leave that bolt out. A drill won't fit between the
-   rafters there, and the four tab screws below hold the beam upright instead.) The beam's flange sits about 2 mm higher than the gable tops, to meet the fixed slope where it
+   rafters there, and the four tab bolts below hold the beam upright instead.) The beam's flange sits about 2 mm higher than the gable tops, to meet the fixed slope where it
    rests on its EPDM foam tape: with the slope screwed down there is about a 0.2 mm gap. Push the beam up and tighten. Then
-   fix the slope to the beam from underneath: a #8 × 3/8" pan-head screw up through each of the four tabs on
-   the beam's top flange, into the pilot hole in the panel. Don't use a longer screw: it would come out through
-   the roof. (Roof panels printed before 2026-12-07 have no pilots: drill 3.4 mm up through each tab hole with
-   tape on the bit 9.5 mm from its tip, so the hole stops inside the 6 mm panel.) The screws tie both fixed
-   panels to the beam across their joint at mid-span. It goes under the fixed slope whichever side that is.
+   bolt the slope to the beam through the roof. With the slope screwed down, drill 4.5 mm straight up through
+   each of the four holes in the tabs on the beam's top flange and out through the panel: the tab keeps the bit
+   on its mark, and the hole comes out in a flat round seat on the shingles (panels printed before 2026-12-07
+   have no seats: put a dab of silicone under the washer there). From the roof, push an M4 × 25 down through a
+   bonded sealing washer, the panel and the tab, and fit a washer and nyloc nut under the tab. Snug them until
+   the sealing washer just compresses. The bolts clamp both fixed panels to the beam across their joint at
+   mid-span. They are 62 mm from the ridge line, past the lid's ridge caps and knuckles at every angle of its
+   swing. (Beams printed before 2026-12-07 have short tabs 44 mm out, under the lid's caps: reprint the beam.) It goes under the fixed slope whichever side that is.
 9. **Ridge and hinge.** Lay the two ridge caps along the peak so their knuckles mesh with the knuckles on
    the right slope. Slide one M4 rod, cut to 558–560 mm, through all the knuckles from one gable end, so it
    runs through both caps and stands about 7.5 mm proud at each end of the roof. Put a washer and an acorn nut

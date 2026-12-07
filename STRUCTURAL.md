@@ -152,28 +152,37 @@ centre. **Fit the ridge beam if the ridge sags in the test, or from the start if
 The beam (`ridge_beam = true`) is three flat prints under the fixed slope's ridge edge, on either mount side:
 - `ridge_beam`: 400 mm long, a 6 mm upright web, deepest at mid-span (about 52 mm, 30 mm at the ends), with a
   sloped 14 × 5 mm flange on top that sits 0.2 mm under the roof panels. It prints flat, across the bed's
-  diagonal (304 × 304 × 20 mm), so its layers run along the span.
+  diagonal (304 × 304 × 62 mm), so its layers run along the span.
 - 2 × `ridge_beam_end`: 5 mm plates, 63 × 51 mm, between each gable seam flange and the beam.
 - It hangs on the seam bolts at z = 245 (M4 × 25 in their place) and, since 2026-12-07, a second bolt at
   z = 255 through each plate and both flanges, so a plate can't pivot on a single bolt: an M4 × 20 with a plain
   nut, because the gable rafters leave about 35 mm of straight room either side there (263 left only 20–25 mm,
   too little to get a bolt in). Corners printed before then have no 255 hole, and it can't be drilled in place
   (35–40 mm of straight room is too little for a drill): leave that bolt out. With one bolt per plate the beam and
-  plates could only lean about the line through the two 245 bolts, and the four tab screws tying the flange to
+  plates could only lean about the line through the two 245 bolts, and the four tab bolts tying the flange to
   the fixed slope stop that. 4 × M4 × 20 join the beam to the end plates.
-- Since 2026-12-07 the top flange has four 36 mm tabs, and a #8 × 3/8" pan-head screw goes up through each into
-  a blind pilot in the fixed panel's underside, 4.3 mm into the 6 mm panel. The fixed slope stands on 3 mm EPDM foam
-  tape, squeezed to about 2 mm by its screws, so the flange is set 2 mm (square to the roof) above the gable tops
-  (`rb_foam`, 2026-12-07); at the model's height the gap was 2–3 mm and the screws got only 1–2 threads in. Thicker
-  foam (3 mm) still leaves 3.3 mm of thread; thinner, the panel rests on the beam. The tips keep their 0.8 mm off the rafters. They tie the two fixed panels to the
-  beam on both sides of their mid-span joint, so the joint can't open and the panels can't lift there. The screws
-  sit 28 mm out from the web so a driver has more than 45 mm of room before it meets the web (clash-checked). It is in three pieces because only the z = 245 bolts can carry it (at z = 280 the
+- Since 2026-12-07 the top flange has four tabs, 20 mm wide and 6 mm thick, reaching out to 62 mm from the ridge
+  line, each with a rib under it that stops 12 mm short of the bolt. An M4 × 25 goes down through a bonded sealing
+  washer, the fixed panel (on a flat 16 mm seat on the shingles) and the tab, with a washer and nyloc underneath.
+  They clamp the two fixed panels to the beam on both sides of their mid-span joint, so the joint can't open and
+  the panels can't lift there. A through bolt doesn't depend on a self-tapping screw's 4 mm of thread in the
+  printed panel, and it can be re-tightened if the foam settles. The holes are drilled from below through the
+  tabs, which keep the bit square, so no jig is needed.
+- Why 62 mm: the flange itself is 10–30 mm from the ridge, under the lid's ridge caps and knuckles. Swept in the
+  model with a head 16 mm across and 8 mm tall on the shingles, the lid from closed to 134°: at 44 mm (the first
+  tabs, with screws from below) and 50 mm it hits; from 55 mm it is clear at every angle. 62 keeps 7 mm in hand.
+  A nut socket 11 mm across under each tab, and a drill 13 mm across for 60 mm below it, are clear of the beam,
+  its rib and the corners.
+- The fixed slope stands on 3 mm EPDM foam tape, squeezed to about 2 mm by its screws, so the flange is set 2 mm
+  (square to the roof) above the gable tops (`rb_foam`, 2026-12-07): it meets the real panel with about 0.2 mm
+  to spare. The tips keep their 0.8 mm off the rafters. It is in three pieces because only the z = 245 bolts can carry it (at z = 280 the
   rafters leave no room for a nut), and a one-piece beam with its drops would be 429 × 66 mm, too big for the
   bed even on the diagonal. The joints are at the ends, where the bending is zero.
 - Clash-checked in the model against the corners, the closed roof, the lid open at 115°, the caps, saddle and
   latches: clear, 0.8 mm from the rafters. Re-checked with the tabs and the second bolt's head and nut
   (2026-12-07): clear. Re-checked with the flange raised for the foam and the whole roof lifted 2 mm onto its
-  foam (2026-12-07), lid swept 0–135° every 15°, both mount variants: clear.
+  foam (2026-12-07), lid swept 0–135° every 15°, both mount variants: clear. Re-checked with the long ribbed tabs
+  (2026-12-07): clear of the lifted roof, the corners and the lid at 0, 45, 90, 115 and 134°.
 
 Check, 20 kg (196 N) at mid-span, 420 mm between the seam bolts, simply supported:
 - M = 196 × 0.42 / 4 ≈ 20.6 N·m. With the flange, I ≈ 85 800 mm⁴: **σ ≈ 7.0 MPa** in tension at the bottom
