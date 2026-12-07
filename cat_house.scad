@@ -15,7 +15,7 @@
 
 /* [What to render] */
 // assembly, exploded, layout, or one printable part
-part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_button, window_retainer, hatch_frame, hatch_flap]
+part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, roof_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_button, window_retainer, hatch_frame, hatch_flap]
 // Optional mount on one eave (long side) wall, so the door in the front gable stays reachable from the
 // tree or fence. Anything but "none" adds bolt holes to the two corner modules on that side, drops the
 // windows there and shortens the roof overhang on that side.
@@ -1284,6 +1284,40 @@ module door_drill_jig(t = 6) difference() {
   }
   for (a = [0 : 60 : 300]) rotate([0, 0, a]) translate([door_r + 14, 0, -1]) cylinder(d = 4.2, h = t + 2, $fn = 16);
 }
+// Drill guide for the third gable screw on a fixed roof panel printed before 2026-12-07 (2026-12-07). It sits on
+// the panel along the gable screw line, its underside cast from the panel's shingles, with two pegs in the holes of
+// the two gable screws already there (take those screws out first). The guide hole, square to the roof, is where the
+// new screw goes, 70 mm from the centre line. jsy: -1 for the front panel, 1 for the back. Built in the left slope's
+// frame, like the panels.
+rj_t = 10;                                  // thickness over the shingles
+rj_peg = 4.3;                               // pegs into the 4.8 mm screw holes
+rj_ss = [195, 140, 70];                     // the two old gable screws, then the new one
+function rj_top() = roof_t + shingle_t + 0.6 + rj_t;   // the flat top, over the screw pads
+module roof_jig_local(jsy) let(ly = jsy*(idp/2 + 1.5), pts = [for (s = rj_ss) [-s, ly]]) {
+  difference() {
+    hull() for (p = pts) screw_xf(p) translate([0, 0, roof_t]) cylinder(d = 26, h = rj_top() - roof_t, $fn = 48);
+    // the panel, with play: 0.3 mm off its surface and 0.8 mm either way along the slope (the pegs locate it)
+    for (du = [-0.8, 0, 0.8]) translate(du*[cos(pitch), 0, sin(pitch)] + 0.3*[-sin(pitch), 0, cos(pitch)])
+      intersection() {
+        scale([-hinge_sx, 1, 1]) roof_panel(hinge_sx, jsy);
+        hull() for (p = pts) screw_xf(p) translate([0, 0, -2]) cylinder(d = 32, h = rj_top() + 4, $fn = 24);
+      }
+    // room round the pegs, and a recess where a newer panel has a pad (old ones have none)
+    for (p = [pts[0], pts[1]]) screw_xf(p) translate([0, 0, roof_t - 1]) cylinder(d = 6, h = shingle_t + 0.6 + 1.3, $fn = 24);
+    screw_xf(pts[2]) translate([0, 0, roof_t - 1]) cylinder(d = 17, h = shingle_t + 0.6 + 1.3, $fn = 48);
+    // the drill guide, for the 3.4 mm pilot
+    screw_xf(pts[2]) translate([0, 0, -1]) cylinder(d = 3.6, h = rj_top() + 2, $fn = 24);
+  }
+  // pegs, 6 mm into the old screws' holes, pointed so they find them
+  for (p = [pts[0], pts[1]]) screw_xf(p) translate([0, 0, roof_t + shingle_t + 0.9]) mirror([0, 0, 1]) {
+    cylinder(d = rj_peg, h = 5, $fn = 24);
+    translate([0, 0, 5 - 0.01]) cylinder(d1 = rj_peg, d2 = 2.5, h = 1, $fn = 24);
+  }
+}
+// both, flat top on the bed, pegs up
+module roof_drill_jig() for (jsy = [-1, 1]) let(ly = jsy*(idp/2 + 1.5), x2 = -rj_ss[2])
+  translate([0, jsy*20, rj_top()]) rotate([180, 0, 0]) rotate([0, pitch, 0]) translate(-[x2, ly, roof_z(x2)]) roof_jig_local(jsy);
+
 // its roof, flat in its own plane, tucked 14 mm under the door section's roof
 module tunnel_ramp_roof_local() {
   x1 = (tun_ramp_end - tun_run)/cos(tun_ramp_ax) + 14; y0 = -(tun_wi + 2*tun_t) - 20; t = tun_roof_t;
@@ -1649,6 +1683,7 @@ module print_part(p) {
   // upside down, its flat top on the bed
   if (p == "tunnel_base") translate([entry_sx > 0 ? -tun_end : tun_step_x, tun_yb(), tun_box_z0()]) rotate([180, 0, 0]) tunnel_base_world();
   if (p == "door_drill_jig") door_drill_jig();
+  if (p == "roof_drill_jig") roof_drill_jig();
   if (p == "tunnel_roof") translate([entry_sx > 0 ? -(tun_end - 2) : tun_run + 14, tun_wi + 2*tun_t + 20, 0]) scale([entry_sx, 1, 1]) tunnel_roof_local();
   if (p == "tunnel_ramp") translate([entry_sx*80, -tun_yo(), 0]) tunnel_ramp_print();
   if (p == "tunnel_ramp_roof") translate([0, tun_wi + 2*tun_t + 20, 0]) tunnel_ramp_roof_local();

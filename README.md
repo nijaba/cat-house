@@ -133,6 +133,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `hatch_flap` | 1 | 157 × 164 × 11.5 | inside face down |
 | `ridge_beam` | (1) | 304 × 304 × 42 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
 | `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
+| `roof_drill_jig` | (1) | 170 × 66 × 16 | flat top down, pegs up; two jigs, one per fixed panel. Only to drill the third gable screw in on-legs fixed panels printed before 2026-12-07 (for a mounted build, export it with `mount="fence"`) |
 
 ### On legs
 
@@ -595,8 +596,13 @@ change `iw` in `tools/cushion_mat.scad` too.
    screws through the bosses into the pilot holes (3 into each gable top, 2 into the eave corbels per panel).
    Panels and corners printed before 2026-12-07 have only 2 gable screws per panel: drill the third with the
    slope in place, on the same line as the other two and 81 mm further up the slope from the upper one
-   (measured along the roof): 4.8 mm through the panel, then 3.4 mm about 22 mm deep into the gable top
-   below. There is no flat pad there, so put a dab of silicone under the EPDM washer.
+   (measured along the roof). Easiest with `roof_drill_jig`: with the slope screwed down, take out a panel's two
+   gable screws, set the jig on the shingles with its two pegs in their holes and the guide hole up towards the
+   ridge, and hold it down. Drill 3.4 mm square to the roof through the guide, with tape on the bit 44 mm from
+   its tip: that is about 22 mm into the gable top below. Lift the jig off, open the hole through the panel
+   only to 4.8 mm (tape 9 mm from the tip), and put the two screws back. (The two jigs are mirror images: the one
+   that seats flat is the right one.) Without the jig, mark and drill the same holes by hand. There is no flat
+   pad there, so put a dab of silicone under the EPDM washer.
    Snug them so the EPDM washers just compress; don't crush them. The left slope is the lid: set it in
    place, but don't screw it down.
    *Ridge beam (optional, see [Strength](#strength)):* with the lid off, bolt the two end plates to the beam
