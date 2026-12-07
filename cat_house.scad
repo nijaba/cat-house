@@ -107,7 +107,11 @@ hatch_w = 140;       // clear opening
 hatch_h = 140;
 hatch_x = -100;      // centre of the opening (left half of the back wall)
 hatch_z0 = 25;       // sill height above the floor
-hatch_gasket = 1.5;  // closed-cell foam strip between the frame and the flap
+hatch_gasket = 1.5;  // closed-cell foam tape between the frame and the flap: 1/16" nominal (sets the hinge position)
+// air left over the tape when the flap is shut (2026-12-07): with none, the magnets couldn't squeeze tape that came
+// a little over 1.5 mm, plus the hinge rod's play, and the flap wouldn't close. Only the flap moved; the frame's hinge
+// lugs are where they were, so an installed frame keeps working.
+hatch_air = 0.5;
 hatch_magnet = [6.3, 3.2]; // pocket for 6 x 3 mm neodymium discs (use [8.3, 3.2] for 8 x 3 if wind lifts the flap)
 
 /* [Peek window] */
@@ -755,7 +759,8 @@ module peek_window_world() for (sx = [-1, 1], sy = [-1, 1]) if (peek_on(sx, sy))
 hx0 = hatch_x - hatch_w/2; hx1 = hatch_x + hatch_w/2; hz1 = hatch_z0 + hatch_h;
 hf = [hx0 - 15, hx1 + 15];            // frame x range
 hyf = hy + 5;                          // frame plate outer face
-hyl = hyf + hatch_gasket;              // flap inner face when closed
+hyl = hyf + hatch_gasket;              // the hinge's reference: where the flap's inner face was until 2026-12-07
+hyl_f = hyl + hatch_air;               // flap inner face when closed
 hax = [hyl + 4 + 4, hz1 + 10];         // hinge axis [y, z]
 hatch_bolts = [for (x = [hf[0] + 10, hf[1] - 10], z = [hatch_z0 + 5, hz1 - 15]) [x, z]];
 
@@ -786,16 +791,16 @@ module hatch_frame_world() difference() {
 
 module hatch_flap_world() difference() {
   union() {
-    translate([hf[0] + 6.5, hyl, hatch_z0 - 10]) cube([hf[1] - hf[0] - 13, 4, hatch_h + 20]);
+    translate([hf[0] + 6.5, hyl_f, hatch_z0 - 10]) cube([hf[1] - hf[0] - 13, 4, hatch_h + 20]);
     hull() {
       translate([hf[0] + 14, hax[0], hax[1]]) rotate([0, 90, 0]) cylinder(r = 4, h = hf[1] - hf[0] - 28, $fn = 24);
-      translate([hf[0] + 14, hyl, hax[1] - 8]) cube([hf[1] - hf[0] - 28, 4, 1]);
+      translate([hf[0] + 14, hyl_f, hax[1] - 8]) cube([hf[1] - hf[0] - 28, 4, 1]);
     }
   }
   // clear the lugs at the top corners
-  for (x = [hf[0] + 4, hf[1] - 14.5]) translate([x, hyl - 1, hax[1] - 7]) cube([10.5, 20, 20]);
+  for (x = [hf[0] + 4, hf[1] - 14.5]) translate([x, hyl_f - 1, hax[1] - 7]) cube([10.5, 20, 20]);
   translate([hf[0] - 1, hax[0], hax[1]]) rotate([0, 90, 0]) cylinder(d = hinge_pin, h = hf[1] - hf[0] + 2, $fn = 16);
-  for (x = [hx0 + 2, hx1 - 2]) translate([x, hyl - 1, hatch_z0 - 3]) rotate([-90, 0, 0]) cylinder(d = hatch_magnet[0], h = hatch_magnet[1] + 1, $fn = 24);
+  for (x = [hx0 + 2, hx1 - 2]) translate([x, hyl_f - 1, hatch_z0 - 3]) rotate([-90, 0, 0]) cylinder(d = hatch_magnet[0], h = hatch_magnet[1] + 1, $fn = 24);
 }
 
 // preview: swing the flap open by a degrees (it only opens outwards)
@@ -1657,7 +1662,7 @@ module print_part(p) {
   if (p == "latch_button") latch_button_local();
   if (p == "window_retainer") window_retainer();
   if (p == "hatch_frame") translate([-hf[0], 0, 0]) rotate([90, 0, 0]) translate([0, -hy, -(hatch_z0 - 12)]) hatch_frame_world();
-  if (p == "hatch_flap") translate([-hf[0], 0, 0]) rotate([90, 0, 0]) translate([0, -hyl, -(hatch_z0 - 10)]) hatch_flap_world();
+  if (p == "hatch_flap") translate([-hf[0], 0, 0]) rotate([90, 0, 0]) translate([0, -hyl_f, -(hatch_z0 - 10)]) hatch_flap_world();
   if (p == "fence_house_cleat" || p == "fence_post_cleat" || p == "fence_standoff" || p == "tree_plate") rail_print(p);
 }
 

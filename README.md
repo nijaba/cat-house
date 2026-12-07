@@ -130,7 +130,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `latch_keeper` | 2 | 36 × 34 × 12 | flat |
 | `latch_button` | 2 | 30 × 18 × 9 | flat, grip up |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
-| `hatch_flap` | 1 | 157 × 164 × 12 | inside face down |
+| `hatch_flap` | 1 | 157 × 164 × 11.5 | inside face down |
 | `ridge_beam` | (1) | 304 × 304 × 42 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
 | `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
 
@@ -389,7 +389,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 1 | M4 stainless threaded rod, 175 mm, + 2 acorn nuts | Escape-hatch hinge pin |
 | 4 | 6 × 3 mm neodymium disc magnets (8 × 3 mm if wind lifts the flap), **epoxy-coated**, not plain nickel-plated (that rusts outdoors) | Escape-hatch catch, set in epoxy in the pockets |
 | | 2-part epoxy, 5-minute or slower | Magnets (bedded and skinned over); bowtie keys if you glue them |
-| 0.6 m | Closed-cell foam tape, about 1.5 mm thick | Escape-hatch gasket, round the opening on the frame |
+| 0.5 m | Closed-cell foam tape, 1/16" (1.5 mm) thick, up to 1/2" wide, no thicker | Escape-hatch gasket, on the frame along both sides and the bottom of the opening |
 | 3 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive | Under the lid (gable rafters and eave plate) and under the fixed slope (gable tops) |
 | 1 cartridge (about 300 mL) | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid, wall-seam flanges, hatch frame, door surround |
 | (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
@@ -570,8 +570,12 @@ change `iw` in `tools/cushion_mat.scad` too.
    window frame, nuts in the retainer's pockets). Wipe off any silicone that squeezes out.
 6. **Escape hatch.** Set two epoxy-coated magnets into the frame's pockets and two into the flap's in 2-part
    epoxy (check the polarity so they attract), then skin each one over with a thin layer of epoxy so no metal
-   shows. CA glue doesn't seal them, and a bare magnet rusts. Stick the foam gasket on the frame round the
-   opening. Run a bead of silicone on the back of the frame plate along its top and both sides, not the bottom:
+   shows. CA glue doesn't seal them, and a bare magnet rusts. Stick the 1/16" foam tape on the frame's face along
+   both sides and the bottom of the opening, flush with its edge, and leave the top bare: just under the hinge
+   the flap slides across the frame instead of lifting off it, and tape there drags on it and stops it opening
+   (the hood keeps rain off that edge). Shut, the flap clears the tape by 0.5 mm, so the magnets close it; don't
+   use thicker tape, or it won't close. (A flap printed before 2026-12-07 sits right on the tape and won't
+   close over it: reprint the flap; the frame is unchanged.) Run a bead of silicone on the back of the frame plate along its top and both sides, not the bottom:
    water runs down the back gable onto the frame's top edge, and anything that gets behind it can still drain
    out underneath. Bolt the frame over the back-wall opening (4 × M4 × 20 countersunk from outside, nuts
    inside). Hang the flap between the cheeks on the M4 rod and cap it with acorn nuts.
@@ -816,8 +820,8 @@ all round, so:
 - **It only opens outwards.** From inside, a push swings it up and out. From outside, pushing only presses
   it harder against the frame, and the flap sits recessed 14 mm between side cheeks under a hood, so there is
   no edge to grab.
-- **Wind can't blow through it.** Wind from outside presses the flap onto the foam gasket and seals it
-  shut. Suction from wind passing the house is held by two pairs of small magnets at the bottom. The pull
+- **Wind can't blow through it.** Shut, the flap hangs 0.5 mm clear of the foam tape on the sides and bottom,
+  overlapping the opening by 15 mm all round; wind from outside presses it onto the tape and seals it. Suction from wind passing the house is held by two pairs of small magnets at the bottom. The pull
   is enough for an ordinary gusty storm and still easy for a cat to push. If it rattles in your spot, swap to
   8 × 3 mm magnets (set `hatch_magnet = [8.3, 3.2]` and reprint the frame and flap). The hood and cheeks keep rain and side wind off the flap's edges.
 - **Leave room behind it.** The flap swings out about 15 cm. If the house stands near a wall, keep the back
