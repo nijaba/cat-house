@@ -254,7 +254,9 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
   - thin combs under the corner modules' window heads (70 mm), the escape-hatch top (98 mm) and the half
     door top on each front corner (35 mm, free at the seam);
   - a comb under the entrance tunnel's lintel (80 mm) on the mounted tunnel bodies, and under the two window
-    heads of the on-legs tunnel's ramp;
+    heads of the on-legs tunnel's ramp. Those heads print as sloped ceilings, so their combs have a solid top
+    across the head's full depth, trim included (since 2026-12-07; the first ramp's combs had only ribs, and
+    covered the wall but not the trim, so its heads came out stringy);
   - small lattices under the ridge caps' hinge knuckles and stop ears.
 
   Each stops one 0.30 mm layer short of the surface it holds and 1 mm from the sides, so it doesn't fuse, and

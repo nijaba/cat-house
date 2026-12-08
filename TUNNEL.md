@@ -59,7 +59,9 @@ one: arches and vaults have no overhang when they are printed crown down.
   file): the walls carry the load.
 - **`tunnel_ramp`, the ramp.** A flat 6 mm slab at 27° between two walls, with the ramp's two windows. Prints lying
   on the slab (the part is rotated 27°, so its walls stay upright): 306 × 161 × 169 mm, 75 % contact. The window
-  heads have built-in breakaway combs. Its layer lines run at 27° to the siding grooves; that is the visible cost.
+  heads print as sloped ceilings, 18 to 27° off the bed, on built-in breakaway combs with a solid top 0.3 mm under
+  the whole head, trim included. A sloped ceiling can't bridge from rib to rib: the first ramp's combs (ribs only,
+  and under the wall but not the trim) left its heads stringy (2026-12-07). Its layer lines run at 27° to the siding grooves; that is the visible cost.
 - **No lintel on legs.** The rain test with this tunnel shows the doorway dry in all 25 cases (8 directions ×
   3 angles plus vertical, RAIN.md) without it, and without it the ramp needs no bridge.
 - **No drain holes.** The landing falls 1.5° and runs over a 1 mm step onto the ramp, which runs out of the mouth.
@@ -161,7 +163,7 @@ To take it off: roofs, the four tongue bolts, the four house bolts. The box and 
 | Part | Action |
 |---|---|
 | `tunnel_body` | Reprint (new landing box) |
-| `tunnel_ramp` | Reprint (new ramp) |
+| `tunnel_ramp` | Reprint (new ramp). A ramp printed on 2026-12-07 or before with stringy window heads: keep it, scrape the heads clean |
 | `tunnel_base` | New part |
 | `door_drill_jig` | New, only needed to drill printed corners |
 | `door_inner_ring` | Reprint, or drill the four holes in the one you have |

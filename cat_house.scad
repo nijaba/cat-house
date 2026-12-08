@@ -125,6 +125,7 @@ bk_gap = 0.3;       // air gap between a comb and the surface it holds: one 0.30
 bk_t = 1.2;         // rib and spine thickness: two 0.6 mm lines
 bk_pitch = 7;       // rib spacing: the surface bridges this far between ribs
 bk_side = 1;        // clearance from the sides of the opening, so the slicer keeps the outlines apart
+bk_ramp_top = 1.5;  // solid top of the ramp windows' combs, under their sloped ceilings
 bk_tab_h = 0.6;     // tabs the comb stands on: two layers, snipped off afterwards
 bk_tabs = true;     // false only for the clearance check
 open_angle = 0;      // preview only: show the lid opened by this many degrees
@@ -1254,8 +1255,12 @@ module tunnel_ramp_world() scale([entry_sx, 1, 1]) tunnel_ramp_local();
 module tun_ramp_print_xf() translate([0, 0, tun_floor_t]) rotate([0, -tun_ramp_a, 0]) translate([-tun_step_x, 0, -tun_ramp_top(tun_step_x)]) children();
 
 // With the ramp lying on its slab, each ramp window's head and the corner beside it (towards the mouth) end up as
-// shallow ceilings, 18 to 27 degrees off the bed. A breakaway comb holds them: a sheet in the middle of the wall
-// with a rib every bk_pitch, upright as printed, bk_gap under the ceiling and on snip-off tabs on the sill.
+// shallow ceilings, 18 to 27 degrees off the bed. A breakaway comb holds them: upright ribs every bk_pitch and a spine,
+// under a solid top bk_ramp_top thick that follows the ceiling bk_gap below it, on snip-off tabs on the sill. The top
+// matters: at 18-27 degrees each layer of the ceiling sticks out 0.6-0.9 mm past the one below, so it can't bridge
+// from rib to rib (the first ramp, 2026-12-07, came out stringy between them). The comb spans the ceiling's full
+// depth, the 3 mm trim and the wall up to the pane pocket (the first one covered only the 4 mm wall, so the trim's
+// part of each head had nothing under it).
 // 2D, in the wall's own x-z: the opening, less the gap under its ceilings (and less the tabs' height above the sill)
 module tun_ramp_comb2d(xc, zc, w, h, c, tabs) let(a = tun_ramp_a, n = [sin(a), cos(a)], d = [cos(a), -sin(a)],
     W = [[xc - w/2, zc - h/2], [xc + w/2, zc - h/2], [xc + w/2, zc + h/2 - c], [xc + w/2 - c, zc + h/2], [xc - w/2 + c, zc + h/2], [xc - w/2, zc + h/2 - c]],
@@ -1269,11 +1274,15 @@ module tun_ramp_comb2d(xc, zc, w, h, c, tabs) let(a = tun_ramp_a, n = [sin(a), c
 module tun_ramp_comb_ribs2d(xc, zc, w, h, c) let(a = tun_ramp_a, n = [sin(a), cos(a)], d = [cos(a), -sin(a)],
     ua = [xc - w/2 + c, zc + h/2]*d + 1, ub = [xc + w/2, zc + h/2 - c]*d - 1.5, k = max(1, round((ub - ua - bk_t)/bk_pitch)))
   for (j = [0 : k]) let(u = ua + (ub - ua - bk_t)*j/k) polygon([u*d - 500*n, (u + bk_t)*d - 500*n, (u + bk_t)*d + 500*n, u*d + 500*n]);
-module tun_ramp_comb(xc, zc, w = 70, h = 80, c = 25) let(yo = tun_yo()) {
-  translate([0, yo + tun_t/2 + bk_t/2, 0]) rotate([90, 0, 0]) linear_extrude(bk_t) tun_ramp_comb2d(xc, zc, w, h, c, false);
-  translate([0, yo + tun_t - 0.2, 0]) rotate([90, 0, 0]) linear_extrude(tun_t - 0.4)
+module tun_ramp_comb(xc, zc, w = 70, h = 80, c = 25) let(yo = tun_yo(), a = tun_ramp_a, n = [sin(a), cos(a)],
+    y0 = yo - 2.8, y1 = yo + tun_t - 2.4) {   // trim's outer face to the pane pocket, 0.2 mm in from each
+  translate([0, (y0 + y1 + bk_t)/2, 0]) rotate([90, 0, 0]) linear_extrude(bk_t) tun_ramp_comb2d(xc, zc, w, h, c, false);
+  translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 - y0) {
     intersection() { tun_ramp_comb2d(xc, zc, w, h, c, false); tun_ramp_comb_ribs2d(xc, zc, w, h, c); }
-  if (bk_tabs) translate([0, yo + tun_t/2 + 1, 0]) rotate([90, 0, 0]) linear_extrude(2)
+    difference() { tun_ramp_comb2d(xc, zc, w, h, c, false); translate(-bk_ramp_top*n) tun_ramp_comb2d(xc, zc, w, h, c, false); }
+  }
+  // tabs on the wall's own sill (the trim's sill slopes away outside it, the pocket's sits lower inside)
+  if (bk_tabs) translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 - yo)
     intersection() { tun_ramp_comb2d(xc, zc, w, h, c, true); tun_ramp_comb_ribs2d(xc, zc, w, h, c); }
 }
 module tunnel_ramp_print() scale([entry_sx, 1, 1]) tun_ramp_print_xf() {
