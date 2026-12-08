@@ -26,7 +26,7 @@ NAMES = {
     'trim3_small': ['Legs, seam caps, saddle + small parts', 'Inner door ring, window retainers + floor keys'],
     'printed_brackets': ['Support bracket 1', 'Support bracket 2'],
     'pane_jig': ['Pane cutting guides'],
-    'cushion_mat': ['Cushion mat tile (print 4)'],
+    'cushion_mat': ['Cushion mat tile, back right + front left (print 2)', 'Cushion mat tile mirrored, back left + front right (print 2)'],
     'test_coupons': ['Test coupons'],
     'test_coupons_retest': ['Test coupons (retest)'],
     'test_key': ['Floor key test'],

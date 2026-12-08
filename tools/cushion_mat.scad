@@ -9,10 +9,12 @@
 // The interior (430 x 430) is too big for the bed, so the mat is four tiles, one per corner module. The floor
 // ribs run front to back in every corner, so the floor is symmetric about its two centre lines, not its
 // diagonals: a tile turned 90 degrees would put its fingers across the ribs. Two tiles print as modelled
-// (back right, and front left turned 180 degrees); the other two are mirrored in the slicer (back left, and
-// front right turned 180 degrees). Corrected 2026-12-08; the first note said four identical tiles turned 90.
+// (back right, and front left turned 180 degrees); the other two are its mirror image, part "print_mirrored"
+// (back left, and front right turned 180 degrees). The project file has one plate of each.
+// Corrected 2026-12-08; the first note said four identical tiles turned 90 degrees.
 // Usage: openscad -o stl/cushion_mat_tile.stl -D 'part="print"' tools/cushion_mat.scad
-part = "tile"; // [tile, print, floor, section]
+//        openscad -o stl/cushion_mat_tile_mirrored.stl -D 'part="print_mirrored"' tools/cushion_mat.scad
+part = "tile"; // [tile, print, print_mirrored, floor, section]
 
 // from cat_house.scad (cushion 400 + 2 x flange_d 10 + cushion_clear 10)
 iw = 430;          // interior width and depth
@@ -62,6 +64,7 @@ module tile() {
 
 if (part == "tile") translate([-a0, -a0, rib_h]) tile();                   // as installed, base at z = 0
 if (part == "print") translate([-a0, a1, mat_t]) rotate([180, 0, 0]) tile();  // upside down for printing
+if (part == "print_mirrored") mirror([1, 0, 0]) translate([-a0, a1, mat_t]) rotate([180, 0, 0]) tile();  // for the back-left and front-right corners
 if (part == "floor") {
   // the four tiles in place, over the slab, ribs, bosses and keys (grey)
   for (sx = [-1, 1], sy = [-1, 1]) scale([sx, sy, 1]) {
