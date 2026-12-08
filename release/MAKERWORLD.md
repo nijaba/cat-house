@@ -51,7 +51,7 @@ on 2026-11-20.
   file below; for this profile, add them as raw STLs or as two more plates.
 - Profiles 2–4b are allowed as separate profiles because each is a variant with different parts.
 - **Print profile 5 — "TPU mesh mat under the cushion (optional)":** `release/cat_cottage_H2D_cushion_mat.3mf`
-  (1 plate, print it 4 times). This one needs a **0.8 mm hot end** and **Bambu TPU 95A HF** from the
+  (1 plate, print it 4 times: twice as it is, twice mirrored). This one needs a **0.8 mm hot end** and **Bambu TPU 95A HF** from the
   external spool: 0.56 mm layers, 1 wall, no top or bottom layers, gyroid graded from 20 % to 7 %.
   About 1.6 h and 82 g per tile. Say so in the profile description, since it is the only profile that
   does not use the 0.6 mm nozzle and ASA.

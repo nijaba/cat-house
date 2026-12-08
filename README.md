@@ -350,7 +350,7 @@ so keep the files' support settings as they are. The generic files (`on_legs`, `
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 2 with the inner door ring), latch buttons, window retainers, inner door ring | green | 2 | 0.49 kg | ≈ 8.9 h |
 | 7b | `cat_cottage_H2D_ridge_beam.3mf` (optional): the ridge beam and its 2 end plates, flat, no supports (see [Strength](#strength)) | green | 1 | 0.13 kg | ≈ 2.2 h |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
-| 9 | `cat_cottage_H2D_cushion_mat.3mf`: one tile of the mesh mat under the cushion, in **TPU 95A HF** on a **0.8 mm hot end**, from the external spool; **print it 4 times** (see below) | TPU | 1 (× 4) | 82 g each, 0.33 kg in all | ≈ 1.6 h each, 6.5 h in all |
+| 9 | `cat_cottage_H2D_cushion_mat.3mf`: one tile of the mesh mat under the cushion, in **TPU 95A HF** on a **0.8 mm hot end**, from the external spool; **print it 4 times, 2 of them mirrored** (see below) | TPU | 1 (× 4) | 82 g each, 0.33 kg in all | ≈ 1.6 h each, 6.5 h in all |
 
 | Colour | Needed | Spools on hand | Spare |
 |---|---|---|---|
@@ -539,8 +539,11 @@ between the ribs to the floor slab, and slots for the ribs, the leg and centre b
 no solid skin: the slicer prints it with no top or bottom layers, so the gyroid infill is open right through, air
 moves under the cushion and water runs straight through to the drains.
 
-- **Four identical tiles**, 213.75 mm square, one per corner module: the project holds one tile, so print it four
-  times. Each tile fits any corner, turned so its two notches sit round the wall flanges.
+- **Four tiles**, 213.75 mm square, one per corner module. The project holds one tile: print it twice as it is,
+  then twice mirrored (in Bambu Studio, right-click the tile, Mirror, Along X axis). The floor ribs run front
+  to back in every corner, so a tile only fits where its fingers run along the ribs: the plain tiles go back
+  right and front left, the mirrored ones back left and front right, each turned so its two notches sit round
+  the wall flanges. A tile turned 90° would sit on the ribs instead of between them.
 - **Graded infill**, densest where the cushion sits: 20 % in the 2 mm top, then 12 %, 10 % and 7 % at the bottoms
   of the fingers (height-range modifiers in the project). 1 wall: TPU bonds well and the mat carries no real load.
 - **Printed upside down**, the cushion side on the bed, so nothing overhangs.

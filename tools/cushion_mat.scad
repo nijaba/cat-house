@@ -6,8 +6,11 @@
 // Slicer (release/cat_cottage_H2D_cushion_mat.3mf): TPU 95A HF on a 0.8 mm hot end, 0.56 mm layers, 0 top and
 // 0 bottom shell layers, 1 wall, gyroid infill graded from 20 % in the top to 7 % at the bottoms of the fingers,
 // from the external spool. Printed upside down (the cushion side on the bed), so nothing overhangs.
-// The interior (430 x 430) is too big for the bed, so the mat is four identical tiles, one per corner
-// module; each is the same part turned 90 degrees (the floor is symmetric about its diagonals).
+// The interior (430 x 430) is too big for the bed, so the mat is four tiles, one per corner module. The floor
+// ribs run front to back in every corner, so the floor is symmetric about its two centre lines, not its
+// diagonals: a tile turned 90 degrees would put its fingers across the ribs. Two tiles print as modelled
+// (back right, and front left turned 180 degrees); the other two are mirrored in the slicer (back left, and
+// front right turned 180 degrees). Corrected 2026-12-08; the first note said four identical tiles turned 90.
 // Usage: openscad -o stl/cushion_mat_tile.stl -D 'part="print"' tools/cushion_mat.scad
 part = "tile"; // [tile, print, floor, section]
 
@@ -61,7 +64,7 @@ if (part == "tile") translate([-a0, -a0, rib_h]) tile();                   // as
 if (part == "print") translate([-a0, a1, mat_t]) rotate([180, 0, 0]) tile();  // upside down for printing
 if (part == "floor") {
   // the four tiles in place, over the slab, ribs, bosses and keys (grey)
-  for (r = [0 : 90 : 270]) rotate(r) {
+  for (sx = [-1, 1], sy = [-1, 1]) scale([sx, sy, 1]) {
     color("#00A6A0") tile();
     color("#BBBBBB") {
       translate([0, 0, -rib_h]) linear_extrude(rib_h) offset(delta = -cl) floor_obstacles();
