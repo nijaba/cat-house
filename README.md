@@ -133,6 +133,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `hatch_flap` | 1 | 157 × 164 × 11.5 | inside face down |
 | `ridge_beam` | (1) | 304 × 304 × 62 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
 | `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
+| `ridge_beam_spacer` | (1) | 76 × 16 × 7.8 | only if the fixed slope sits above the beam's tabs: four spacers, flat, set `rb_spacer` to the gap you measure less 0.2 mm |
 | `roof_drill_jig` | (1) | 170 × 66 × 16 | flat top down, pegs up; two jigs, one per fixed panel. Only to drill the third gable screw in on-legs fixed panels printed before 2026-12-07 (for a mounted build, export it with `mount="fence"`) |
 
 ### On legs
@@ -635,7 +636,10 @@ change `iw` in `tools/cushion_mat.scad` too.
    bonded sealing washer, the panel and the tab, and fit a washer and nyloc nut under the tab. Snug them until
    the sealing washer just compresses. The bolts clamp both fixed panels to the beam across their joint at
    mid-span. They are 62 mm from the ridge line, past the lid's ridge caps and knuckles at every angle of its
-   swing. (Beams printed before 2026-12-07 have short tabs 44 mm out, under the lid's caps: reprint the beam.) It goes under the fixed slope whichever side that is.
+   swing. (Beams printed before 2026-12-07 have short tabs 44 mm out, under the lid's caps: reprint the beam.) If the
+   panel stands clear of the tabs (it sits higher on foam thicker than 10 × 3 mm), don't pull it down with the
+   bolts: that dents the roof. Measure the gap at each tab, print `ridge_beam_spacer` with `rb_spacer` 0.2 mm under
+   it, put a spacer round each bolt between tab and panel, and use M4 × 30 bolts for spacers over 3 mm. It goes under the fixed slope whichever side that is.
 9. **Ridge and hinge.** Lay the two ridge caps along the peak so their knuckles mesh with the knuckles on
    the right slope. Slide one M4 rod, cut to 558–560 mm, through all the knuckles from one gable end, so it
    runs through both caps and stands about 7.5 mm proud at each end of the roof. Put a washer and an acorn nut

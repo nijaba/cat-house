@@ -15,7 +15,7 @@
 
 /* [What to render] */
 // assembly, exploded, layout, or one printable part
-part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, roof_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_button, window_retainer, hatch_frame, hatch_flap]
+part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, ridge_beam_spacer, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, roof_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_button, window_retainer, hatch_frame, hatch_flap]
 // Optional mount on one eave (long side) wall, so the door in the front gable stays reachable from the
 // tree or fence. Anything but "none" adds bolt holes to the two corner modules on that side, drops the
 // windows there and shortens the roof overhang on that side.
@@ -98,6 +98,9 @@ rb_len = 400;        // the beam alone fits the bed on the diagonal; with the dr
 rb_depth = [60, 41]; // underside below the apex: middle, ends
 rb_fl = [14, 5];     // top flange under the roof panel: reach, thickness
 rb_clear = 0.2;      // gap left under the roof panel; push the beam up against it before tightening
+// spacers between the beam's tabs and the panel, for a roof that sits higher than the model (2026-12-08: the
+// owner's fixed slope left an 8 mm gap at all four tabs). Measure the gap, set this 0.2 mm under it, print 4.
+rb_spacer = 7.8;
 
 /* [Escape hatch] */
 // One-way flap in the back wall: the cat can push it open from inside; from outside it only closes
@@ -915,6 +918,10 @@ module ridge_beam_end_local() let(ye = idp/2 - 0.4) difference() {
     polygon([[ye, 237], [ye, 273], [ye - 11.1, 273], [ye - 11.1, 288], [152, 288], [152, 266], [203, 237]]);
   rb_x_holes(concat([rb_bolt, rb_bolt2], rb_lap));
 }
+module ridge_beam_spacer() for (i = [0:3]) translate([i*20, 0, 0]) difference() {
+  cylinder(d = 16, h = rb_spacer, $fn = 48);
+  translate([0, 0, -1]) cylinder(d = m4, h = rb_spacer + 2, $fn = 24);
+}
 module ridge_beam_world() scale([hinge_sx, 1, 1]) {
   ridge_beam_local();
   for (sy = [-1, 1]) scale([1, sy, 1]) ridge_beam_end_local();
@@ -1704,6 +1711,7 @@ module print_part(p) {
   if (p == "tunnel_base") translate([entry_sx > 0 ? -tun_end : tun_step_x, tun_yb(), tun_box_z0()]) rotate([180, 0, 0]) tunnel_base_world();
   if (p == "door_drill_jig") door_drill_jig();
   if (p == "roof_drill_jig") roof_drill_jig();
+  if (p == "ridge_beam_spacer") ridge_beam_spacer();
   if (p == "tunnel_roof") translate([entry_sx > 0 ? -(tun_end - 2) : tun_run + 14, tun_wi + 2*tun_t + 20, 0]) scale([entry_sx, 1, 1]) tunnel_roof_local();
   if (p == "tunnel_ramp") translate([entry_sx*80, -tun_yo(), 0]) tunnel_ramp_print();
   if (p == "tunnel_ramp_roof") translate([0, tun_wi + 2*tun_t + 20, 0]) tunnel_ramp_roof_local();
