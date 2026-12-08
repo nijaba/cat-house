@@ -400,7 +400,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 1 | M4 stainless threaded rod, 175 mm, + 2 acorn nuts | Escape-hatch hinge pin |
 | 4 | 6 × 3 mm neodymium disc magnets (8 × 3 mm if wind lifts the flap), **epoxy-coated**, not plain nickel-plated (that rusts outdoors) | Escape-hatch catch, set in epoxy in the pockets |
 | | 2-part epoxy, 5-minute or slower | Magnets (bedded and skinned over); bowtie keys if you glue them |
-| 0.5 m | Closed-cell foam tape, 1/16" (1.5 mm) thick, up to 1/2" wide, no thicker | Escape-hatch gasket, on the frame along both sides and the bottom of the opening |
+| 0.5 m | Closed-cell foam tape, 1.5 mm (1/16") thick, 10–13 mm (up to 1/2") wide. Check the thickness when it arrives: 3 mm or more stops the flap closing | Escape-hatch gasket, on the frame along both sides and the bottom of the opening |
 | 3 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive, no thicker (the roof, ridge beam and latches are sized for it) | Under the lid (gable rafters and eave plate) and under the fixed slope (gable tops) |
 | 1 cartridge (about 300 mL) | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid, wall-seam flanges, hatch frame, door surround |
 | (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
