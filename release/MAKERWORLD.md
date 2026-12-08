@@ -51,10 +51,10 @@ on 2026-11-20.
   file below; for this profile, add them as raw STLs or as two more plates.
 - Profiles 2–4b are allowed as separate profiles because each is a variant with different parts.
 - **Print profile 5 — "TPU mesh mat under the cushion (optional)":** `release/cat_cottage_H2D_cushion_mat.3mf`
-  (2 plates, the tile and its mirror image: print each twice). This one needs a **0.8 mm hot end** and **Bambu TPU 95A HF** from the
-  external spool: 0.56 mm layers, 1 wall, no top or bottom layers, gyroid graded from 20 % to 7 %.
-  About 1.6 h and 82 g per tile. Say so in the profile description, since it is the only profile that
-  does not use the 0.6 mm nozzle and ASA.
+  (2 plates, the tile and its mirror image: print each twice). Same 0.6 mm nozzle as the house, but **Bambu TPU 95A HF** from the
+  external spool: 0.42 mm layers, 1 wall, no top or bottom layers, gyroid graded from 20 % to 10 %.
+  About 1.8 h and 85 g per tile. Say so in the profile description, since it is the only profile that
+  does not use ASA.
 - **Print profile 6 — "Pane cutting guides (optional)":** `release/cat_cottage_H2D_pane_jig.3mf` (1 plate), in
   ASA-CF, which needs a hardened nozzle; about 0.11 kg and 2.4 h.
 - **Print profile 7 — "Ridge beam (optional)":** `release/cat_cottage_H2D_ridge_beam.3mf` (1 plate: the beam
@@ -111,7 +111,7 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 > **Print time:** about 100 h on legs with the 0.6 mm nozzle, about 120 h with the entrance tunnel. A 0.4 mm
 > nozzle takes about half as long again.
 > **Optional mesh mat:** four TPU tiles fill the floor under the cushion and keep it off the wet. They
-> print in TPU 95A HF on a 0.8 mm hot end (about 1.6 h each); the rest of the house is ASA.
+> print in TPU 95A HF on the same 0.6 mm nozzle (about 1.8 h each); the rest of the house is ASA.
 > **Hardware:** stainless M4/M5/M6 bolts and #8 roofing screws with EPDM washers (full list in the
 > BOM).
 >
@@ -130,7 +130,7 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 - `H2D 0.6 · ASA · Entrance tunnel on legs · 4 plates`
 - `H2D 0.6 · ASA-CF · Pane cutting guides · 1 plate`
 - `H2D 0.6 · ASA · Ridge beam · 1 plate`
-- `H2D 0.8 · TPU 95A HF · Mesh mat under the cushion · print 4×`
+- `H2D 0.6 · TPU 95A HF · Mesh mat under the cushion · 2 plates, each 2×`
 
 ## 4. Where to announce, in order
 

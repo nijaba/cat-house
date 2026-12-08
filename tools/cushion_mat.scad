@@ -3,8 +3,8 @@
 // mat fills the floor instead of bridging it. Slots clear the ribs, the seam ribs, the leg and centre bosses
 // and the bowtie keys. The tile is modelled solid; the mesh comes from the slicer: no top or bottom layers,
 // so the infill is open right through and water still reaches the drains in the slab.
-// Slicer (release/cat_cottage_H2D_cushion_mat.3mf): TPU 95A HF on a 0.8 mm hot end, 0.56 mm layers, 0 top and
-// 0 bottom shell layers, 1 wall, gyroid infill graded from 20 % in the top to 7 % at the bottoms of the fingers,
+// Slicer (release/cat_cottage_H2D_cushion_mat.3mf): TPU 95A HF on the 0.6 mm nozzle, 0.42 mm layers, 0 top and
+// 0 bottom shell layers, 1 wall, gyroid infill graded from 20 % in the top to 10 % at the bottoms of the fingers,
 // from the external spool. Printed upside down (the cushion side on the bed), so nothing overhangs.
 // The interior (430 x 430) is too big for the bed, so the mat is four tiles, one per corner module. The floor
 // ribs run front to back in every corner, so the floor is symmetric about its two centre lines, not its

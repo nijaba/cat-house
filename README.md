@@ -350,7 +350,7 @@ so keep the files' support settings as they are. The generic files (`on_legs`, `
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 2 with the inner door ring), latch buttons, window retainers, inner door ring | green | 2 | 0.49 kg | ≈ 8.9 h |
 | 7b | `cat_cottage_H2D_ridge_beam.3mf` (optional): the ridge beam and its 2 end plates, flat, no supports (see [Strength](#strength)) | green | 1 | 0.13 kg | ≈ 2.2 h |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
-| 9 | `cat_cottage_H2D_cushion_mat.3mf`: the mesh mat under the cushion, in **TPU 95A HF** on a **0.8 mm hot end**, from the external spool; plate 1 is the tile, plate 2 its mirror image: **print each plate twice** (see below) | TPU | 2 (each × 2) | 82 g each, 0.33 kg in all | ≈ 1.6 h each, 6.5 h in all |
+| 9 | `cat_cottage_H2D_cushion_mat.3mf`: the mesh mat under the cushion, in **TPU 95A HF** on the **0.6 mm nozzle**, from the external spool; plate 1 is the tile, plate 2 its mirror image: **print each plate twice** (see below) | TPU | 2 (each × 2) | 85 g each, 0.34 kg in all | ≈ 1.8 h each, 7.2 h in all |
 
 | Colour | Needed | Spools on hand | Spare |
 |---|---|---|---|
@@ -358,7 +358,7 @@ so keep the files' support settings as they are. The generic files (`on_legs`, `
 | Grey: 4 corner modules, breakaway test | 2.64 kg | 3 | ≈ 0.35 kg |
 | Green: trim and tunnel | 2.10 kg | 3 | ≈ 0.9 kg |
 
-In all: about 6.9 kg of ASA, 0.1 kg of ASA-CF and 0.33 kg of TPU, and about 134 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
+In all: about 6.9 kg of ASA, 0.1 kg of ASA-CF and 0.34 kg of TPU, and about 135 h. The corner modules print with 3 walls instead of 4. With 0.62 mm
 lines that's a 1.9 mm shell each side, slightly more than the 4 × 0.42 mm the strength checks assumed, and
 it keeps the grey within 3 spools. The other parts keep 4 walls.
 
@@ -546,12 +546,14 @@ moves under the cushion and water runs straight through to the drains.
   - plate 2, the mirrored tile: back left, and front right (turned 180°).
 
   In each corner, turn the tile so its two notches sit round the wall flanges.
-- **Graded infill**, densest where the cushion sits: 20 % in the 2 mm top, then 12 %, 10 % and 7 % at the bottoms
+- **Graded infill**, densest where the cushion sits: 20 % in the 2 mm top, then 16 %, 13 % and 10 % at the bottoms
   of the fingers (height-range modifiers in the project). 1 wall: TPU bonds well and the mat carries no real load.
 - **Printed upside down**, the cushion side on the bed, so nothing overhangs.
-- **0.8 mm hot end, 0.56 mm layers** (the most it allows), Bambu TPU 95A HF at 230 °C, from the external spool
-  (TPU feeds badly through the AMS). About 1.6 h and 82 g per tile. The high-flow TPU is what makes it fast: the
-  standard TPU 90A profile is limited to 2.8 mm³/s (against 12), and takes about 6.7 h per tile on the same nozzle.
+- **0.6 mm nozzle, 0.42 mm layers** (the most it allows), the same nozzle as the rest of the house, so no hot-end
+  swap. Bambu TPU 95A HF at 230 °C, from the external spool (TPU feeds badly through the AMS). About 1.8 h and
+  85 g per tile. The high-flow TPU is what makes it fast: the standard TPU 90A profile is limited to 2.8 mm³/s
+  (against 12), about four times slower. (Until 2026-12-08 the mat printed on a 0.8 mm hot end at 0.56 mm layers,
+  1.6 h a tile, with 7 % at the finger tips; tiles printed that way fit and work the same.)
 
 The mat adds 2 mm to the floor height. It is sized for the default 430 mm interior; with another cushion size,
 change `iw` in `tools/cushion_mat.scad` too.
