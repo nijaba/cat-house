@@ -241,6 +241,13 @@ Starting settings for Bambu Studio (generic ASA profile on the H2D):
 - 4 walls, 5 top and 5 bottom layers, 15–20 % gyroid infill
 - Nozzle 260 °C, bed 100 °C, door closed, chamber heating on. Keep the cooling fan low (10–30 %) except on
   bridges.
+- **Let every part cool down in the closed printer.** When a plate finishes, keep the door shut and leave the
+  part on the plate until the bed reads below about 40 °C (half an hour to an hour for the big parts). Only then
+  open the door and flex the plate. ASA shrinks as it cools: opened hot, the outside cools faster than the
+  inside, and a long part warps or splits along a layer line. The first on-legs tunnel ramp (306 mm long) came
+  off with a 60 mm layer split at one end (2026-12-07). It glued back with acetone and ASA slurry, but it is
+  far easier not to get one. The longer and thinner the part, the more this matters: corners, roof panels, ridge
+  caps and the tunnel parts.
 - 5 mm outer brim on every part, because ASA warps. **Brim rule:** a part taller than 100 mm whose first
   layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm. The ridge caps
   (272 mm on 8 %) get 30 mm: 10 mm wasn't enough when trim1 was printed (2026-12-05). The on-legs tunnel's three
