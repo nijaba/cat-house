@@ -401,7 +401,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 4 | 6 × 3 mm neodymium disc magnets (8 × 3 mm if wind lifts the flap), **epoxy-coated**, not plain nickel-plated (that rusts outdoors) | Escape-hatch catch, set in epoxy in the pockets |
 | | 2-part epoxy, 5-minute or slower | Magnets (bedded and skinned over); bowtie keys if you glue them |
 | 0.5 m | Closed-cell foam tape, 1/16" (1.5 mm) thick, up to 1/2" wide, no thicker | Escape-hatch gasket, on the frame along both sides and the bottom of the opening |
-| 3 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive | Under the lid (gable rafters and eave plate) and under the fixed slope (gable tops) |
+| 3 m | Closed-cell EPDM foam tape, 10 × 3 mm, self-adhesive, no thicker (the roof, ridge beam and latches are sized for it) | Under the lid (gable rafters and eave plate) and under the fixed slope (gable tops) |
 | 1 cartridge (about 300 mL) | Clear neutral-cure outdoor silicone | Window panes, standing seams, ridge-cap leg on the lid, wall-seam flanges, hatch frame, door surround |
 | (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
 | (2 + 2 + 4) | M4 × 25 + washers + nyloc nut (in place of the z = 245 gable seam bolts); M4 × 20 + 1 washer + plain nut with threadlocker (in the z = 255 holes: there is no room for a longer bolt); M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
