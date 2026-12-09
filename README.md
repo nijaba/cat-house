@@ -623,7 +623,10 @@ change `iw` in `tools/cushion_mat.scad` too.
    Snug them so the EPDM washers just compress; don't crush them. The left slope is the lid: set it in
    place, but don't screw it down.
    *Ridge beam (optional, see [Strength](#strength)):* with the lid off, bolt the two end plates to the beam
-   (4 × M4 × 20). At the front and back gable seams, take out the seam bolt at 245 mm above the floor and hang an
+   (4 × M4 × 20). Each plate goes on the outside of the beam's end, the face that will lie flat on the seam
+   flange: from the ridge outwards the order is seam flange, end plate, beam, and the beam's top flange passes over
+   the plate's top edge towards the fixed eave. Bolted the other way round, the beam sits 11 mm nearer the ridge,
+   about 5.5 mm under the roof, and its tab holes come out 13 mm up the slope from their seats. At the front and back gable seams, take out the seam bolt at 245 mm above the floor and hang an
    end plate on each flange with an M4 × 25 in the 245 hole, and an M4 × 20 in the hole 10 mm above it, at 255 mm
    (one washer under the head, a plain nut with threadlocker: a longer bolt won't go in past the rafter).
    (Corners printed before 2026-12-07 have no 255 hole: leave that bolt out. A drill won't fit between the
