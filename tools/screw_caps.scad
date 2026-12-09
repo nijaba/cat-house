@@ -21,6 +21,7 @@
 // Lid clearance, checked 2026-12-09 in cat_house.scad: cylinders 20.6 x 9.2 (roofing) and 17.9 x 7.8 (m4) on every
 // fixed-slope seat are clear of the lid, ridge caps, seam cap and keepers at every 15 degrees from 0 to 135 (the lid
 // rests at about 118; at 135 they would need to be 5 mm taller to touch). These caps fit inside those cylinders.
+// Roofing sizes measured on the built house 2026-12-09 (head 8 x 3.5, washer 10 x 2 snugged).
 // MEASURE before printing, on a snugged screw of each kind: the head's diameter, the head's height, and the
 // washer's height above the seat. Set them in sizes[] below; print one pair first and check the click.
 // TPU: base in the stiffest you have (64D-68D: it sits under the head for good and its bead must hold the cap),
@@ -32,7 +33,7 @@ part = "section"; // [base, cap, section]
 size = "roofing"; // [roofing, m4]
 
 // [name, head diameter, head height, washer height above the seat (snugged), washer diameter, shank clearance]
-sizes = [["roofing", 8.0, 3.2, 2.4, 12.7, 4.6],
+sizes = [["roofing", 8.0, 3.5, 2.0, 10.0, 4.6],
          ["m4",      7.6, 2.2, 2.0, 10.0, 4.5]];
 function sz(i) = sizes[search([size], sizes)[0]][i];
 hd = sz(1); hh = sz(2); wh = sz(3); wd = sz(4); hole = sz(5);
