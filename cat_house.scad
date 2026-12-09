@@ -15,7 +15,7 @@
 
 /* [What to render] */
 // assembly, exploded, layout, or one printable part
-part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, ridge_beam_spacer, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, roof_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_keeper_mirrored, latch_hook, latch_hook_mirrored, window_retainer, hatch_frame, hatch_flap]
+part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, ridge_beam_spacer, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, roof_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_keeper_mirrored, latch_hook, latch_hook_mirrored, holdopen_rail, holdopen_stay, holdopen_rack, window_retainer, hatch_frame, hatch_flap]
 // Optional mount on one eave (long side) wall, so the door in the front gable stays reachable from the
 // tree or fence. Anything but "none" adds bolt holes to the two corner modules on that side, drops the
 // windows there and shortens the roof overhang on that side.
@@ -91,6 +91,15 @@ latch_track_r = 17.25; // outer wall of the hook's track (pin distance + radius)
 latch_nut_t = 3.2;   // the two plain M4 nuts (DIN 934) that clamp the stud to the wall; the hook rests on the outer one
 latch_pull = 3;      // pull the hook's knob out this far, then turn it towards the ridge to open
 rib_u = 14;          // weather rib on the fixed slope, under the ridge cap, this far up-slope from the hinge axis
+// Hold-open: a stay on the lid's standing seam that flips over into a toothed rack on the fixed slope's seam.
+holdopen = true;      // preview only: draw it in the assembly (stowed on the lid when closed, in the rack when open)
+// The main tooth holds the lid at this angle. It must sit below the angle the lid really rests at on its stop ears
+// (about 118 in the model): the toe then drops into the relief pocket below that tooth, and the lid can fall back only
+// until the tooth catches. Measure your lid's resting angle with the test print before changing it.
+holdopen_angle = 116;
+holdopen_step = 6;    // spare teeth this much lower, for a lid that rests lower than expected
+holdopen_teeth = 3;
+holdopen_rest = 122;  // the relief pocket clears the toe for a lid resting anywhere up to this angle
 
 /* [Ridge beam] */
 // Optional beam inside the house, under the fixed slope's ridge edge. Nothing else carries the ridge at mid-span:
@@ -801,6 +810,143 @@ module latch_stud_world(front = true) latch_frame(front) translate([lp[0], -hy, 
   cylinder(r = 4.5, h = latch_plate[0], $fn = 24);                 // the two nuts
   cylinder(r = 2, h = 28.5, $fn = 16);
   translate([0, 0, latch_plate[0] + 12.5]) cylinder(r = 4.5, h = 6, $fn = 24);   // washer and nyloc, 2 mm above the knob
+}
+
+// ---- lid hold-open (2026-12-09) ----
+// The open lid rests on its stop ears only about 7 degrees past its balance point, so a gust or a bump from the fixed
+// side can blow it shut. A stay pivots on a rail clamped over the lid's seam cap; with the lid up, flip it over
+// and its toe drops into a rack clamped over the fixed slope's seam cap. When the lid tries to close, the stay is in
+// tension and the rack's tooth holds the toe; the stop ears already stop it opening further. To close, lift the stay
+// out (it is unloaded while the lid rests on its ears) and clip it back along the lid.
+// No new holes: the rail and the rack are held by the seam caps' own bolts (M4 x 30 in place of the M4 x 20).
+// The rail and the rack are each two mirror halves, a flat cheek with a rib, which clamp the seam cap between them
+// and print lying on the cheek. Drawn for a lid on the left (ho_frame mirrors it), in the plane of the stay's swing:
+// 2D x is world x, 2D y is world z. u and w: up the slope from that slope's eave, and out of the roof from the panel
+// underside.
+// Fixes the clash checks found in the first sketch: no finger tab (it fouled the rack), the rack's teeth and the
+// relief pocket under the main tooth are cut by the stay itself swept through every way it moves there, and the teeth
+// are 6 degrees apart (at 4 the wall between them was 0.4 mm).
+ho_L = 170;              // stay: pivot to toe centre
+ho_bar = [12, 10];       // stay section: width along y, depth
+ho_off = 5;              // the stay's body is cranked this far off the pivot-toe line; the toe stands 3.5 mm proud of it
+ho_toe = 7;              // toe diameter
+ho_wp = 42;              // pivot, above the lid panel's underside
+ho_wq = 36;              // toe centre in the teeth, above the fixed panel's underside
+ho_cl = 0.4;             // clearance round the stay in the rack's cuts
+ho_t = 3;                // cheek thickness
+ho_capw = seam_t + gap + seam_cap_cl + seam_cap_wall;       // seam cap half-width (6.3)
+ho_capt = roof_t + seam_h + seam_cap_cl + seam_cap_wall;    // seam cap top (w = 28.15)
+ho_ci = ho_capw + 0.2;   // cheeks' inner face (the stay is 12 wide: 0.5 clear each side)
+ho_co = ho_ci + ho_t;    // cheeks' outer face
+ho_mid = 0.3;            // the two halves stop this short of the seam's centre line, so the bolts can clamp the cheeks
+ho_wb = roof_t + 10;     // the seam bolts
+ho_el = eave_of(lid_sx);
+ho_ef = eave_of(hinge_sx);
+ho_up = Lsh_e(ho_el) - 30;      // pivot: over the lid seam's top bolt
+ho_ul = Lsh_e(ho_el)/2;         // the lid seam's middle bolt
+ho_uf = Lsh_e(ho_ef)/2;         // the fixed seam's middle bolt, which holds the rack
+module ho_frame() scale([lid_sx < 0 ? 1 : -1, 1, 1]) children();
+module ho_xz(y0, y1) translate([0, ysplit + y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 - y0) children();   // 2D [x, z], y from the seam
+function ho_ax() = [abs(ax_x()), ax_z()];
+function ho_lid(u, w, a = 0) = let(p = [-(xe(ho_el) - u*cos(pitch) + w*sin(pitch)), ze(ho_el) + u*sin(pitch) + w*cos(pitch)],
+                                   d = p - ho_ax()) ho_ax() + [d[0]*cos(a) + d[1]*sin(a), -d[0]*sin(a) + d[1]*cos(a)];
+function ho_fix(u, w) = [xe(ho_ef) - u*cos(pitch) + w*sin(pitch), ze(ho_ef) + u*sin(pitch) + w*cos(pitch)];
+function ho_P(a) = ho_lid(ho_up, ho_wp, a);
+// where the toe meets the line w = ho_wq on the fixed slope with the lid at a (the down-slope one of the two points)
+function ho_uq(a) = let(P = ho_P(a), Q0 = ho_fix(0, ho_wq), t = ho_fix(1, ho_wq) - Q0, d = Q0 - P, b = t*d, c = d*d - ho_L*ho_L)
+  b*b - c < 0 ? undef : -b - sqrt(b*b - c);
+function ho_Q(a) = ho_fix(ho_uq(a), ho_wq);
+function ho_th(a) = let(P = ho_P(a), Q = ho_Q(a)) atan2(Q[1] - P[1], Q[0] - P[0]);   // the stay's direction, engaged
+function ho_ths(a) = let(P = ho_P(a), S = ho_lid(ho_up - ho_L, ho_wp, a)) atan2(S[1] - P[1], S[0] - P[0]);   // stowed
+ho_angles = [for (i = [0 : holdopen_teeth - 1]) holdopen_angle - i*holdopen_step];
+ho_us = [for (a = ho_angles) ho_uq(a)];
+ho_ub = [min(ho_uf - 14, ho_uq(holdopen_rest) - 6), ho_us[holdopen_teeth - 1] + 9];   // the rack's length (u)
+assert(ho_uq(holdopen_rest) != undef && ho_us[holdopen_teeth - 1] != undef, "hold-open: the stay can't reach the rack");
+assert(ho_uf > ho_ub[0] + 7 && ho_uf < ho_ub[1] - 7, "hold-open: the rack doesn't cover its seam bolt");
+
+// the stay in its own frame: pivot at the origin, toe at [ho_L, 0], body cranked to +y (away from the fixed roof when
+// it is engaged, towards the lid when it is stowed). Three convex pieces, so the rack's cuts can sweep each one.
+module ho_stay_piece(i) {
+  if (i == 0) hull() { circle(r = 5.5, $fn = 32); translate([14, ho_off]) circle(d = ho_bar[1], $fn = 24); }
+  if (i == 1) hull() { translate([14, ho_off]) circle(d = ho_bar[1], $fn = 24); translate([ho_L - 2, ho_off]) circle(d = ho_bar[1], $fn = 24); }
+  if (i == 2) hull() { translate([ho_L - 2, ho_off]) circle(d = ho_bar[1], $fn = 24); translate([ho_L, 0]) circle(d = ho_toe, $fn = 32); }
+}
+module ho_stay2d() difference() { for (i = [0 : 2]) ho_stay_piece(i); circle(d = m4, $fn = 16); }
+module ho_pose(p) translate(p[0]) rotate(p[1]) children();   // p = [pivot, direction]
+// the stay swept through a list of poses, piece by piece (only the toe end and the body can reach the rack)
+module ho_sweep(ps) for (k = [0 : len(ps) - 2], i = [1, 2]) hull() {
+  ho_pose(ps[k]) offset(r = ho_cl) ho_stay_piece(i);
+  ho_pose(ps[k + 1]) offset(r = ho_cl) ho_stay_piece(i);
+}
+// the stay's poses: engaged with the lid at a, and lifted d degrees off the rack about its pivot
+function ho_pe(a, d = 0) = [ho_P(a), ho_th(a) + d];
+ho_lift = [for (d = [0 : 2 : 16]) d];
+
+// 2D profiles, world [x, z] with the lid closed (rail) or on the fixed slope (rack)
+module ho_poly_l(pts) polygon([for (p = pts) ho_lid(p[0], p[1])]);
+module ho_poly_f(pts) polygon([for (p = pts) ho_fix(p[0], p[1])]);
+module ho_circ_l(u, w, d) translate(ho_lid(u, w)) circle(d = d, $fn = 32);
+module ho_circ_f(u, w, d) translate(ho_fix(u, w)) circle(d = d, $fn = 32);
+module ho_plate2d(u0, u1, f) let(pts = [[u0, ho_capt + 0.2], [u1, ho_capt + 0.2], [u1, ho_capt + 2.4], [u0, ho_capt + 2.4]])
+  if (f) ho_poly_f(pts); else ho_poly_l(pts);
+
+// rail half (+y side; the other is its mirror), lid closed
+ho_rl = [ho_ul - 12, ho_up + 12];
+ho_stow_top = ho_wp;     // the stowed stay's top face (its body is cranked towards the lid)
+module ho_rail_cheek2d() difference() {
+  union() {
+    ho_poly_l([[ho_rl[0], ho_wb - 5.5], [ho_rl[1], ho_wb - 5.5], [ho_rl[1], ho_capt + 2.4], [ho_rl[0], ho_capt + 2.4]]);
+    hull() { ho_circ_l(ho_up, ho_wp, 12); ho_poly_l([[ho_up - 12, ho_capt + 1], [ho_up + 12, ho_capt + 1], [ho_up + 12, ho_capt + 2], [ho_up - 12, ho_capt + 2]]); }
+    ho_poly_l([[ho_ul - 8, ho_capt + 1], [ho_ul + 8, ho_capt + 1], [ho_ul + 8, ho_stow_top + 2.2], [ho_ul - 8, ho_stow_top + 2.2]]);   // clip finger
+  }
+  for (u = [ho_ul, ho_up]) ho_circ_l(u, ho_wb, m4 + 0.2);
+  ho_circ_l(ho_up, ho_wp, m4);
+}
+module ho_rail_half() {
+  ho_xz(ho_ci, ho_co) ho_rail_cheek2d();
+  ho_xz(ho_mid, ho_ci) ho_plate2d(ho_rl[0], ho_rl[1], false);
+  // the clip's bead, 0.5 mm over the stowed stay's top edge
+  ho_xz(ho_bar[0]/2 - 0.5, ho_ci) ho_poly_l([[ho_ul - 8, ho_stow_top + 0.6], [ho_ul + 8, ho_stow_top + 0.6], [ho_ul + 8, ho_stow_top + 2.2], [ho_ul - 8, ho_stow_top + 2.2]]);
+}
+
+// rack half (+y side), on the fixed slope
+ho_wtop = ho_wq + 4.5;
+module ho_rack_body2d() difference() {
+  ho_poly_f([[ho_ub[0] + 0.5, ho_capt + 2.3], [ho_ub[1] - 0.5, ho_capt + 2.3], [ho_ub[1] - 0.5, ho_wtop], [ho_ub[0] + 0.5, ho_wtop]]);
+  // each tooth: the stay engaged there, and lifted out of it
+  for (a = ho_angles) ho_sweep([for (d = ho_lift) ho_pe(a, d)]);
+  // the relief pocket: the toe sliding from the main tooth to where it lands with the lid on its ears, and dropping in there
+  ho_sweep([for (a = [holdopen_angle : 0.5 : holdopen_rest]) ho_pe(a)]);
+  for (a = [holdopen_angle + 2 : 2 : holdopen_rest]) ho_sweep([for (d = ho_lift) ho_pe(a, d)]);
+}
+module ho_rack_cheek2d() difference() {
+  ho_poly_f([[ho_ub[0], ho_wb - 5.5], [ho_ub[1], ho_wb - 5.5], [ho_ub[1], ho_wq + 9], [ho_ub[0], ho_wq + 9]]);
+  ho_circ_f(ho_uf, ho_wb, m4 + 0.2);
+}
+module ho_rack_half() {
+  ho_xz(ho_ci, ho_co) ho_rack_cheek2d();
+  ho_xz(ho_mid, ho_ci) { ho_plate2d(ho_ub[0] + 0.5, ho_ub[1] - 0.5, true); ho_rack_body2d(); }   // short of the cheek's ends: no shared edge
+}
+
+module ho_pair() { children(); translate([0, ysplit, 0]) mirror([0, 1, 0]) translate([0, -ysplit, 0]) children(); }
+module ho_stay_at(p) ho_xz(-ho_bar[0]/2, ho_bar[0]/2) ho_pose(p) ho_stay2d();
+// stowed along the lid below the lowest tooth's angle, otherwise in the rack as if the lid had come to rest at a
+function ho_engaged(a) = a >= ho_angles[holdopen_teeth - 1] - 0.01;
+module holdopen_rack_world() ho_frame() ho_pair() ho_rack_half();
+module holdopen_rail_world(a = 0) lid_open(a) ho_frame() ho_pair() ho_rail_half();
+module holdopen_stay_world(a = 0) ho_frame() ho_stay_at(ho_engaged(a) ? ho_pe(a) : [ho_P(a), ho_ths(a)]);
+module holdopen_world(a = 0) { holdopen_rack_world(); holdopen_rail_world(a); holdopen_stay_world(a); }
+
+// lying as printed: the halves on their cheeks' outer faces, the stay on its side
+module ho_halves_print(c, gap_y) {   // c: a point of the profile [x, z] that goes to the plate's origin
+  translate([0, 0, ysplit + ho_co]) rotate([-90, 0, 0]) translate([-c[0], 0, -c[1]]) children();
+  translate([0, gap_y, -(ysplit - ho_co)]) rotate([90, 0, 0]) translate([-c[0], 0, -c[1]])
+    translate([0, ysplit, 0]) mirror([0, 1, 0]) translate([0, -ysplit, 0]) children();
+}
+module holdopen_print(p) {
+  if (p == "holdopen_rail") ho_halves_print(ho_lid(ho_ul, ho_wb), 70) ho_rail_half();
+  if (p == "holdopen_rack") ho_halves_print(ho_fix(ho_uf, ho_wb), 70) ho_rack_half();
+  if (p == "holdopen_stay") translate([10, 10, 0]) linear_extrude(ho_bar[0]) ho_stay2d();
 }
 
 // inner frame that clamps the window pane into its pocket (M3 bolts, nuts in pockets on the room side)
@@ -1797,6 +1943,7 @@ module print_part(p) {
   if (p == "latch_keeper_mirrored") latch_keeper_print(true);
   if (p == "latch_hook") latch_hook_print();
   if (p == "latch_hook_mirrored") latch_hook_print(true);
+  if (p == "holdopen_rail" || p == "holdopen_stay" || p == "holdopen_rack") holdopen_print(p);
   if (p == "window_retainer") window_retainer();
   if (p == "hatch_frame") translate([-hf[0], 0, 0]) rotate([90, 0, 0]) translate([0, -hy, -(hatch_z0 - 12)]) hatch_frame_world();
   if (p == "hatch_flap") translate([-hf[0], 0, 0]) rotate([90, 0, 0]) translate([0, -hyl_f, -(hatch_z0 - 10)]) hatch_flap_world();
@@ -1825,6 +1972,11 @@ module assembly(e = 0) {
   if (hinge_on) color(c_trim) for (f = [true, false]) {
     translate([0, 0, e*200]) lid_open() latch_keeper_world(f);
     translate([0, (f ? -1 : 1)*e*60, 0]) latch_hook_world(f, open_angle > 0 ? latch_open : 0);
+  }
+  if (hinge_on && holdopen) color(c_trim) {
+    translate([lid_sx*e*90, 0, e*250]) holdopen_rail_world(open_angle);    // over the seam caps, which sit at e*220
+    translate([lid_sx*e*90, 0, e*290]) holdopen_stay_world(open_angle);
+    translate([hinge_sx*e*90, 0, e*250]) holdopen_rack_world();
   }
   if (door_tunnel) {
     color(c_trim) translate([0, -e*150, 0]) tunnel_body_world();   // green: the grey goes to the corners

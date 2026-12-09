@@ -59,6 +59,9 @@ on 2026-11-20.
   ASA-CF, which needs a hardened nozzle; about 0.11 kg and 2.4 h.
 - **Print profile 7 — "Ridge beam (optional)":** `release/cat_cottage_H2D_ridge_beam.3mf` (1 plate: the beam
   and its 2 end plates, no supports), about 125 g and 2.2 h. For a roof cats will sit on.
+- **Print profile 8 — "Lid hold-open":** `release/cat_cottage_H2D_holdopen.3mf` (2 plates: the rail, stay and
+  rack; plate 2 is the rack for a mounted house, printed instead of plate 1's). About 50 g. A stay that holds the
+  open lid against wind; it clamps on with the seam caps' own bolts, so it also fits houses already built.
 - **Per-colour files for the on-legs build with the tunnel** (what I printed): `on_legs_walls` (4 plates),
   `on_legs_tunnel_roof` (6), `tunnel_body` (4), `trim1_ridge_caps` (1), `trim2_supported` (2) and
   `trim3_small` (3). A profile is one 3MF, so these can't be one profile; attach them as raw files and point to

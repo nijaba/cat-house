@@ -129,6 +129,9 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `bowtie_key` | 4 | 54 × 35 × 13 | flat, upside down (the wide stopper on the bed) |
 | `latch_keeper`, `latch_keeper_mirrored` | 1 each | 55 × 45 × 14 | wall side down, pin up. The plain one goes on the gable where the lid is on your left as you face it from outside (the front, unless the lid is on the right); the mirrored one on the other gable |
 | `latch_hook`, `latch_hook_mirrored` | 1 each | 32 × 31 × 10.5 | back down (the track in its back is bridged, 12 mm at most); with the keeper of the same name |
+| `holdopen_rail` | 1 | 124 × 92 × 9 | the lid hold-open's pivot rail: two mirror halves in one file, each lying on its cheek, as exported. PETG (ASA if you have it), 4 walls |
+| `holdopen_stay` | 1 | 179 × 16 × 12 | on its side, as exported; PETG or ASA, 4 walls |
+| `holdopen_rack` | 1 | 63 × 97 × 9 | two mirror halves, each on its cheek; PETG or ASA. On a mounted house print `holdopen_rack_mount` (63 × 117 × 9) instead: the fixed slope's shorter eave puts its seam bolt 20 mm further down the rack |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
 | `hatch_flap` | 1 | 157 × 164 × 11.5 | inside face down |
 | `ridge_beam` | (1) | 304 × 304 × 62 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
@@ -321,6 +324,42 @@ them on the front gable (step 10 of the assembly), before printing the mirrored 
   less draws the lid down about 0.5 mm more. Reprint the hook only.
 - Check the pin on the keeper for cracks at its base after a few openings.
 
+### Lid hold-open on a built house
+
+The hold-open (2026-12-09) is a stay on the lid's standing seam that flips over into a toothed rack on the
+fixed slope's seam (see [Opening the roof](#opening-the-roof)). It needs no new holes: the rail and the rack
+clamp over the seam caps with the caps' own bolts, three of them swapped for M4 × 30. Its main tooth holds
+the lid at 116° (`holdopen_angle`), 2° below where the lid rests on its stop ears in the model. That only
+works if your lid really rests above 116°, so check it before relying on it:
+
+- **Measure the resting angle.** Open the lid onto its stop ears and hold a phone's level app or an
+  inclinometer flat against the lid. If the lid leans back over its own side, the resting angle is 30° plus
+  the reading from horizontal (88° reads 118°). If it leans over the fixed slope, it is 150° minus the reading.
+- If it rests at 117.5° or more, print the three parts as they are. If it rests lower, set `holdopen_angle`
+  about 2° below it and rebuild `holdopen_rack` (`./build.sh stl`). The stay and the rail don't change.
+- **Fit the rack and the stay first.** Fit the rack on the fixed seam and the rail on the lid's seam (step 10
+  of the assembly), then flip the stay over with the lid on its ears. Its toe should drop into the pocket just
+  below the main tooth, not on top of the tooth.
+- Push the lid gently back towards closed. The toe should catch in the main tooth after about 2° (about 1 cm
+  at the eave), and the lid should stop there firmly. Pushing harder should not lift the toe out.
+- With the lid back on its ears, lift the stay by its body. It should come out of the rack freely with one
+  hand. Then fold it back along the lid: it should snap into the clip on the rail and stay there when you
+  shake the lid.
+- Close and latch the lid with the stay stowed. Nothing should touch the ridge caps or the seam caps.
+
+**Swapping the seam-cap bolts without breaking the seal.** The silicone bead is between the two upstands,
+under the cap. It stays sealed as long as the cap doesn't move, so change **one bolt at a time** and leave the
+others in:
+
+1. Undo the nut, and push a 4 mm rod or drill bit into the hole from the nut side as you push the old bolt out,
+   so the upstands and the cap stay lined up. Let the rod stick out a little on both sides.
+2. Slide one half of the rail (or the rack) onto each end of the rod, cheeks against the cap, with the top
+   plates meeting over it.
+3. Push the M4 × 30 in from one side, driving the rod out of the other. Add a washer and the nyloc, and
+   tighten until the washers just stop turning. Don't crank it: the cap is only 2 mm thick each side.
+4. Then the next bolt. If a cap ever lifts off its upstands, take it off, clean it, and run a new bead
+   (step 8 of the assembly).
+
 **First test print (2026-11-25, 0.6 mm nozzle):** print quality was good, and three things changed:
 
 | Check | Result | Change |
@@ -376,6 +415,7 @@ so keep the files' support settings as they are. The generic files (`on_legs`, `
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers (one plain, one mirrored), hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 2 with the inner door ring), latch hooks (one plain, one mirrored), window retainers, inner door ring | green | 2 | 0.49 kg | ≈ 8.9 h |
 | 7b | `cat_cottage_H2D_ridge_beam.3mf` (optional): the ridge beam and its 2 end plates, flat, no supports (see [Strength](#strength)) | green | 1 | 0.13 kg | ≈ 2.2 h |
+| 7c | `cat_cottage_H2D_holdopen.3mf`: the lid hold-open's rail, stay and rack (plate 2: the rack for a mounted house, instead of plate 1's). Print it as a test first on a built house (see [Lid hold-open on a built house](#lid-hold-open-on-a-built-house)) | green | 1 | ≈ 50 g (estimated, not sliced) | — |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
 | 9 | `cat_cottage_H2D_cushion_mat.3mf`: the mesh mat under the cushion, in **TPU 95A HF** on the **0.6 mm nozzle**, from the external spool; plate 1 is the tile, plate 2 its mirror image: **print each plate twice** (see below) | TPU | 2 (each × 2) | 85 g each, 0.34 kg in all | ≈ 1.8 h each, 7.2 h in all |
 
@@ -407,7 +447,9 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | Qty | Part | Where |
 |---|---|---|
 | 9 | M4 × 20 button head + 2 washers + nyloc nut | Corner-module seams (2 per side seam, 2 front, 3 back) |
-| 6 | M4 × 20 button head + washers + nyloc nut | Standing seams and their caps (3 per slope) |
+| 3 | M4 × 20 button head + washers + nyloc nut | Standing seams and their caps: the lowest on the lid, the lowest and the highest on the fixed slope |
+| 3 | M4 × 30 button head + washers + nyloc nut | Standing seams and their caps, through the hold-open: the two higher ones on the lid (rail) and the middle one on the fixed slope (rack) |
+| 1 | M4 × 30 button head + 2 washers + nyloc nut | Hold-open stay's pivot, through the rail (an M4 × 25 leaves the nyloc short of a full grip) |
 | 4 | M4 × 16 button head + washers + nyloc nut | Ridge caps to the lid slope |
 | 2 | M4 × 20 button head + washers + nyloc nut | Saddle, ridge caps and lid at the centre joint |
 | 1 | M4 stainless threaded rod, cut to 558–560 mm, + 2 washers (9 mm OD) + 2 acorn nuts | Hinge pin: one rod through both ridge caps and the fixed slope's knuckles |
@@ -425,7 +467,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | (2 m) | Butyl tape, 10–15 mm wide (optional) | Instead of silicone on the wall-seam flanges |
 | (2 + 2 + 4) | M4 × 25 + washers + nyloc nut (in place of the z = 245 gable seam bolts); M4 × 20 + 1 washer + plain nut with threadlocker (in the z = 255 holes: there is no room for a longer bolt); M4 × 20 + washers + nyloc nut (optional) | Ridge beam: end plates to the seam flanges, and beam to end plates |
 | (4) | M4 × 25 stainless button head + M4 bonded sealing washer (steel with an EPDM face, about 10 mm across) + flat washer + nyloc nut (optional) | Ridge beam: down through the fixed slope into the tabs on its top flange |
-| (1) | UV-resistant cord, about 1 m, with a stainless snap hook or small carabiner (optional) | Lid stay: holds the open lid in a breeze (see [Opening the roof](#opening-the-roof)) |
+| (1) | UV-resistant cord, about 1 m, with a stainless snap hook or small carabiner (optional) | Backup to the hold-open: ties the open lid down (see [Opening the roof](#opening-the-roof)) |
 
 ### On legs
 
@@ -625,7 +667,7 @@ change `iw` in `tools/cushion_mat.scad` too.
    and drill through its guides, 4 mm then 4.5 mm (see [TUNNEL.md](TUNNEL.md)).
 8. **Roof.** On each slope, run a continuous bead of neutral-cure silicone down one face of the standing
    seam's upstand, push the front and back panels together, slide the seam cap over the rib from the eave
-   end, and bolt cap and seam together (3 × M4 × 20). Carry the bead on past the seam's top end to the
+   end, and bolt cap and seam together (3 × M4 × 20; the hold-open's three M4 × 30 go in at step 10). Carry the bead on past the seam's top end to the
    panels' ridge edge, so the short plain stretch under the ridge cap is sealed too. Wipe off the excess.
    The right slope is fixed: stick a strip of the EPDM foam tape along the tops of the right-hand gable
    rafters, as on the lid side (step 10), set the slope so its eave overhangs evenly and drive its 10 roofing
@@ -684,6 +726,11 @@ change `iw` in `tools/cushion_mat.scad` too.
    the spring, a washer and the nyloc. Tighten the nyloc until the washer sits about 2 mm above the knob.
    Close the lid and turn each hook down: it rides up over the keeper's pin, draws the lid down about 1.5 mm
    onto the foam, and snaps in over the pin. Lifting the lid can't turn it.
+   *Hold-open:* clamp the rack's two halves over the fixed slope's seam cap with an M4 × 30 in place of its
+   middle seam bolt. Clamp the rail's two halves over the lid's seam cap with M4 × 30s in place of its two
+   higher seam bolts, the pivot ears towards the ridge. Put the stay between the ears, toe towards the eave, on
+   an M4 × 30 with a washer each side and a nyloc, snug but free to swing. Swap the bolts one at a time (see
+   [Lid hold-open on a built house](#lid-hold-open-on-a-built-house)). Press the stay into the clip.
 11. **Mount (optional).**
      - Bolt the house cleat (top) and the standoff (bottom) to the right-hand wall, and the landing ledge to
       the front wall (3 bolts). No legs: print and fit none of them. The brackets use the centre-leg holes, and
@@ -722,9 +769,15 @@ balance point (about 111°), so the lid stays open on its own while you swap the
 from the mount, so a post or tree is not in the way. To close it, lower the lid and turn the hooks back down until they snap in.
 
 The open lid rests only about 7° past its balance point, so a breeze from the fixed side can blow it shut.
-Outdoors, hold it open: clip a cord with a stainless snap hook or small carabiner round a latch keeper's pin or the web it stands on
-and tie it down to the fixed side (a leg on that side when on legs, the post, plate or fence when mounted), or
-prop the lid with a stick.
+**Hold it open with the stay:** with the lid on its ears, pull the stay out of its clip on the lid's seam and
+flip it over towards the fixed slope. Its toe drops into the rack on the fixed slope's seam. If the lid is
+pushed back, the toe catches in the rack's main tooth after about 2° and holds it. To close, hold the lid,
+lift the stay out of the rack, fold it back into its clip, and lower the lid. If the lid ever stops short of
+its ears, the two spare teeth hold it at 110° or 104°.
+
+As a backup (or on a house without the hold-open), clip a cord with a stainless snap hook or small carabiner
+round a latch keeper's pin or the web it stands on, and tie it down to the fixed side (a leg on that side when
+on legs, the post, plate or fence when mounted).
 
 The lid's ridge edge stops 4 mm short of the fixed slope so it clears as it swings; the ridge cap covers
 that gap when closed.
