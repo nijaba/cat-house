@@ -15,7 +15,7 @@
 
 /* [What to render] */
 // assembly, exploded, layout, or one printable part
-part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, ridge_beam_spacer, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, roof_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_button, window_retainer, hatch_frame, hatch_flap]
+part = "assembly"; // [assembly, exploded, layout, corner_fl, corner_fr, corner_bl, corner_br, roof_fl, roof_fr, roof_bl, roof_br, ridge_front, ridge_back, ridge_saddle, ridge_pair, ridge_beam, ridge_beam_end, ridge_beam_spacer, seam_cap, door_surround, door_inner_ring, tunnel_body, tunnel_roof, tunnel_ramp, tunnel_ramp_roof, tunnel_base, door_drill_jig, roof_drill_jig, leg, center_leg, bowtie_key, fence_house_cleat, fence_post_cleat, fence_standoff, tree_plate, support_bracket, landing, latch_keeper, latch_keeper_mirrored, latch_hook, latch_hook_mirrored, window_retainer, hatch_frame, hatch_flap]
 // Optional mount on one eave (long side) wall, so the door in the front gable stays reachable from the
 // tree or fence. Anything but "none" adds bolt holes to the two corner modules on that side, drops the
 // windows there and shortens the roof overhang on that side.
@@ -75,7 +75,7 @@ rake_w = 14;
 
 /* [Opening roof] */
 // One roof slope lifts like a lid: a knuckle hinge on the other slope just below the ridge, and two
-// turn-button latches on the gable ends. The lid is the slope away from the mount.
+// hook latches on the gable ends. The lid is the slope away from the mount.
 roof_hinge = true;
 hinge_r = 5;         // knuckle radius
 hinge_pin = 4.5;     // hole for a 4 mm stainless rod or M4 threaded rod
@@ -83,8 +83,13 @@ hinge_seg = 18;      // knuckle length
 hinge_gap = 0.6;
 hinge_stop = 134;    // stop-ear design angle: the lid comes to rest at about 118 degrees, past its ~111 degree balance point (126 stopped it at ~109; 2026-11-25)
 latch_x = 150;       // keeper position from the centre line (on the lid side)
-latch_pivot_x = 115; // turn-button pivot
-latch_pivot_z = 204.5; // the tongue presses the keeper down 1.5 mm, compressing the foam seal under the lid
+latch_pivot_x = 115; // hook pivot: the M4 hole in the gable wall (the turn button's until 2026-12-09)
+latch_pivot_z = 204.5;
+latch_press = 1.5;   // the hook draws the lid down this far onto its foam (at the pivot): half the 3 mm tape
+latch_pin = [14, 45, 6.5]; // the keeper's pin: distance from the pivot, angle up from outboard, diameter
+latch_track_r = 17.25; // outer wall of the hook's track (pin distance + radius). 0.5 less draws the lid down about 0.5 more
+latch_nut_t = 3.2;   // the two plain M4 nuts (DIN 934) that clamp the stud to the wall; the hook rests on the outer one
+latch_pull = 3;      // pull the hook's knob out this far, then turn it towards the ridge to open
 rib_u = 14;          // weather rib on the fixed slope, under the ridge cap, this far up-slope from the hinge axis
 
 /* [Ridge beam] */
@@ -148,7 +153,7 @@ tun_wi = 150;       // inside width (out from the wall)
 tun_t = 4;          // wall thickness
 tun_floor_t = 6;    // floor thickness (20 kg on one spot past the landing's edge: see STRUCTURAL.md)
 tun_roof_t = 6;     // roof plate under the shingles (a cat jumping onto it)
-tun_end = -90;      // closed end, outer face (x, mount side positive); keeps clear of the roof-latch button
+tun_end = -90;      // closed end, outer face (x, mount side positive); keeps clear of the roof-latch hook
 tun_run = 150;      // mouth (x): 150 keeps it dry up to 22 mph wind from any side (see RAIN.md)
 tun_z0 = 204;       // top of the walls at the house wall, above the door centre line
 tun_ax = 9;         // roof slope down towards the mouth (degrees)
@@ -547,7 +552,7 @@ module module_cuts(sx, sy) {
     translate([hf[0] - 1, hy + 0.01, hatch_z0 - 13]) cube([hf[1] - hf[0] + 2, 12, hz1 + 23 - (hatch_z0 - 13)]);
     for (b = hatch_bolts) translate([b[0], hy - wt - 1, b[1]]) rotate([-90, 0, 0]) cylinder(d = m4, h = wt + 10, $fn = 16);
   }
-  // turn-button pivots on the lid side of both gables
+  // latch-hook pivots on the lid side of both gables
   if (hinge_on && sx == lid_sx) translate([sx*latch_pivot_x, sy*hy, latch_pivot_z]) rotate([90, 0, 0])
     cylinder(d = m4, h = 3*wt + 10, center = true, $fn = 16);
   // landing ledge: flat pads and bolt holes on the front-corner module of the mount side
@@ -707,31 +712,95 @@ function ax_x() = hinge_sx > 0 ? -ax_xl() : ax_xl();
 function ax_z() = let(e = eave_of(hinge_sx)) ze(e) + u_ax()*sin(pitch) + w_ax*cos(pitch);
 module lid_open(a = open_angle) translate([ax_x(), 0, ax_z()]) rotate([0, hinge_sx*a, 0]) translate([-ax_x(), 0, -ax_z()]) children();
 
-// Latch keeper: hangs under the lid's gable overhang, screwed through the lid with two roofing screws.
-// Built for a lid on the left and the front gable; mirrored as needed.
-module latch_keeper_world(front = true) scale([lid_sx < 0 ? 1 : -1, front ? 1 : -1, 1]) difference() {
-  intersection() {
-    translate([0, -hy - 4.5, 0]) rotate([90, 0, 0]) linear_extrude(11.5)
-      polygon([[-latch_x - 12, 193], [-latch_pivot_x - 11, 193], [-latch_pivot_x - 11, 199],
-               [-latch_x + 12, 199], [-latch_x + 12, 300], [-latch_x - 12, 300]]);
-    envelope();
+// ---- roof latch ----
+// A keeper screwed under the lid's gable overhang carries a pin; a hook on an M4 stud in the gable wall catches it.
+// A spring holds the hook in against the outer of the two nuts that clamp the stud, with the pin in a pocket through
+// the hook. Lifting the lid pushes the pin out from the pivot, into the pocket's side, which cannot turn the hook.
+// To open, pull the knob out 3 mm and turn it 75 degrees towards the ridge. To close, turn it back: the pin climbs
+// a ramp into the track on the hook's back, the track's lead-in draws the lid down onto its foam, and the hook
+// springs in over the pin. (Until 2026-12-09 a turn button pressed on a foot of the keeper; lifting the lid
+// turned it open.)
+// Drawn for a lid on the left at the front gable, in the wall's plane: 2D x is world x, 2D y is world z, and d is
+// the distance out from the wall core's face (flat at the pivot; the battens stand 2 mm proud). The _world modules
+// mirror it to the other gable or to a lid on the right, so the back gable takes the mirrored parts.
+lp = [-latch_pivot_x, latch_pivot_z];
+latch_plate = [2*latch_nut_t, 2*latch_nut_t + 6];      // hook plate, d: its back rests on the outer nut
+latch_web = [latch_plate[0] - 4, latch_plate[0] - 0.8]; // keeper web along the wall, over the battens
+latch_pin_top = latch_plate[0] + 4.5;                   // the pin reaches 4.5 mm into the hook's pocket
+latch_chan = 2.5;                                       // depth of the track in the hook's back
+latch_open = 75;                                        // the hook turned open
+latch_psi = [5, 30, 70];   // hook: the track's mouth, the end of its lead-in, the plate's far edge (from outboard, up)
+latch_r = [8, 22];         // hook: hub and plate radius
+function lpol(r, psi) = r*[-cos(psi), sin(psi)];
+// the hinge axis in this frame, the way the lid lifts at the pivot, and the lid angle with the foam pressed latch_press
+function latch_ax() = [abs(ax_x()), ax_z()];
+function latch_m() = let(v = lp - latch_ax()) [v[1], -v[0]]/norm(v);
+function latch_a() = latch_press/latch_m()[1]/norm(lp - latch_ax())*180/PI;
+module latch_lidrot(a) translate([latch_ax()[0], 0, latch_ax()[1]]) rotate([0, a, 0]) translate([-latch_ax()[0], 0, -latch_ax()[1]]) children();
+module latch_ext(d) translate([0, -hy - d[0], 0]) rotate([90, 0, 0]) linear_extrude(d[1] - d[0]) children();
+module latch_frame(front) scale([lid_sx < 0 ? 1 : -1, front ? 1 : -1, 1]) children();
+
+// Keeper: hangs under the lid's gable overhang, screwed through the lid with two roofing screws. Its web and pin are
+// drawn with the lid latched (foam pressed latch_press), then turned back with the lid to the model's resting pose.
+module latch_keeper_world(front = true) latch_frame(front) difference() {
+  union() {
+    intersection() {
+      latch_ext([latch_web[0], 16]) polygon([[-latch_x - 12, 199], [-latch_x + 12, 199], [-latch_x + 12, 300], [-latch_x - 12, 300]]);
+      envelope();
+    }
+    intersection() {
+      latch_lidrot(-latch_a()) {
+        latch_ext(latch_web) difference() {
+          intersection() {
+            translate([-latch_x + 9, latch_pivot_z - 3.5]) square([latch_x - latch_pivot_x - 2, 60]);
+            translate(lp) rotate(atan2(latch_m()[1], latch_m()[0]) - 90) translate([-100, 0]) square([200, 100]);  // lid side of the pivot
+          }
+          translate(lp) circle(r = 6.5, $fn = 40);
+        }
+        latch_ext([latch_web[0], latch_pin_top]) translate(lp + lpol(latch_pin[0], latch_pin[1])) circle(d = latch_pin[2], $fn = 40);
+      }
+      translate([0, 0, -0.6]) envelope();
+    }
   }
   for (p = keeper_screws(true)) screw_xf(p) translate([0, 0, -15]) cylinder(d = pilot, h = 16, $fn = 16);
 }
 
-// Turn button on the gable wall: closed, its tongue lies over the keeper's foot; turned up, the lid is free.
-module latch_button_world(front = true, open = false) scale([lid_sx < 0 ? 1 : -1, front ? 1 : -1, 1])
-  translate([-latch_pivot_x, -hy - 2.2, latch_pivot_z]) rotate([90, 0, 0]) rotate([0, 0, open ? -90 : 0]) latch_button_local();
-
-// local: wall face at z = 0, outward +z, tongue along -x
-module latch_button_local() difference() {
+// Hook, in its own frame: centred on the pivot, back face at z = 0, outward +z, drawn latched. 2D as lp above.
+// rot > 0 turns it towards open (towards the ridge).
+function latch_rin(psi) = let(rm = latch_track_r + 2.8)   // the lead-in rises 2.8 mm over 25 degrees
+  psi >= latch_psi[1] ? latch_track_r : latch_track_r + (rm - latch_track_r)*(latch_psi[1] - psi)/(latch_psi[1] - latch_psi[0]);
+module latch_chan2d(a0, a1) let(rc = latch_track_r - latch_pin[2] - 2.1)
+  polygon(concat([for (a = [a0 : 1 : a1]) lpol(latch_rin(a), a)], [for (a = [a1 : -1 : a0]) lpol(rc, a)]));
+module latch_hook_local() let(t = latch_plate[1] - latch_plate[0], pin = latch_track_r - latch_pin[2]/2, psi = latch_pin[1],
+                              c = latch_chan, p0 = latch_psi[0]) difference() {
   union() {
-    cylinder(r = 9, h = 6, $fn = 40);
-    translate([-21, -4, 0]) cube([21, 8, 6]);
-    translate([-20, -1.5, 5.9]) cube([24, 3, 3.5]);   // finger grip
+    linear_extrude(t) {
+      circle(r = latch_r[0], $fn = 48);
+      polygon(concat([[0, 0]], [for (a = [p0 : 1 : latch_psi[2]]) lpol(latch_r[1], a)]));
+    }
+    cylinder(r = latch_r[0], h = 10.5, $fn = 48);
+    translate([0, 0, 8]) cylinder(r1 = latch_r[0], r2 = 10.5, h = 2.5, $fn = 48);   // knob, to pull it out by
   }
-  translate([0, 0, -1]) cylinder(d = m4, h = 20, $fn = 16);
-  translate([0, 0, 6 - 2]) cylinder(d = 9, h = 10, $fn = 24);   // recess for the washer and nyloc nut
+  translate([0, 0, -1]) cylinder(d = m4, h = 30, $fn = 16);
+  translate([0, 0, c]) cylinder(d = 10.4, h = 30, $fn = 40);                          // cup for the spring
+  translate([0, 0, -1]) linear_extrude(c + 1) latch_chan2d(p0 - 1, psi);             // the track the pin rides in
+  // the pocket, through; room for the pin to drop latch_press + 0.3 further, when the foam is squashed flat
+  translate([0, 0, -1]) linear_extrude(t + 2) {
+    hull() for (k = [0, latch_press + 0.3]) translate(lpol(pin, psi) - k*latch_m()) circle(d = latch_pin[2] + 0.7, $fn = 40);
+    latch_chan2d(psi - 4, psi + 3);
+  }
+  hull() {   // the mouth: a ramp up from a slot through the plate to the track, so turning it closed lifts it over the pin
+    translate([0, 0, -1]) linear_extrude(t + 2) latch_chan2d(p0 - 1, p0 + 0.5);
+    translate([0, 0, -1]) linear_extrude(c + 1) latch_chan2d(p0 - 1, p0 + 9);
+  }
+}
+module latch_hook_world(front = true, rot = 0, pull = 0) latch_frame(front)
+  translate([lp[0], -hy - latch_plate[0] - pull, lp[1]]) rotate([90, 0, 0]) rotate([0, 0, -rot]) latch_hook_local();
+// the stud's end: nyloc and washer, about 28.5 mm out from the wall on an M4 x 35 (for the clash checks)
+module latch_stud_world(front = true) latch_frame(front) translate([lp[0], -hy, lp[1]]) rotate([90, 0, 0]) {
+  cylinder(r = 4.5, h = latch_plate[0], $fn = 24);                 // the two nuts
+  cylinder(r = 2, h = 28.5, $fn = 16);
+  translate([0, 0, latch_plate[0] + 12.5]) cylinder(r = 4.5, h = 6, $fn = 24);   // washer and nyloc, 2 mm above the knob
 }
 
 // inner frame that clamps the window pane into its pocket (M3 bolts, nuts in pockets on the room side)
@@ -810,7 +879,10 @@ module hatch_flap_world() difference() {
 // preview: swing the flap open by a degrees (it only opens outwards)
 module hatch_open(a) translate([0, hax[0], hax[1]]) rotate([a, 0, 0]) translate([0, -hax[0], -hax[1]]) children();
 
-module latch_keeper_print() translate([latch_x + 12, roof_z(latch_x - 12), 0]) rotate([90, 0, 0]) translate([0, hy + 16, 0]) latch_keeper_world(true);
+// latch parts lying as printed: the keeper on its wall side, the hook on its back; the mirrored ones go on the other gable
+module latch_keeper_print(mirrored = false) translate([mirrored ? latch_x - latch_pivot_x + 21 : 0, 0, 0]) mirror([mirrored ? 1 : 0, 0, 0])
+  translate([latch_x + 12, -(latch_pivot_z - 6), -hy - latch_web[0]]) rotate([-90, 0, 0]) latch_keeper_world(true);
+module latch_hook_print(mirrored = false) translate([latch_r[1], 10.5, 0]) mirror([mirrored ? 1 : 0, 0, 0]) latch_hook_local();
 
 module ridge_cap(sy, saddle = false) {
   front = sy < 0;
@@ -1722,7 +1794,9 @@ module print_part(p) {
   if (p == "bowtie_key") bowtie_key_print();
   if (p == "landing") landing_print();
   if (p == "latch_keeper") latch_keeper_print();
-  if (p == "latch_button") latch_button_local();
+  if (p == "latch_keeper_mirrored") latch_keeper_print(true);
+  if (p == "latch_hook") latch_hook_print();
+  if (p == "latch_hook_mirrored") latch_hook_print(true);
   if (p == "window_retainer") window_retainer();
   if (p == "hatch_frame") translate([-hf[0], 0, 0]) rotate([90, 0, 0]) translate([0, -hy, -(hatch_z0 - 12)]) hatch_frame_world();
   if (p == "hatch_flap") translate([-hf[0], 0, 0]) rotate([90, 0, 0]) translate([0, -hyl_f, -(hatch_z0 - 10)]) hatch_flap_world();
@@ -1750,7 +1824,7 @@ module assembly(e = 0) {
   if (hatch) color(c_trim) translate([0, e*100, 0]) { hatch_frame_world(); hatch_open(hatch_open_angle) hatch_flap_world(); }
   if (hinge_on) color(c_trim) for (f = [true, false]) {
     translate([0, 0, e*200]) lid_open() latch_keeper_world(f);
-    translate([0, (f ? -1 : 1)*e*60, 0]) latch_button_world(f, open_angle > 0);
+    translate([0, (f ? -1 : 1)*e*60, 0]) latch_hook_world(f, open_angle > 0 ? latch_open : 0);
   }
   if (door_tunnel) {
     color(c_trim) translate([0, -e*150, 0]) tunnel_body_world();   // green: the grey goes to the corners
@@ -1824,8 +1898,8 @@ module layout() {
   plate(0, 2) color(c_trim) {
     translate([110, 110, 0]) door_inner_ring();
     translate([260, 70, 0]) center_leg();
-    for (i = [0, 1]) translate([228 + i*45, 170, 0]) latch_keeper_print();
-    for (i = [0, 1]) translate([250 + i*40, 280, 0]) latch_button_local();
+    for (i = [0, 1]) translate([228 + i*36, 135 + i*55, 0]) latch_keeper_print(i == 1);
+    for (i = [0, 1]) translate([228 + i*45, 270, 0]) latch_hook_print(i == 1);
   }
   plate(1, 2) color(c_trim) {
     translate([162, 50, 0]) rail_print("fence_house_cleat");

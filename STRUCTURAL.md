@@ -341,10 +341,11 @@ wind speed below as good to about ±30 %.
   each, under 1 MPa in the leg. ✅
 - **The lid.** Its plan area is about 0.26 × 0.545 ≈ 0.14 m², and it weighs about 1 kg with the ridge caps.
   Taking a net uplift coefficient of 0.8 (suction over the roof plus some pressure inside through the door), it
-  lifts with about 50 N at 60 mph and 75 N at 75 mph. The hinge takes part of that; the two turn buttons, about
+  lifts with about 50 N at 60 mph and 75 N at 75 mph. The hinge takes part of that; the two latch hooks, about
   as far from the hinge as the lid's centre, take the rest less the lid's weight: **about 15–20 N per latch at
-  60 mph, about 30 N at 75 mph.** The printed parts carry that, but a button on a single nyloc can turn as the
-  lid buzzes in gusts, and then nothing holds the lid. ⚠️ When a strong storm is forecast, strap the lid down
+  60 mph, about 30 N at 75 mph.** The printed parts carry that. Until 2026-12-09 the latches were turn
+  buttons, which the lid could turn open by lifting; a hook can't be turned that way (its pin pushes straight
+  out from the pivot), but it is still a printed pin and hook on a single stud. ⚠️ When a strong storm is forecast, strap the lid down
   (a ratchet strap round the house over the roof). For a hurricane, the advice stands: bring the house in, or
   take the roof off and store it.
 

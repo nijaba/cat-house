@@ -41,8 +41,8 @@ for a 45 cm bed, set `pitch = 25` and `eave_ov = 35` so the corner modules and r
   (dovetail) keys lock the floor across each seam.
 - **Four roof panels.** Each prints flat, with the shingles on top. The front and back panels on each
   slope bolt together along a standing seam, under a printed seam cap. The fixed slope screws down into the
-  gable walls and into corbels under the eaves. The other slope is a hinged lid held by two turn-button
-  latches.
+  gable walls and into corbels under the eaves. The other slope is a hinged lid held shut by two
+  spring-loaded hook latches.
 - **Ridge cap (two pieces) and a saddle** over the joint between them.
 - **Door surround** (hood, step and keystone) and an **inner ring**, which clamp the wall between them.
 - **Four legs and a centre leg**, with wide 84 mm feet for sand or soil. They hold the floor 60 mm off the
@@ -127,8 +127,8 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `ridge_saddle` | 1 | 55 × 50 × 25 | as exported |
 | `door_inner_ring` | 1 | Ø208 × 4 | flat |
 | `bowtie_key` | 4 | 54 × 35 × 13 | flat, upside down (the wide stopper on the bed) |
-| `latch_keeper` | 2 | 36 × 34 × 12 | flat |
-| `latch_button` | 2 | 30 × 18 × 9 | flat, grip up |
+| `latch_keeper`, `latch_keeper_mirrored` | 1 each | 55 × 45 × 14 | wall side down, pin up. The plain one goes on the gable where the lid is on your left as you face it from outside (the front, unless the lid is on the right); the mirrored one on the other gable |
+| `latch_hook`, `latch_hook_mirrored` | 1 each | 32 × 31 × 10.5 | back down (the track in its back is bridged, 12 mm at most); with the keeper of the same name |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
 | `hatch_flap` | 1 | 157 × 164 × 11.5 | inside face down |
 | `ridge_beam` | (1) | 304 × 304 × 62 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
@@ -299,10 +299,27 @@ orientation, so they show whether the joints fit on your printer and filament:
 | `seam_front`, `seam_back`, `seam_cap_slice` | Push the two upstands together and slide the cap over them. Bolt through all three with an M4 × 20. The upstands should meet flat, and the cap should slide on firmly without rocking. | `gap` (seam clearance, 0.15 per side), `seam_cap_cl` (now 0.15) |
 | `hinge_panel`, `hinge_cap` | Mesh the knuckles and push an M4 rod or a long M4 bolt through. It should swing freely, and the stop ears should land at about 118°. | `hinge_gap` (0.6), `hinge_pin` (4.5 hole), `hinge_stop` (134) |
 | `key_left`, `key_right`, `bowtie_key` | Press the key into both pockets: the two halves should close with no gap and no play. | the pockets' 0.15 offset and the key's size (`bowtie_key`, now drawn size) |
-| `latch_button`, `latch_keeper` | Bolt the button on an M4 with a washer and nyloc nut: it should turn with a little friction and hold its position. | |
+| `latch_hook`, `latch_keeper` | Put two plain nuts on an M4 bolt, then the hook, the spring, a washer and a nyloc. Set the keeper's pin in the hook's pocket: the hook should snap in over it, and come free when you pull the knob out 3 mm and turn it. | `latch_track_r`, `latch_nut_t` |
 
 If something is too tight or too loose, measure the gap with a feeler gauge or calipers, change the value,
 and rebuild the parts that use it with `./build.sh stl`.
+
+### New roof latches on a built house
+
+Until 2026-12-09 the lid was held by turn buttons. Lifting the lid turned them open. The hook latches replace
+them on the same pivot hole and keeper screw holes. Print one `latch_hook` and one `latch_keeper` first and fit
+them on the front gable (step 10 of the assembly), before printing the mirrored pair for the back:
+
+- The hook rests on the outer of the two nuts. It should not rub the keeper's web behind it (about 0.8 mm
+  gap). If it does, add a thin washer between the nuts.
+- Close the lid and turn the hook down. It should ride up over the pin, draw the lid down and snap in with
+  the pin about 4.5 mm deep in its pocket. The foam under the lid's gable should be squeezed to about half.
+- Lift the lid hard at the front eave. The hook must not turn, and the lid should not lift more than about
+  1 mm at the latch.
+- Pull the knob out 3 mm and turn it 75° towards the ridge. The lid should then lift freely.
+- If the hook won't close, or the lid still rattles when latched, change `latch_track_r` (now 17.25): 0.5 mm
+  less draws the lid down about 0.5 mm more. Reprint the hook only.
+- Check the pin on the keeper for cracks at its base after a few openings.
 
 **First test print (2026-11-25, 0.6 mm nozzle):** print quality was good, and three things changed:
 
@@ -356,8 +373,8 @@ so keep the files' support settings as they are. The generic files (`on_legs`, `
 | 3 | `cat_cottage_H2D_on_legs_tunnel_roof.3mf`: 4 roof panels, then both tunnel roofs | white | 6 | 2.01 kg | ≈ 36 h |
 | 4 | `cat_cottage_H2D_tunnel_body.3mf`: the on-legs tunnel's landing box, its ramp (lying on its slab) and its vaulted base (upside down, 5 % infill); plate 4 is the door drill guide, only needed for corners printed before 2026-12-05. Tree (auto) supports on the landing box only | green | 4 | 1.13 kg | ≈ 19.6 h |
 | 5 | `cat_cottage_H2D_trim1_ridge_caps.3mf`: both ridge caps standing on end, with built-in lattices under the knuckles, Bambu's painted tree supports and a 30 mm brim | green | 1 | 0.29 kg | ≈ 6.2 h |
-| 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers, hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
-| 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 2 with the inner door ring), latch buttons, window retainers, inner door ring | green | 2 | 0.49 kg | ≈ 8.9 h |
+| 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers (one plain, one mirrored), hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
+| 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 2 with the inner door ring), latch hooks (one plain, one mirrored), window retainers, inner door ring | green | 2 | 0.49 kg | ≈ 8.9 h |
 | 7b | `cat_cottage_H2D_ridge_beam.3mf` (optional): the ridge beam and its 2 end plates, flat, no supports (see [Strength](#strength)) | green | 1 | 0.13 kg | ≈ 2.2 h |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
 | 9 | `cat_cottage_H2D_cushion_mat.3mf`: the mesh mat under the cushion, in **TPU 95A HF** on the **0.6 mm nozzle**, from the external spool; plate 1 is the tile, plate 2 its mirror image: **print each plate twice** (see below) | TPU | 2 (each × 2) | 85 g each, 0.34 kg in all | ≈ 1.8 h each, 7.2 h in all |
@@ -394,7 +411,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 4 | M4 × 16 button head + washers + nyloc nut | Ridge caps to the lid slope |
 | 2 | M4 × 20 button head + washers + nyloc nut | Saddle, ridge caps and lid at the centre joint |
 | 1 | M4 stainless threaded rod, cut to 558–560 mm, + 2 washers (9 mm OD) + 2 acorn nuts | Hinge pin: one rod through both ridge caps and the fixed slope's knuckles |
-| 2 | M4 × 20 button head + rubber washer + nyloc nut | Turn-button pivots (head inside the house) |
+| 2 | M4 × 35 button head (A2-70) + rubber washer + penny washer (M4 × 20 mm) under the head; 2 plain M4 nuts (DIN 934, 3.2 mm thick); compression spring, about 0.6 mm wire × 8 mm across × 15 mm long; washer + nyloc nut | Latch-hook studs (head inside the house; the nuts clamp the stud to the wall and the hook rests on them) |
 | 10 | Roofing screws | Fixed slope: 3 into each gable top, 2 into the eave corbels per panel |
 | 4 | Roofing screws | Latch keepers to the lid (2 each) |
 | 6 | M4 × 25 button head + washers + nyloc nut | Door surround and inner ring (with the mounted tunnel, 4 of them hold the tunnel instead; the on-legs tunnel has its own four M4 × 30) |
@@ -658,11 +675,15 @@ change `iw` in `tools/cushion_mat.scad` too.
    apart), so storm wind can't push water up under it. Put the saddle over the joint between them, with a dab
    of silicone in that joint, and bolt its left leg (2 × M4 × 20).
 10. **Seal and latches.** Stick the EPDM foam tape along the tops of the left-hand gable rafters and the
-   left eave plate, where the lid rests. Screw each latch keeper under the lid's gable overhang, front and back (2 × #8 × 1"
-   roofing screws each, through the bosses). Bolt a turn button to each gable wall, below and beside its
-   keeper (M4 × 20, head inside the house, nyloc snug enough that the button stays where you turn it).
-   Turned flat, the button's tongue presses the keeper's foot down about 1.5 mm, which compresses the foam
-   and holds the lid down. Use a rubber or EPDM washer under each button and under each pivot bolt head.
+   left eave plate, where the lid rests. Screw each latch keeper under the lid's gable overhang, pin facing
+   out, front and back (2 × #8 × 1" roofing screws each, through the bosses). `latch_keeper` goes on the
+   gable where the lid is on your left as you face it, `latch_keeper_mirrored` on the other.
+   Then the hook stud in the hole below and beside each keeper: an M4 × 35 from inside the house, with a
+   rubber washer and a penny washer under its head. Outside, run a plain nut down tight against the wall and
+   lock a second one against it. Slide on the hook of the same name as the keeper, back to the wall, then
+   the spring, a washer and the nyloc. Tighten the nyloc until the washer sits about 2 mm above the knob.
+   Close the lid and turn each hook down: it rides up over the keeper's pin, draws the lid down about 1.5 mm
+   onto the foam, and snaps in over the pin. Lifting the lid can't turn it.
 11. **Mount (optional).**
      - Bolt the house cleat (top) and the standoff (bottom) to the right-hand wall, and the landing ledge to
       the front wall (3 bolts). No legs: print and fit none of them. The brackets use the centre-leg holes, and
@@ -695,22 +716,22 @@ change `iw` in `tools/cushion_mat.scad` too.
 
 ![Roof open](renders/roof_open.png)
 
-Turn both buttons up and lift the left eave. The whole left slope, with the ridge caps, swings up on the
+Pull each hook's knob out about 3 mm, turn it 75° up towards the ridge, and lift the left eave. The whole left slope, with the ridge caps, swings up on the
 hinge just below the ridge. Stop ears on the knuckles land on the fixed slope at about 118°, past the
 balance point (about 111°), so the lid stays open on its own while you swap the cushion. It opens away
-from the mount, so a post or tree is not in the way. To close it, lower the lid and turn the buttons flat.
+from the mount, so a post or tree is not in the way. To close it, lower the lid and turn the hooks back down until they snap in.
 
 The open lid rests only about 7° past its balance point, so a breeze from the fixed side can blow it shut.
-Outdoors, hold it open: clip a cord with a stainless snap hook or small carabiner round a latch keeper's foot
+Outdoors, hold it open: clip a cord with a stainless snap hook or small carabiner round a latch keeper's pin or the web it stands on
 and tie it down to the fixed side (a leg on that side when on legs, the post, plate or fence when mounted), or
 prop the lid with a stick.
 
 The lid's ridge edge stops 4 mm short of the fixed slope so it clears as it swings; the ridge cap covers
 that gap when closed.
 
-**Lid in a storm.** The two turn buttons hold the lid against ordinary storm gusts (about 20 N on each at
-60 mph, by the estimate in [STRUCTURAL.md](STRUCTURAL.md#10-on-legs-wind-and-anchoring)), but they are plastic
-on a single bolt and can work loose. When a strong storm is forecast, also strap the lid: a 25 mm ratchet strap
+**Lid in a storm.** The two hooks hold the lid against ordinary storm gusts (about 20 N on each at
+60 mph, by the estimate in [STRUCTURAL.md](STRUCTURAL.md#10-on-legs-wind-and-anchoring)). Lifting the lid can't
+turn them, but each is a printed pin and hook on a single stud. When a strong storm is forecast, also strap the lid: a 25 mm ratchet strap
 round the house over the roof, snug, not cranked.
 
 ### Keeping the opening roof watertight
@@ -727,7 +748,7 @@ The lid is sealed the same way as the fixed roof, with no gap that faces the rai
   six ridge-cap bolts under the cap. The fixed slope keeps 10 roofing screws, 3 into each gable top and 2 into
   the eave per panel (the gable screw nearest the ridge was dropped: it sat under the hinge knuckles; a third
   one 70 mm from the ridge line was added on 2026-12-07, clear of the caps and the lid's swing): it carries the hinge and is what holds the roof on. The pilot holes under the
-  lid stay in the walls, hidden, in case you ever want to screw the lid down for a storm. The turn-button pivots sit under the gable overhang, with
+  lid stay in the walls, hidden, in case you ever want to screw the lid down for a storm. The latch-hook studs sit under the gable overhang, with
   rubber washers.
 - **Hinge.** The knuckles sit on top of the fixed slope. Rain runs round them, and nothing under them
   leads indoors.
@@ -764,10 +785,10 @@ the mouth, turns and reaches the door. Rain driven by the wind can't follow the 
 - **Printing.** Both parts print without slicer supports. The doorway in the body's back wall is open to the
   top, so it needs no bridge. The lintel over the mouth has 45° haunches, and its 80 mm flat between them, too
   long to bridge, stands on a built-in breakaway comb: snip its tabs and twist it out.
-- **Roof latch.** The tunnel's closed end stops 25 mm short of the front latch button, and its roof overhangs
-  only 2 mm there, so the button's grip (21–45 mm from the tunnel) can still be turned. With the wall layout
-  (`tun_dir = "away"`) the tunnel runs under the latch: you reach over the tunnel roof and about 7 cm under
-  the lid's overhang to turn it.
+- **Roof latch.** The tunnel's closed end stops about 14 mm short of the front latch hook's knob (6 mm from
+  the hook turned open), and its roof overhangs only 2 mm there, so you can still grip the hook from its outer
+  side. With the wall layout (`tun_dir = "away"`) the tunnel runs under the latch: you reach over the tunnel
+  roof and about 7 cm under the lid's overhang to work it.
 
 ### On legs: the ramp version
 

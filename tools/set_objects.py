@@ -5,10 +5,11 @@ for it, side by side and centred, standing on the bed as exported. Old thumbnail
 
 Usage: python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl[,part.stl...]" ...
   part.stl@X:Y puts that part's bounding-box centre at X, Y on its plate (mm from the bed's front-left corner)
-  instead of in the row, for parts that only fit side by side some other way (check the plate in Bambu Studio).
+  instead of in the row, for parts that only fit side by side some other way (check the plate in Bambu Studio);
+  part.stl@X:Y:A also turns it A degrees (anticlockwise, seen from above) about that centre.
 Then run tools/fix_3mf.py on the file.
 """
-import json, os, re, struct, sys, uuid, zipfile
+import json, math, os, re, struct, sys, uuid, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAP = 12                    # between parts on a plate
@@ -67,13 +68,20 @@ def build(path, plates):
     for pi, (pname, parts) in enumerate(plates):
         ox, oy = (pi % cols) * bed[0] * 1.2, -(pi // cols) * bed[1] * 1.2
         at = [tuple(map(float, s.split('@', 1)[1].split(':'))) if '@' in s else None for s in parts]
+        at = [a + (0.0,) if a and len(a) == 2 else a for a in at]
         meshes = [(s.split('@', 1)[0],) + mesh(read_stl(os.path.join(ROOT, 'stl', s.split('@', 1)[0]))) for s in parts]
         row = [m for m, a in zip(meshes, at) if a is None]
         total = sum(m[3][0] for m in row) + GAP * (len(row) - 1)
         if row and (total > bed[0] - 12 or max(m[3][1] for m in row) > bed[1] - 12):
             raise SystemExit(f'{pname}: the parts need {total:.0f} x {max(m[3][1] for m in row):.0f} mm, more than the bed')
+        def turned(name, centre, a):   # the part's extent from its centre, turned a degrees: [-x, +x, -y, +y]
+            c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+            pts = [(p[0] - centre[0], p[1] - centre[1]) for t in read_stl(os.path.join(ROOT, 'stl', name)) for p in t]
+            xs = [c * x - s * y for x, y in pts]; ys = [s * x + c * y for x, y in pts]
+            return [min(xs), max(xs), min(ys), max(ys)]
         for m, a in zip(meshes, at):
-            if a and not all(6 <= a[i] - m[3][i] / 2 and a[i] + m[3][i] / 2 <= bed[i] - 6 for i in range(2)):
+            e = turned(m[0], m[4], a[2]) if a else None
+            if a and not (6 <= a[0] + e[0] and a[0] + e[1] <= bed[0] - 6 and 6 <= a[1] + e[2] and a[1] + e[3] <= bed[1] - 6):
                 raise SystemExit(f'{pname}: {m[0]} at {a[0]:g}:{a[1]:g} is not 6 mm inside the bed')
         # the H2D's bed is 350 wide but each nozzle reaches only 325 of it: these projects print with the right-hand
         # one (filament_maps 2), which can't reach the left 25 mm, so wide parts are centred in what it reaches
@@ -90,7 +98,9 @@ def build(path, plates):
             else:
                 pos = (x + size[0] / 2, oy + bed[1] / 2, size[2] / 2)
                 x += size[0] + GAP
-            build_items.append((obj_id, part_id, n, pos))
+            r = math.radians(a[2]) if a else 0
+            rot = ' '.join(f'{v:.9g}' for v in (math.cos(r), math.sin(r), 0, -math.sin(r), math.cos(r), 0, 0, 0, 1))
+            build_items.append((obj_id, part_id, n, pos, rot))
             off = ' '.join(f'{v:.6g}' for v in centre)
             ms_objects.append(f'  <object id="{obj_id}">\n    <metadata key="name" value="{stl}"/>\n    <metadata key="extruder" value="1"/>\n'
                               f'    <metadata face_count="{faces}"/>\n    <part id="{part_id}" subtype="normal_part">\n'
@@ -104,17 +114,17 @@ def build(path, plates):
                               f'    </part>\n  </object>\n')
             inst.append(f'    <model_instance>\n      <metadata key="object_id" value="{obj_id}"/>\n      <metadata key="instance_id" value="0"/>\n'
                         f'      <metadata key="identify_id" value="{90 + 11 * n}"/>\n    </model_instance>\n')
-            assemble.append(f'   <assemble_item object_id="{obj_id}" instance_id="0" transform="1 0 0 0 1 0 0 0 1 {pos[0]:.6g} {pos[1]:.6g} {pos[2]:.6g}" offset="0 0 0" />\n')
+            assemble.append(f'   <assemble_item object_id="{obj_id}" instance_id="0" transform="{rot} {pos[0]:.6g} {pos[1]:.6g} {pos[2]:.6g}" offset="0 0 0" />\n')
             print(f'  plate {pi + 1} "{pname}": {stl}  {size[0]:.0f} x {size[1]:.0f} x {size[2]:.0f} mm, {faces} triangles')
         ms_plates.append(f'  <plate>\n    <metadata key="plater_id" value="{pi + 1}"/>\n    <metadata key="plater_name" value="{pname}"/>\n'
                          f'    <metadata key="locked" value="false"/>\n{maps}{"".join(inst)}  </plate>\n')
     top = HEAD + meta + ' <resources>\n' + ''.join(
         f'  <object id="{o}" p:UUID="{k:08x}-61cb-4c03-9d28-80fed5dfa1dc" type="model">\n   <components>\n'
         f'    <component p:path="/3D/Objects/object_{k}.model" objectid="{p}" p:UUID="{k:04x}0000-b206-40ff-9872-83e8017abed1" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>\n'
-        f'   </components>\n  </object>\n' for o, p, k, _ in build_items) + ' </resources>\n' + \
+        f'   </components>\n  </object>\n' for o, p, k, _, _ in build_items) + ' </resources>\n' + \
         f' <build p:UUID="{uuid.uuid4()}">\n' + ''.join(
-        f'  <item objectid="{o}" p:UUID="{o:08x}-b1ec-4553-aec9-835e5b724bb4" transform="1 0 0 0 1 0 0 0 1 {pos[0]:.6g} {pos[1]:.6g} {pos[2]:.6g}" printable="1"/>\n'
-        for o, _, _, pos in build_items) + ' </build>\n</model>\n'
+        f'  <item objectid="{o}" p:UUID="{o:08x}-b1ec-4553-aec9-835e5b724bb4" transform="{rot} {pos[0]:.6g} {pos[1]:.6g} {pos[2]:.6g}" printable="1"/>\n'
+        for o, _, _, pos, rot in build_items) + ' </build>\n</model>\n'
     keep['3D/3dmodel.model'] = top.encode()
     keep['3D/_rels/3dmodel.model.rels'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n'
                                            + ''.join(rels) + '</Relationships>\n').encode()
