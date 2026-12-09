@@ -1,8 +1,10 @@
 // TPU caps over the screw heads on the roof (designed 2026-12-09, not yet printed). Two parts each:
 //  - a base: a thin disc with a low rim and a bead round the rim's top. It goes UNDER THE SCREW HEAD, ON TOP of
 //    the bonded washer's steel: the head clamps it there, so it can't come off.
-//  - a cap: a cup that pushes down over the rim; a lip inside its open end snaps under the bead. It needs a flat
-//    screwdriver in the joint to pry it off, and leaves nothing to grab from outside.
+//  - a cap: a cup that pushes down over the rim; a lip inside snaps under the bead. A short skirt hangs down round
+//    the washer and stops 1 mm above the seat: it shades the washer, and the open gap lets water drain out (a
+//    skirt down onto the seat would hold water on the seal, and can't sit flat on the shingles past the seat).
+//    It needs a flat screwdriver under the skirt to pry it off, and leaves nothing to grab from outside.
 // The heads are rounded (pan and button heads), so a cap can't grip a head on its own: the base gives it the edge.
 // Why above the washer and not under it: the bonded washer's EPDM face is what seals the hole, against the roof's
 // flat seat and round the shank. With the base on top of the washer that seal is untouched: same EPDM, same seat,
@@ -51,9 +53,15 @@ rim_r1 = rim_r0 + rim_w;               // rim outside, below the bead
 bead_z = base_t + rim_h - bead;        // the bead's flat underside, where the cap's lip catches
 cap_r0 = rim_r1 + bead + cap_cl;       // cap bore, clear of the bead
 lip_r = rim_r1 + cap_cl;               // the lip's inside, clear of the rim wall: it overlaps the bead by bead - cap_cl
-cap_r1 = cap_r0 + cap_w;               // cap outside, and the disc's
+cap_r1 = cap_r0 + cap_w;               // the disc's edge
 cap_h = base_t + hh + head_cl + top_t; // from the washer's top up
-echo(str(size, ": cap ", 2*cap_r1, " across, ", cap_h + wh, " tall above the seat"));
+// short skirt round the disc and the washer, stopping skirt_gap above the seat: it shades the washer but leaves an
+// open gap all round, so water that gets in drains and the seal dries out between showers
+skirt_cl = 0.2; skirt_w = 1.0; skirt_gap = 1.0;
+sk_r0 = cap_r1 + skirt_cl;             // skirt inside, clear of the disc
+sk_r1 = sk_r0 + skirt_w;               // cap outside
+sk_z = skirt_gap - wh;                 // skirt's bottom edge (the washer's top is z = 0)
+echo(str(size, ": cap ", 2*sk_r1, " across, ", cap_h + wh, " tall above the seat, skirt ", skirt_gap, " mm clear of it"));
 
 // disc, and a rim with a bead round its top: chamfered above (the cap rides over it), flat below (the catch)
 module base() difference() {
@@ -65,14 +73,14 @@ module base() difference() {
   translate([0, 0, -1]) cylinder(d = hole, h = base_t + 2, $fn = 32);
 }
 
-// the cap, the right way up; its open end sits on the disc. The lip ramps out at 45 degrees at the open end and
+// the cap, the right way up (the washer's top at z = 0); it sits on the disc, and its skirt hangs past it. The lip ramps out at 45 degrees at the open end and
 // has a flat top that sits under the bead.
 module cap() rotate_extrude() polygon([[0, cap_h], [0, cap_h - top_t], [cap_r0, cap_h - top_t],
   [cap_r0, bead_z - 0.05], [lip_r, bead_z - 0.05], [lip_r, base_t + (cap_r0 - lip_r)], [cap_r0, base_t],
-  [cap_r1, base_t], [cap_r1, cap_h - 0.8], [cap_r1 - 0.8, cap_h]]);
+  [sk_r0, base_t], [sk_r0, sk_z], [sk_r1, sk_z], [sk_r1, cap_h - 0.8], [sk_r1 - 0.8, cap_h]]);
 
 if (part == "base") base();
-if (part == "cap") translate([0, 0, cap_h]) rotate([180, 0, 0]) cap();
+if (part == "cap") translate([0, 0, cap_h]) rotate([180, 0, 0]) cap();   // top on the bed
 if (part == "section") difference() {
   union() {
     color("#00A6A0") translate([0, 0, wh]) base();

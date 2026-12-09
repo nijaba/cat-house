@@ -135,8 +135,8 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
 | `ridge_beam_spacer` | (1) | 76 × 16 × 7.8 | only if the fixed slope sits above the beam's tabs: four spacers, flat, set `rb_spacer` to the gap you measure less 0.2 mm |
 | `roof_drill_jig` | (1) | 170 × 66 × 16 | flat top down, pegs up; two jigs, one per fixed panel. Only to drill the third gable screw in on-legs fixed panels printed before 2026-12-07 (for a mounted build, export it with `mount="fence"`) |
-| `screw_cap_roofing_base`, `_cap` | (10 each) | 15.9 × 15.9 × 3.6 / 6.4 | optional, TPU: a cap over each roofing screw on the fixed slope (and the 4 keeper and 8 tunnel-roof screws if you like). The base, stiff TPU (64D–68D), goes under the screw head on top of the bonded washer; the cap, 95A, snaps onto it, top down. From `tools/screw_caps.scad`: measure your screws first (see the file) |
-| `screw_cap_m4_base`, `_cap` | (4 each) | 15.5 × 15.5 × 3.6 / 5.4 | the same, for the ridge beam's 4 bolts |
+| `screw_cap_roofing_base`, `_cap` | (10 each) | base 15.9 × 3.6, cap 18.3 × 7.8 | optional, TPU: a cap over each roofing screw on the fixed slope (and the 4 keeper and 8 tunnel-roof screws if you like). The base, stiff TPU (64D–68D), goes under the screw head on top of the bonded washer; the cap, 95A, snaps onto it, top down; its short skirt shades the washer and stops 1 mm above the seat so water drains out. From `tools/screw_caps.scad`: measure your screws first (see the file) |
+| `screw_cap_m4_base`, `_cap` | (4 each) | base 15.5 × 3.6, cap 17.9 × 6.4 | the same, for the ridge beam's 4 bolts |
 
 ### On legs
 
