@@ -93,12 +93,12 @@ for a 45 cm bed, set `pitch = 25` and `eave_ov = 35` so the corner modules and r
 | Path | What it is |
 |---|---|
 | `cat_house.scad` | The model. Its parameters are grouped and show in OpenSCAD's Customizer. |
-| `build.sh` | Exports the parts of `cat_house.scad` to `stl/` and renders the previews in `renders/`. Run `./build.sh` (about 2 minutes). It doesn't build `stl/test/`, `stl/jig/` or the cushion mat tiles (`stl/cushion_mat_tile.stl` and `stl/cushion_mat_tile_mirrored.stl`): those come from `tools/test_coupons.scad`, `tools/breakaway_test.scad`, `tools/pane_jig.scad` and `tools/cushion_mat.scad`. |
+| `build.sh` | Exports the parts of `cat_house.scad` to `stl/` and renders the previews in `renders/`. Run `./build.sh` (about 2 minutes). It doesn't build `stl/test/`, `stl/jig/` the cushion mat tiles (`stl/cushion_mat_tile.stl` and `stl/cushion_mat_tile_mirrored.stl`) or the screw caps (`stl/screw_cap_*.stl`): those come from `tools/test_coupons.scad`, `tools/breakaway_test.scad`, `tools/pane_jig.scad`, `tools/cushion_mat.scad` and `tools/screw_caps.scad`. |
 | `stl/` | One STL per part with the default settings, already in print orientation. |
 | `renders/` | The preview images, including `plate_layout.png`, which shows how the parts fit on the build plates. |
 | `release/` | Ready-made Bambu Studio project files: per colour for the on-legs build with the tunnel, generic ones per build, and the test prints. All are set up for the 0.6 mm nozzle. |
 | `STRUCTURAL.md`, `RAIN.md` | Strength checks for a 20 kg load and for wind, and the driven-rain check. |
-| `tools/` | The rain test, the test-print coupons, the pane-cutting guides (`pane_jig.scad`, STLs in `stl/jig/`), the cushion mat (`cushion_mat.scad`), the plate names for the project files (`name_plates.py`), and the scripts that build the slicer profiles and fix the project files. |
+| `tools/` | The rain test, the test-print coupons, the pane-cutting guides (`pane_jig.scad`, STLs in `stl/jig/`), the cushion mat (`cushion_mat.scad`), the TPU screw caps (`screw_caps.scad`), the plate names for the project files (`name_plates.py`), and the scripts that build the slicer profiles and fix the project files. |
 
 To export one part from the command line:
 
@@ -135,6 +135,8 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `ridge_beam_end` | (2) | 51 × 63 × 5 | with `ridge_beam`: flat; front and back are the same part turned over |
 | `ridge_beam_spacer` | (1) | 76 × 16 × 7.8 | only if the fixed slope sits above the beam's tabs: four spacers, flat, set `rb_spacer` to the gap you measure less 0.2 mm |
 | `roof_drill_jig` | (1) | 170 × 66 × 16 | flat top down, pegs up; two jigs, one per fixed panel. Only to drill the third gable screw in on-legs fixed panels printed before 2026-12-07 (for a mounted build, export it with `mount="fence"`) |
+| `screw_cap_roofing_base`, `_cap` | (10 each) | 20.6 × 20.6 × 3.6 / 9.2 | optional, TPU: a cap over each roofing screw on the fixed slope (and the 4 keeper and 8 tunnel-roof screws if you like). The base, stiff TPU (64D–68D), goes under the screw's washer; the cap, 95A, snaps onto it. From `tools/screw_caps.scad`: measure your washers first (see the file) |
+| `screw_cap_m4_base`, `_cap` | (4 each) | 17.9 × 17.9 × 3.6 / 7.8 | the same, for the ridge beam's 4 bolts |
 
 ### On legs
 
@@ -637,7 +639,8 @@ change `iw` in `tools/cushion_mat.scad` too.
    on its mark, and the hole comes out in a flat round seat on the shingles (panels printed before 2026-12-07
    have no seats: put a dab of silicone under the washer there). From the roof, push an M4 × 25 down through a
    bonded sealing washer, the panel and the tab, and fit a washer and nyloc nut under the tab. Snug them until
-   the sealing washer just compresses. The bolts clamp both fixed panels to the beam across their joint at
+   the sealing washer just compresses. (Optional TPU caps over these and the roofing screws: back each screw out, put a
+   `screw_cap_*_base` on the seat under its washer, screw it back down, and press the cap on until it clicks.) The bolts clamp both fixed panels to the beam across their joint at
    mid-span. They are 62 mm from the ridge line, past the lid's ridge caps and knuckles at every angle of its
    swing. (Beams printed before 2026-12-07 have short tabs 44 mm out, under the lid's caps: reprint the beam.) If the
    panel stands clear of the tabs (it sits higher on foam thicker than 10 × 3 mm), don't pull it down with the
