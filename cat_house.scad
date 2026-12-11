@@ -626,6 +626,9 @@ module panel_local(v0, v1, front, e, holes = true) {
       translate([6, 0, 0]) cube([Lsh - 8, seam_t, seam_h]);
       cube([1, seam_t, 2]);
     }
+    // the top corner at the ridge end is chamfered (2026-12-10): square, it touched the lid's ridge caps at 117 degrees
+    let(T = roof_t - 0.01 + seam_h, c = seam_chamfer) translate([0, (front ? v1 - seam_t : v0) + seam_t + 1, 0]) rotate([90, 0, 0])
+      linear_extrude(seam_t + 2) polygon([[Lsh - 2 - c, T + 1], [Lsh - 2 - c, T], [Lsh - 2, T - c], [Lsh - 1, T - c], [Lsh - 1, T + 1]]);
     if (holes) for (u = [40, Lsh/2, Lsh - 30]) translate([u, front ? v1 : v0, roof_t + 10])
       rotate([90, 0, 0]) cylinder(d = m4, h = 3*seam_t, center = true);
   }
@@ -635,6 +638,13 @@ module panel_local(v0, v1, front, e, holes = true) {
 // the seam's own bolts. With a silicone bead between the upstands that makes two seals in a row.
 seam_cap_cl = 0.15;   // was 0.4: the test print measured 0.8 mm of play in total (2026-11-25)
 seam_cap_wall = 2;
+// The caps end this far up-slope of their top bolt's centre (2026-12-10; they were 30.15, past the upstands' end).
+// Full length, the fixed slope's cap stopped the lid at 109.5 degrees, before it reached balance: its top end, 28 mm
+// above the panel, met the lid's ridge caps coming over. Ending 20 past the bolt (8 short of the upstands' end) it
+// clears them up to the stop ears at about 117. Both slopes and the mounted size get it: one part fits either side.
+// The bare upstand ends get a silicone fillet (README, assembly), and their top corner a 3 mm chamfer (seam_chamfer).
+seam_cap_end = 20;
+seam_chamfer = 3;
 function seam_cap_zb() = roof_t + shingle_t + 0.6;   // walls stop just above the shingles
 module seam_profile(Lsh) polygon([[0, roof_t], [0, roof_t + 2], [1, roof_t + 2], [6, roof_t + seam_h], [Lsh - 2, roof_t + seam_h], [Lsh - 2, roof_t]]);
 module seam_cap_local(e) {
@@ -644,7 +654,7 @@ module seam_cap_local(e) {
   difference() {
     intersection() {
       ext(hi + seam_cap_wall) offset(r = seam_cap_cl + seam_cap_wall, $fn = 16) seam_profile(Lsh);
-      translate([-50, ysplit - 50, seam_cap_zb()]) cube([Lsh + 100, 100, 100]);
+      translate([-50, ysplit - 50, seam_cap_zb()]) cube([Lsh - 30 + seam_cap_end + 50, 100, 100]);
     }
     ext(hi) offset(delta = seam_cap_cl) seam_profile(Lsh);
     for (u = [40, Lsh/2, Lsh - 30]) translate([u, ysplit, roof_t + 10]) rotate([90, 0, 0]) cylinder(d = m4 + 0.2, h = 40, center = true, $fn = 16);

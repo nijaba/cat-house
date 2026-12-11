@@ -147,7 +147,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 |---|---|---|---|
 | `corner_fr`, `corner_br` | 1 each | 227 × 236 × 320, 227 × 225 × 320 | floor down; windows on both sides |
 | `roof_fr`, `roof_br` | 1 each | 315 × 272 × 26 | shingles up; the fixed slope, with the hinge knuckles |
-| `seam_cap` | 2 | 270 × 13 × 19 | top down, open side up |
+| `seam_cap` | 2 | 260 × 13 × 19 | top down, open side up |
 | `leg` | 4 | Ø84 × 60 | wide foot down (`leg_foot_d = 0` for the original narrow foot), 6 mm brim |
 | `center_leg` | 1 | Ø100 × 60 | plate down; its 84 mm foot widens at 45° |
 | `window_retainer` | 4 | 90 × 110 × 3 | flat, one per window |
@@ -159,7 +159,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 |---|---|---|---|
 | `corner_fr_mount`, `corner_br_mount` | 1 each | 224 × 236 × 320, 224 × 225 × 320 | floor down; pads and bolt holes for the cleat, no windows |
 | `roof_fr_mount`, `roof_br_mount` | 1 each | 275 × 272 × 26 | shingles up; 15 mm eave so the roof clears the post |
-| `seam_cap`, `seam_cap_mount` | 1 each | 270 × 13 × 19, 229 × 13 × 19 | top down, open side up |
+| `seam_cap`, `seam_cap_mount` | 1 each | 260 × 13 × 19, 219 × 13 × 19 | top down, open side up |
 | `window_retainer` | 2 | 90 × 110 × 3 | flat, one per window |
 | `fence_house_cleat`, `fence_standoff` | 1 each | 300 × 68 × 30, 300 × 44 × 30 | as exported |
 | `fence_post_cleat` | 1 | 300 × 58 × 26 | post, fence or wall |
@@ -326,6 +326,33 @@ them on the front gable (step 10 of the assembly), before printing the mirrored 
   less draws the lid down about 0.5 mm more. Reprint the hook only.
 - Check the pin on the keeper for cracks at its base after a few openings.
 
+### Lid stop on a built house
+
+Seam caps printed before 2026-12-10 run right to the top end of the seam's upstands. On the fixed slope the
+cap's top end stands 28 mm above the panel, and the lid's ridge caps hit it as they come over, at about 109.5°.
+That is just short of the balance point (about 111°), so the lid won't stay open on its own. On a level held on
+the open lid it reads about 80° from horizontal (-10 on an iPhone's level). New caps end 20 mm past their top
+bolt, and the upstands have a 3 mm chamfer at the top of their ridge end. A built house needs no reprint:
+
+- **Cut the fixed slope's seam cap.** Take out its three bolts and slide it off (cut any silicone that holds
+  it). Mark it square across 20 mm up-slope of the centre of its top bolt hole, the one nearest the ridge, and
+  saw it off there with a fine-tooth saw. That takes about 10 mm off; the cap then ends 8 mm short of the
+  upstands' end. The lid's seam cap moves with the ridge caps and doesn't need cutting.
+- **Chamfer the upstands.** File the top corner of the two upstands' ridge end off at 45°, 3 mm each way.
+  The square corner just touches the ridge caps at about 117°.
+- **Seal.** Bolt the cap back on. Run a silicone fillet along the joint between the upstands over the bare
+  stretch, from the cap's cut end to 4 mm short of the upstands' end: about 5 mm wide and no more than 1 mm
+  proud, or the ridge caps will drag on it. Seal the cap's cut end, and smear a thin film over the chamfer.
+  With the lid closed, the ridge caps start 8 mm past the upstands' end and 16 mm above them, so this stretch
+  was never under the caps: the silicone is what keeps it dry.
+- **Check.** Let the silicone cure, then open the lid onto its stop ears. The level should read about 87°
+  from horizontal (117° open; -3 on an iPhone's level), and the lid should stay open on its own.
+
+The sweep that would have caught it is now `tools/lid_sweep.sh`: it swings the lid from 0 to 135° and reports
+where its ridge caps, saddle, panels and seam cap touch the fixed slope's seam cap and upstands (`seam`), and
+where the stop ears land (`ears`). `tools/lid_sweep.sh -D seam_cap_end=31 -D seam_chamfer=0` runs it on the
+caps and upstands as first built, which touch from 109.5°.
+
 ### Lid hold-open on a built house
 
 The hold-open (2026-12-09) is a stay on the lid's standing seam that flips over into a toothed rack on the
@@ -394,7 +421,7 @@ line, run `python3 -I tools/fix_3mf.py release/*.3mf`. It records which settings
 built-in profile, which Bambu Studio needs in order to keep them, and keeps slicer supports off (only the
 hinge coupon, the ridge caps and the on-legs landing box get them). After changing a part, `./build.sh stl` and
 then `python3 -I tools/swap_meshes.py release/<file>.3mf` put the new mesh into a project file without moving
-anything on its plates; run `fix_3mf.py` on it afterwards. When the parts on the plates change (a new part, another size), `python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl" ...` rebuilds the plates from `stl/` and keeps the settings. `set_objects.py` also takes `part.stl@X:Y` to place a part's centre at X, Y on its plate. `python3 -I tools/check_3mf.py` checks every object in every release project file against its STL in `stl/` (size, triangle count, volume) and fails on a mismatch. `tools/overhang_check.py` lists a part's unsupported overhangs, and `tools/tunnel_clash.scad` checks the on-legs tunnel's parts for clashes. `tools/breakaway_test.scad` makes the breakaway
+anything on its plates; run `fix_3mf.py` on it afterwards. When the parts on the plates change (a new part, another size), `python3 -I tools/set_objects.py release/<file>.3mf "Plate name=part.stl" ...` rebuilds the plates from `stl/` and keeps the settings. `set_objects.py` also takes `part.stl@X:Y` to place a part's centre at X, Y on its plate. `python3 -I tools/check_3mf.py` checks every object in every release project file against its STL in `stl/` (size, triangle count, volume) and fails on a mismatch. `tools/overhang_check.py` lists a part's unsupported overhangs, and `tools/tunnel_clash.scad` checks the on-legs tunnel's parts for clashes, `tools/lid_sweep.sh` the lid's swing against the fixed slope's seam. `tools/breakaway_test.scad` makes the breakaway
 test piece.
 
 ## Print order: on legs, three colours, with the entrance tunnel
@@ -671,6 +698,9 @@ change `iw` in `tools/cushion_mat.scad` too.
    seam's upstand, push the front and back panels together, slide the seam cap over the rib from the eave
    end, and bolt cap and seam together (3 × M4 × 20; the hold-open's three M4 × 30 go in at step 10). Carry the bead on past the seam's top end to the
    panels' ridge edge, so the short plain stretch under the ridge cap is sealed too. Wipe off the excess.
+   The cap ends 8 mm short of the upstands' top end, so the lid's ridge caps clear it as the lid opens. Over
+   that bare stretch run a silicone fillet along the joint between the upstands, up to 4 mm short of their
+   end, about 5 mm wide and no more than 1 mm proud, and seal the cap's top end.
    The right slope is fixed: stick a strip of the EPDM foam tape along the tops of the right-hand gable
    rafters, as on the lid side (step 10), set the slope so its eave overhangs evenly and drive its 10 roofing
    screws through the bosses into the pilot holes (3 into each gable top, 2 into the eave corbels per panel).
@@ -767,11 +797,11 @@ change `iw` in `tools/cushion_mat.scad` too.
 ![Roof open](renders/roof_open.png)
 
 Turn each hook firmly 75° up towards the ridge, and lift the left eave. The whole left slope, with the ridge caps, swings up on the
-hinge just below the ridge. Stop ears on the knuckles land on the fixed slope at about 118°, past the
+hinge just below the ridge. Stop ears on the knuckles land on the fixed slope at about 117°, past the
 balance point (about 111°), so the lid stays open on its own while you swap the cushion. It opens away
 from the mount, so a post or tree is not in the way. To close it, lower the lid and turn the hooks back down until they snap in.
 
-The open lid rests only about 7° past its balance point, so a breeze from the fixed side can blow it shut.
+The open lid rests only about 6° past its balance point, so a breeze from the fixed side can blow it shut.
 **Hold it open with the stay:** with the lid on its ears, pull the stay out of its clip on the lid's seam and
 flip it over towards the fixed slope. Its toe drops into the rack on the fixed slope's seam. If the lid is
 pushed back, the toe catches in the rack's main tooth after about 2° and holds it. To close, hold the lid,
@@ -806,6 +836,9 @@ The lid is sealed the same way as the fixed roof, with no gap that faces the rai
   one 70 mm from the ridge line was added on 2026-12-07, clear of the caps and the lid's swing): it carries the hinge and is what holds the roof on. The pilot holes under the
   lid stay in the walls, hidden, in case you ever want to screw the lid down for a storm. The latch-hook studs sit under the gable overhang, with
   rubber washers.
+- **Seams.** The seam caps end 8 mm short of the upstands' top end, so the lid's ridge caps clear them as
+  it opens (see [Lid stop on a built house](#lid-stop-on-a-built-house)). A silicone fillet seals the bare
+  stretch and the cap's end; the ridge caps don't reach over it.
 - **Hinge.** The knuckles sit on top of the fixed slope. Rain runs round them, and nothing under them
   leads indoors.
 
