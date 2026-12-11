@@ -861,6 +861,8 @@ pr_e2 = cross(pr_n, pr_e1);
 pr_th = atan2(pr_u1*pr_e2, pr_u1*pr_e1);                   // swing from the wall line to propped (~91)
 pr_neck = [prop_bar/2, 8];   // the neck is the bar's bed half: depth from the top face, length
 pr_head = 5;
+pr_slant = 16;               // the head's inner face leans this far, longer on the notch side: then the socket's lip face
+                             // against it is 47 degrees off flat as printed, not 31, and needs no support
 pr_tng = 8;                  // tongue thickness at the pivot, on the bed half
 pr_tz = -prop_bar/2 + pr_tng/2;
 pr_cl = 0.4;                 // clearance round the head and neck in the socket
@@ -893,14 +895,22 @@ module pr_rod_local() difference() {
     // neck: a notch across the top face; head: the full section, a 5 mm tab standing on the bed
     intersection() { pr_barx(pr_xn - 0.01, pr_neck[1] + 0.02); translate([pr_xn - 1, -10, -prop_bar/2]) cube([pr_neck[1] + 2, 20, pr_neck[0]]); }
     pr_barx(pr_L - pr_head, pr_head);
+    pr_wedge(0);
   }
   cylinder(d = 4.3, h = 40, center = true, $fn = 16);
 }
-// the bar's end, neck and head, grown by c: the socket's cavity sweeps each one separately (one hull would fill the notch)
+// the head's slant: a wedge on its inner face, over the notch half (z > 0), grown by c
+module pr_wedge(c) let(x0 = pr_L - pr_head, h = prop_bar/2) intersection() {
+  pr_barx(x0 - h*tan(pr_slant) - 2*c - 1, h*tan(pr_slant) + 2*c + 1.01, c);
+  rotate([90, 0, 0]) linear_extrude(prop_bar + 2 + 2*c, center = true) offset(delta = c) polygon([[x0 + 0.01, 0], [x0 + 0.01, h + 0.01], [x0 - (h + 0.01)*tan(pr_slant), h + 0.01]]);
+}
+// the bar's end, neck and head (and the head's wedge), grown by c: the socket's cavity sweeps each one separately
+// (one hull would fill the notch)
 module pr_tip(c, k) {
   if (k == 0) pr_barx(pr_xn - 6, 6.1, c);
   if (k == 1) intersection() { pr_barx(pr_xn - 0.1, pr_neck[1] + 0.2, c); translate([pr_xn - 1, -10 - c, -prop_bar/2 - c]) cube([pr_neck[1] + 2, 20 + 2*c, pr_neck[0] + 2*c]); }
   if (k == 2) pr_barx(pr_L - pr_head - c, pr_head + 2*c, c);
+  if (k == 3) pr_wedge(c);
 }
 pr_sw = [for (t = [pr_th - 14 : 1 : pr_th]) t];
 
@@ -917,7 +927,7 @@ module pr_socket_at() difference() {
       translate([pr_uc + s*16.5, pr_ear_v - 7.5, -prop_ear_t]) cube([0.01, 15, prop_ear_t]);
     }
   }
-  for (i = [0 : len(pr_sw) - 2], k = [0 : 2]) hull() for (t = [pr_sw[i], pr_sw[i + 1]]) pr_rod_xf(t) pr_tip(pr_cl, k);
+  for (i = [0 : len(pr_sw) - 2], k = [0 : 3]) hull() for (t = [pr_sw[i], pr_sw[i + 1]]) pr_rod_xf(t) pr_tip(pr_cl, k);
   pr_lid(prop_angle) slope_frame(pr_e) {
     translate([0, -400, 0]) cube([500, 800, 50]);   // not into the lid
     for (u = pr_ear_us) translate([u, pr_ear_v, -prop_ear_t - 1]) cylinder(d = 4.2, h = prop_ear_t + 2, $fn = 20);

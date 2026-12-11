@@ -130,7 +130,7 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `latch_keeper`, `latch_keeper_mirrored` | 1 each | 55 × 45 × 14 | wall side down, pin up. The plain one goes on the gable where the lid is on your left as you face it from outside (the front, unless the lid is on the right); the mirrored one on the other gable |
 | `latch_hook`, `latch_hook_mirrored` | 1 each | 32 × 31 × 10.5 | back down (the track in its back is bridged, 12 mm at most); with the keeper of the same name |
 | `prop_rod` | 1 | 338 × 14 × 14 | the lid's prop rod (see [Opening the roof](#opening-the-roof)): lying flat on the bed's diagonal, the notch near its head facing up; solid (100 % infill) in the release file, or at least 4 walls. Print it and the socket first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) |
-| `prop_socket` | 1 | 77 × 48 × 30 | lid face down, with its two screw ears on the bed; no supports (the slot's roof bridges 4–7 mm) |
+| `prop_socket` | 1 | 77 × 48 × 30 | lid face down, with its two screw ears on the bed; no supports: the lip that catches the rod's head leans at 47°, matching the head's slanted inner face (until 2026-12-11 it was 31° and needed support, so print a new rod with a new socket) |
 | `prop_bracket` | 1 | 35 × 26 × 71 | as exported: it stands tilted about 19° on a bevelled foot, so nothing overhangs; no supports |
 | `prop_clip` | 1 | 32 × 62 × 14 | standing on one end, as exported |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
