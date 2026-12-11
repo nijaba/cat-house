@@ -10,17 +10,16 @@
 // print PAUSES once the pockets are complete, the magnets go in, and the printer closes them over with `roof`.
 // Only a 0.4 mm skin (two layers) lies between each magnet and the table, since a neodymium magnet's pull falls off
 // fast with any gap; TPU all round keeps them dry, so they can't rust.
-// Each boot raises the house by `fl` (3.2 mm). The on-legs tunnel stands on its own feet and its house bolts sit
+// Each boot raises the house by `fl` (3.6 mm). The on-legs tunnel stands on its own feet and its house bolts sit
 // in +/-2 mm upright slots: if it stands on the table too, it needs pads of the same height under its feet.
 // Print: TPU 95A, floor down, no supports, no brim, layer height `lh` with a first layer of `lh`. The sleeve's
 // inside overhangs at 45 degrees, which TPU prints cleanly. (A foaming TPU's thin skin and roof are less reliably
 // watertight; 68D is too stiff to stretch over the rim.)
-// Add a pause in Bambu Studio before the layer the console prints as "pause before" (layer 14, 2.8 mm with 0.2 mm
+// Add a pause in Bambu Studio before the layer the console prints as "pause before" (layer 11, 3.3 mm with 0.3 mm
 // layers); check in the preview that the pockets are still open on the layer below it. At the pause, press a
 // magnet into each pocket, all the same way up, flat on the pocket's floor and below its top; then resume.
-// release/cat_cottage_P1S_magnet_boot.3mf has it set up: P1S 0.6 nozzle, Bambu TPU 95A, 0.3 mm layers (then the
-// skin is one layer, the roof two), 3 walls, and the pause before layer 10 (3.0 mm), the
-// first layer over the pockets (checked in a slice, 2026-12-11). With other layers, move the pause to match.
+// release/cat_cottage_P1S_magnet_boot.3mf has it set up: P1S 0.6 nozzle, Bambu TPU 95A, 0.3 mm layers, 3 walls,
+// and that pause. With other layers, set `lh` and move the pause to match.
 // Print one boot first and check a magnet's fit and that the roof closes cleanly over the magnets.
 // Usage: openscad -o stl/magnet_boot.stl -D 'part="boot"' tools/magnet_boot.scad
 //        part="section" shows it on a foot, cut in half.
@@ -29,10 +28,12 @@ part = "section"; // [boot, section]
 mag_d = 10;         // magnet diameter
 mag_h = 2;          // magnet thickness
 pocket_d = 10.4;    // the magnet drops in
-lh = 0.2;           // layer height (and first layer height) the boot is sliced with
-skin = 2*lh;        // under the magnets, between them and the table
-pocket_h = ceil((mag_h + 0.1)/lh - 1e-6)*lh;   // whole layers, the magnet's top at least 0.1 below the pause
-roof = 3*lh;        // printed over the magnets after the pause
+lh = 0.3;           // layer height (and first layer height) the boot is sliced with
+skin = lh;          // under the magnets, between them and the table: one layer
+pocket_clear = 0.7; // the pocket is this much deeper than the magnet (0.4 in the first print, 2026-12-11: the
+                    // magnets stood slightly proud, so 0.3 more)
+pocket_h = ceil((mag_h + pocket_clear)/lh - 1e-6)*lh;   // whole layers
+roof = 2*lh;        // printed over the magnets after the pause
 n_outer = 8;        // magnets on a ring at r_outer
 r_outer = 30;
 n_inner = 4;        // inner ring, clear of the outer ring and of the leg's nut pocket
