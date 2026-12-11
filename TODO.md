@@ -19,7 +19,7 @@
   is already printed
 - [ ] Proof-test the tunnel (10 kg at the mouth and on the roof, STRUCTURAL.md)
 - [ ] Mounted tunnel still uses four of the door's six holes and its lintel comb; not revisited
-- [x] Hinged roof slope with latches (turn buttons; spring-loaded hooks since 2026-12-09)
+- [x] Hinged roof slope with latches (turn buttons; hooks since 2026-12-09)
 - [x] Hinge pin: a 265 mm rod per ridge cap with nuts at both ends fouled the caps (solid for 15.6 mm at each end).
   Now one M4 rod, 558–560 mm, through both caps, a washer and acorn nut at each roof end (2026-12-06)
 - [ ] Buy and cut the hinge rod; check the 1 mm end float on the house

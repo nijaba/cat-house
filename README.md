@@ -42,7 +42,7 @@ for a 45 cm bed, set `pitch = 25` and `eave_ov = 35` so the corner modules and r
 - **Four roof panels.** Each prints flat, with the shingles on top. The front and back panels on each
   slope bolt together along a standing seam, under a printed seam cap. The fixed slope screws down into the
   gable walls and into corbels under the eaves. The other slope is a hinged lid held shut by two
-  spring-loaded hook latches.
+  hook latches.
 - **Ridge cap (two pieces) and a saddle** over the joint between them.
 - **Door surround** (hood, step and keystone) and an **inner ring**, which clamp the wall between them.
 - **Four legs and a centre leg**, with wide 84 mm feet for sand or soil. They hold the floor 60 mm off the
@@ -302,7 +302,7 @@ orientation, so they show whether the joints fit on your printer and filament:
 | `seam_front`, `seam_back`, `seam_cap_slice` | Push the two upstands together and slide the cap over them. Bolt through all three with an M4 × 20. The upstands should meet flat, and the cap should slide on firmly without rocking. | `gap` (seam clearance, 0.15 per side), `seam_cap_cl` (now 0.15) |
 | `hinge_panel`, `hinge_cap` | Mesh the knuckles and push an M4 rod or a long M4 bolt through. It should swing freely, and the stop ears should land at about 118°. | `hinge_gap` (0.6), `hinge_pin` (4.5 hole), `hinge_stop` (134) |
 | `key_left`, `key_right`, `bowtie_key` | Press the key into both pockets: the two halves should close with no gap and no play. | the pockets' 0.15 offset and the key's size (`bowtie_key`, now drawn size) |
-| `latch_hook`, `latch_keeper` | Put two plain nuts on an M4 bolt, then the hook, the spring, a washer and a nyloc. Set the keeper's pin in the hook's pocket: the hook should snap in over it, and come free when you pull the knob out 3 mm and turn it. | `latch_track_r`, `latch_nut_t` |
+| `latch_hook`, `latch_keeper` | Put an M4 × 25 through a washer, the hook (head in its cup), a second washer and a nyloc. Set the keeper's pin in the hook's pocket: turning the hook down should take it over the pin and hold it, and turning it back up firmly should free it. | `latch_track_r`, `latch_nut_t` |
 
 If something is too tight or too loose, measure the gap with a feeler gauge or calipers, change the value,
 and rebuild the parts that use it with `./build.sh stl`.
@@ -313,13 +313,15 @@ Until 2026-12-09 the lid was held by turn buttons. Lifting the lid turned them o
 them on the same pivot hole and keeper screw holes. Print one `latch_hook` and one `latch_keeper` first and fit
 them on the front gable (step 10 of the assembly), before printing the mirrored pair for the back:
 
-- The hook rests on the outer of the two nuts. It should not rub the keeper's web behind it (about 0.8 mm
-  gap). If it does, add a thin washer between the nuts.
+- Fit it as in step 10: the bolt goes in from outside, its head and a washer in the hook's cup, then a washer
+  and a nyloc between the hook and the wall. The washer behind the hook matters: without it the hook clamps on
+  the pin and can't be opened. It should not rub the keeper's web behind it.
 - Close the lid and turn the hook down. It should ride up over the pin, draw the lid down and snap in with
   the pin about 4.5 mm deep in its pocket. The foam under the lid's gable should be squeezed to about half.
 - Lift the lid hard at the front eave. The hook must not turn, and the lid should not lift more than about
   1 mm at the latch.
-- Pull the knob out 3 mm and turn it 75° towards the ridge. The lid should then lift freely.
+- Turn the hook firmly 75° up towards the ridge. It should come off the pin, and the lid should then lift
+  freely.
 - If the hook won't close, or the lid still rattles when latched, change `latch_track_r` (now 17.25): 0.5 mm
   less draws the lid down about 0.5 mm more. Reprint the hook only.
 - Check the pin on the keeper for cracks at its base after a few openings.
@@ -453,7 +455,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 4 | M4 × 16 button head + washers + nyloc nut | Ridge caps to the lid slope |
 | 2 | M4 × 20 button head + washers + nyloc nut | Saddle, ridge caps and lid at the centre joint |
 | 1 | M4 stainless threaded rod, cut to 558–560 mm, + 2 washers (9 mm OD) + 2 acorn nuts | Hinge pin: one rod through both ridge caps and the fixed slope's knuckles |
-| 2 | M4 × 35 button head (A2-70) + rubber washer + penny washer (M4 × 20 mm) under the head; 2 plain M4 nuts (DIN 934, 3.2 mm thick); compression spring, about 0.6 mm wire × 8 mm across × 15 mm long; washer + nyloc nut | Latch-hook studs (head inside the house; the nuts clamp the stud to the wall and the hook rests on them) |
+| 2 | M4 × 25 button head (A2-70) + 3 washers + 1 bonded EPDM sealing washer + 2 nyloc nuts | Latch-hook pivots (head outside, in the hook's cup; the outer nyloc holds the hook, the inner one clamps the bolt to the wall) |
 | 10 | Roofing screws | Fixed slope: 3 into each gable top, 2 into the eave corbels per panel |
 | 4 | Roofing screws | Latch keepers to the lid (2 each) |
 | 6 | M4 × 25 button head + washers + nyloc nut | Door surround and inner ring (with the mounted tunnel, 4 of them hold the tunnel instead; the on-legs tunnel has its own four M4 × 30) |
@@ -720,12 +722,13 @@ change `iw` in `tools/cushion_mat.scad` too.
    left eave plate, where the lid rests. Screw each latch keeper under the lid's gable overhang, pin facing
    out, front and back (2 × #8 × 1" roofing screws each, through the bosses). `latch_keeper` goes on the
    gable where the lid is on your left as you face it, `latch_keeper_mirrored` on the other.
-   Then the hook stud in the hole below and beside each keeper: an M4 × 35 from inside the house, with a
-   rubber washer and a penny washer under its head. Outside, run a plain nut down tight against the wall and
-   lock a second one against it. Slide on the hook of the same name as the keeper, back to the wall, then
-   the spring, a washer and the nyloc. Tighten the nyloc until the washer sits about 2 mm above the knob.
-   Close the lid and turn each hook down: it rides up over the keeper's pin, draws the lid down about 1.5 mm
-   onto the foam, and snaps in over the pin. Lifting the lid can't turn it.
+   Then the hook in the hole below and beside each keeper, from outside in: an M4 × 25 button head, a
+   washer (they sit in the hook's cup), the hook of the same name as the keeper, back to the wall, a second
+   washer, a nyloc, the EPDM sealing washer, the wall, and inside a washer and a nyloc. Tighten the inner
+   nyloc to clamp the bolt and seal the hole; set the outer one so the hook turns. Don't leave out the washer
+   behind the hook: without it the hook locks on the pin for good.
+   Close the lid and turn each hook down: it rides over the keeper's pin and draws the lid down onto the foam.
+   Lifting the lid can't turn it; turning it firmly up towards the ridge frees it.
    *Hold-open:* clamp the rack's two halves over the fixed slope's seam cap with an M4 × 30 in place of its
    middle seam bolt. Clamp the rail's two halves over the lid's seam cap with M4 × 30s in place of its two
    higher seam bolts, the pivot ears towards the ridge. Put the stay between the ears, toe towards the eave, on
@@ -763,7 +766,7 @@ change `iw` in `tools/cushion_mat.scad` too.
 
 ![Roof open](renders/roof_open.png)
 
-Pull each hook's knob out about 3 mm, turn it 75° up towards the ridge, and lift the left eave. The whole left slope, with the ridge caps, swings up on the
+Turn each hook firmly 75° up towards the ridge, and lift the left eave. The whole left slope, with the ridge caps, swings up on the
 hinge just below the ridge. Stop ears on the knuckles land on the fixed slope at about 118°, past the
 balance point (about 111°), so the lid stays open on its own while you swap the cushion. It opens away
 from the mount, so a post or tree is not in the way. To close it, lower the lid and turn the hooks back down until they snap in.

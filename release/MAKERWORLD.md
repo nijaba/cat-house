@@ -108,7 +108,7 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 > **Filament** (0.6 mm nozzle): 5.7 kg on legs, 6.0 kg on a fence, about 6.7 kg on a tree, so buy 6–8 × 1 kg
 > spools in one colour. On legs with the entrance tunnel, in three colours: 6.7 kg, 9 spools.
 > **Opening roof:** one slope lifts on a ridge hinge and stays open on its own, held shut by two
-> spring-loaded hook latches, so you can swap the cushion without tools. A rib under the ridge cap and foam
+> hook latches, so you can swap the cushion without tools. A rib under the ridge cap and foam
 > under the lid keep it watertight. A glazed peek window shows whether the cat is home.
 > A one-way escape flap in the back wall lets the cat out but stays shut against wind.
 > **Print time:** about 100 h on legs with the 0.6 mm nozzle, about 120 h with the entrance tunnel. A 0.4 mm

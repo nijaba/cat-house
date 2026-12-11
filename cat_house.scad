@@ -88,8 +88,8 @@ latch_pivot_z = 204.5;
 latch_press = 1.5;   // the hook draws the lid down this far onto its foam (at the pivot): half the 3 mm tape
 latch_pin = [14, 45, 6.5]; // the keeper's pin: distance from the pivot, angle up from outboard, diameter
 latch_track_r = 17.25; // outer wall of the hook's track (pin distance + radius). 0.5 less draws the lid down about 0.5 more
-latch_nut_t = 3.2;   // the two plain M4 nuts (DIN 934) that clamp the stud to the wall; the hook rests on the outer one
-latch_pull = 3;      // pull the hook's knob out this far, then turn it towards the ridge to open
+latch_nut_t = 3.2;   // sets the hook's distance from the wall (drawn as two plain M4 nuts; built as washer + nyloc + EPDM washer)
+latch_pull = 3;      // how far the hook can lift off the pin (the first fitting's spring travel; used by the clash checks)
 rib_u = 14;          // weather rib on the fixed slope, under the ridge cap, this far up-slope from the hinge axis
 // Hold-open: a stay on the lid's standing seam that flips over into a toothed rack on the fixed slope's seam.
 holdopen = true;      // preview only: draw it in the assembly (stowed on the lid when closed, in the rack when open)
@@ -723,11 +723,14 @@ module lid_open(a = open_angle) translate([ax_x(), 0, ax_z()]) rotate([0, hinge_
 
 // ---- roof latch ----
 // A keeper screwed under the lid's gable overhang carries a pin; a hook on an M4 stud in the gable wall catches it.
-// A spring holds the hook in against the outer of the two nuts that clamp the stud, with the pin in a pocket through
-// the hook. Lifting the lid pushes the pin out from the pivot, into the pocket's side, which cannot turn the hook.
-// To open, pull the knob out 3 mm and turn it 75 degrees towards the ridge. To close, turn it back: the pin climbs
-// a ramp into the track on the hook's back, the track's lead-in draws the lid down onto its foam, and the hook
-// springs in over the pin. (Until 2026-12-09 a turn button pressed on a foot of the keeper; lifting the lid
+// The pin sits in a pocket through the hook. Lifting the lid pushes the pin out from the pivot, into the pocket's
+// side, which cannot turn the hook. To close, turn it down: the pin climbs a ramp into the track on the hook's back,
+// the track's lead-in draws the lid down onto its foam, and the hook drops over the pin. To open, turn it firmly
+// 75 degrees towards the ridge.
+// As built (2026-12-10, no spring): from outside, an M4 x 25 with its head and a washer in the hook's cup, the hook,
+// a washer, a nyloc (sets the hook's play), an EPDM sealing washer, the wall, then a washer and a nyloc inside.
+// The washer behind the hook is what lets it ride off the pin; without it the hook could not be opened. The
+// geometry below was drawn for the first fitting (two plain nuts and a spring on an M4 x 35) and is unchanged. (Until 2026-12-09 a turn button pressed on a foot of the keeper; lifting the lid
 // turned it open.)
 // Drawn for a lid on the left at the front gable, in the wall's plane: 2D x is world x, 2D y is world z, and d is
 // the distance out from the wall core's face (flat at the pivot; the battens stand 2 mm proud). The _world modules
