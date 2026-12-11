@@ -696,9 +696,17 @@ change `iw` in `tools/cushion_mat.scad` too.
    bottom half open to drain. Hold the surround outside with the hood on top, and the inner ring inside. Bolt
    them through the wall with 6 × M4 × 25. They also lock the front seam. With the optional entrance tunnel,
    fit it instead of the surround (see [Entrance tunnel](#entrance-tunnel-optional)).
+   The surround's bottom pair sits 40° below the horizontal each side, in the on-legs tunnel's two lower holes;
+   the wall's two holes right behind the step (60° below the horizontal) stay empty: fill them with silicone
+   before you fit the surround (the flange's bottom half is left unsealed, to drain).
    The front corners have the six holes since 2026-12-04, and the on-legs tunnel's four since 2026-12-05.
    Corners printed before that: print `door_drill_jig`, push it into the door opening from outside (point up)
    and drill through its guides, 4 mm then 4.5 mm (see [TUNNEL.md](TUNNEL.md)).
+   **Surrounds printed before 2026-12-11** have their bottom pair behind the step, where no bolt fits (the two
+   slots in the step's top). Fit the other four. Then, from inside the house, drill 4.5 mm through the wall's
+   holes 40° below the horizontal (and the inner ring, if it has none there), on into the surround (it is solid
+   there), and bolt those two. Fill the two slots in the step, and from inside the wall holes behind them, with
+   silicone.
 8. **Roof.** On each slope, run a continuous bead of neutral-cure silicone down one face of the standing
    seam's upstand, push the front and back panels together, slide the seam cap over the rib from the eave
    end, and bolt cap and seam together (3 × M4 × 20). Carry the bead on past the seam's top end to the

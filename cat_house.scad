@@ -1228,8 +1228,13 @@ module door_surround(step = true) difference() {
   translate([0, 0, -1]) cylinder(r = door_r, h = 100, $fn = 120);
   // voussoir grooves
   for (a = [7.5 : 15 : 360]) if (sin(a) > -0.55) rotate([0, 0, a]) translate([door_r + 3, -0.6, 4]) cube([R_out - 12 - door_r - 3, 1.2, 10]);
-  for (a = [0 : 60 : 300]) rotate([0, 0, a]) translate([door_r + 14, 0, -1]) cylinder(d = m4, h = 20, $fn = 16);
+  for (a = door_ring_bolts(step)) rotate([0, 0, a]) translate([door_r + 14, 0, -1]) cylinder(d = m4, h = 20, $fn = 16);
 }
+// the surround's six bolts, by angle on the bolt circle. With the step, its bottom pair is the on-legs tunnel's two
+// lower holes (180 + tun_bolt_a, -tun_bolt_a), which every corner has had since 2026-12-05: until 2026-12-11 it
+// was at 240 and 300 degrees, right behind the step, where neither a bolt head nor a nut can sit. The wall's holes
+// there stay (the mounted tunnel uses them) and are plugged when the surround is fitted.
+function door_ring_bolts(step = true) = step ? [0, 60, 120, 180, 180 + tun_bolt_a, -tun_bolt_a] : [0 : 60 : 300];
 
 module door_inner_ring() difference() {
   cylinder(r = door_r + 24, h = 4, $fn = 120);
