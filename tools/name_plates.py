@@ -22,7 +22,7 @@ NAMES = {
     'entrance_tunnel': ['Tunnel body', 'Tunnel roof'],
     'trim1_ridge_caps': ['Ridge caps'],
     'ridge_beam': ['Ridge beam + 2 end plates'],
-    'holdopen': ['Lid hold-open: rail, stay, rack', 'Rack for a mounted house (instead of plate 1\'s)'],
+    'prop_rod': ['Prop rod, socket, bracket + clip'],
     'trim2_supported': ['Hatch frame + latch keepers', 'Hatch flap'],
     'trim3_small': ['Legs, seam caps, saddle + small parts', 'Inner door ring, window retainers + floor keys'],
     'printed_brackets': ['Support bracket 1', 'Support bracket 2'],
