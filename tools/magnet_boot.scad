@@ -19,7 +19,7 @@
 // layers); check in the preview that the pockets are still open on the layer below it. At the pause, press a
 // magnet into each pocket, all the same way up, flat on the pocket's floor and below its top; then resume.
 // release/cat_cottage_P1S_magnet_boot.3mf has it set up: P1S 0.6 nozzle, Bambu TPU 95A, 0.3 mm layers (then the
-// skin is one layer, the roof two), 8 walls so the sleeve is solid, and the pause before layer 10 (3.0 mm), the
+// skin is one layer, the roof two), 3 walls, and the pause before layer 10 (3.0 mm), the
 // first layer over the pockets (checked in a slice, 2026-12-11). With other layers, move the pause to match.
 // Print one boot first and check a magnet's fit and that the roof closes cleanly over the magnets.
 // Usage: openscad -o stl/magnet_boot.stl -D 'part="boot"' tools/magnet_boot.scad

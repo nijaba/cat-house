@@ -129,8 +129,8 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `bowtie_key` | 4 | 54 × 35 × 13 | flat, upside down (the wide stopper on the bed) |
 | `latch_keeper`, `latch_keeper_mirrored` | 1 each | 55 × 45 × 14 | wall side down, pin up. The plain one goes on the gable where the lid is on your left as you face it from outside (the front, unless the lid is on the right); the mirrored one on the other gable |
 | `latch_hook`, `latch_hook_mirrored` | 1 each | 32 × 31 × 10.5 | back down (the track in its back is bridged, 12 mm at most); with the keeper of the same name |
-| `prop_rod` | 1 | 338 × 14 × 14 | the lid's prop rod (see [Opening the roof](#opening-the-roof)): lying flat on the bed's diagonal, the notch near its head facing up; solid (100 % infill) in the release file, or at least 4 walls. Print it and the socket first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) |
-| `prop_socket` | 1 | 77 × 48 × 30 | lid face down, with its two screw ears on the bed; no supports: the lip that catches the rod's head leans at 47°, matching the head's slanted inner face (until 2026-12-11 it was 31° and needed support, so print a new rod with a new socket) |
+| `prop_rod` | 1 | 338 × 14 × 14 | the lid's prop rod (see [Opening the roof](#opening-the-roof)): lying flat on the bed's diagonal, the notch near its head facing down (the neck bridges it, about 6 mm); solid (100 % infill) in the release file, or at least 4 walls. Print it and the socket first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) |
+| `prop_socket` | 1 | 77 × 48 × 30 | lid face down, with its two screw ears on the bed; no supports: the lip that catches the rod's head grows up out of the socket's wall at 47° (sliced in Bambu Studio with supports on: none generated). Until 2026-12-11 the lip hung down from its root, its lowest edge in mid-air, and needed support; the rod's neck moved to its other face to fix it, so print a new rod with a new socket |
 | `prop_bracket` | 1 | 35 × 26 × 71 | as exported: it stands tilted about 19° on a bevelled foot, so nothing overhangs; no supports |
 | `prop_clip` | 1 | 32 × 62 × 14 | standing on one end, as exported |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
@@ -374,7 +374,7 @@ It needs one new hole, through the lid-side wall, and none through the roof.
   its own drill guide: drill 4.3 mm through the wall through its lower hole, square to the wall. Bolt it with the
   M4 × 25, head outside on the EPDM sealing washer and a washer, and inside a washer and the nyloc. Tighten
   until the sealing washer just squashes. Put the rod's tongue between the cheeks, the notch at its head facing
-  up towards the corbel, and the pin through with a washer each side and a nyloc: snug, but free to swing.
+  down, away from the corbel, and the pin through with a washer each side and a nyloc: snug, but free to swing.
 - **Clip.** It goes on the front window's top retainer bolt, the one nearer the middle of the wall. Take that
   bolt out (the other three keep the pane clamped), set the clip's plate against the retainer, and put the
   M3 × 16 back in from outside, with the nut on the clip. Swing the rod down and press it into the clip: it

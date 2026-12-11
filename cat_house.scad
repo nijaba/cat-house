@@ -859,10 +859,13 @@ pr_u1 = (pr_S - pr_P)/pr_L;
 pr_n = cross(pr_e1, pr_u1)/norm(cross(pr_e1, pr_u1));      // pivot axis
 pr_e2 = cross(pr_n, pr_e1);
 pr_th = atan2(pr_u1*pr_e2, pr_u1*pr_e1);                   // swing from the wall line to propped (~91)
-pr_neck = [prop_bar/2, 8];   // the neck is the bar's bed half: depth from the top face, length
+pr_neck = [prop_bar/2, 8];   // the neck is the bar's top half (the notch is on the bed face): depth, length.
+                             // Until 2026-12-11 the neck was the bed half: then the socket's lip hung from its root
+                             // with its lowest edge in mid-air as printed, and needed support. Now the lip grows up
+                             // out of the socket's wall; on the rod, the neck bridges the notch (about 6 mm).
 pr_head = 5;
-pr_slant = 16;               // the head's inner face leans this far, longer on the notch side: then the socket's lip face
-                             // against it is 47 degrees off flat as printed, not 31, and needs no support
+pr_slant = 16;               // the head's inner face leans this far over the notch half, longer next to the neck:
+                             // the socket's lip face against it is then 47 degrees off flat as printed, not 31
 pr_tng = 8;                  // tongue thickness at the pivot, on the bed half
 pr_tz = -prop_bar/2 + pr_tng/2;
 pr_cl = 0.4;                 // clearance round the head and neck in the socket
@@ -892,23 +895,23 @@ module pr_rod_local() difference() {
     hull() { intersection() { pr_barx(13, 0.01); translate([12, -10, -prop_bar/2]) cube([2, 20, pr_tng]); } pr_barx(19, 0.01); }
     intersection() { pr_barx(13, pr_xn - 13); translate([13, -10, -prop_bar/2]) cube([pr_L, 20, pr_tng]); }
     pr_barx(19, pr_xn - 19);
-    // neck: a notch across the top face; head: the full section, a 5 mm tab standing on the bed
-    intersection() { pr_barx(pr_xn - 0.01, pr_neck[1] + 0.02); translate([pr_xn - 1, -10, -prop_bar/2]) cube([pr_neck[1] + 2, 20, pr_neck[0]]); }
+    // neck: the top half, bridging a notch in the bed face; head: the full section, a 5 mm tab standing on the bed
+    intersection() { pr_barx(pr_xn - 0.01, pr_neck[1] + 0.02); translate([pr_xn - 1, -10, 0]) cube([pr_neck[1] + 2, 20, pr_neck[0]]); }
     pr_barx(pr_L - pr_head, pr_head);
     pr_wedge(0);
   }
   cylinder(d = 4.3, h = 40, center = true, $fn = 16);
 }
-// the head's slant: a wedge on its inner face, over the notch half (z > 0), grown by c
+// the head's slant: a wedge on its inner face, over the notch half (z < 0), longest next to the neck, grown by c
 module pr_wedge(c) let(x0 = pr_L - pr_head, h = prop_bar/2) intersection() {
   pr_barx(x0 - h*tan(pr_slant) - 2*c - 1, h*tan(pr_slant) + 2*c + 1.01, c);
-  rotate([90, 0, 0]) linear_extrude(prop_bar + 2 + 2*c, center = true) offset(delta = c) polygon([[x0 + 0.01, 0], [x0 + 0.01, h + 0.01], [x0 - (h + 0.01)*tan(pr_slant), h + 0.01]]);
+  rotate([90, 0, 0]) linear_extrude(prop_bar + 2 + 2*c, center = true) offset(delta = c) polygon([[x0 + 0.01, -h - 0.01], [x0 + 0.01, 0], [x0 - (h + 0.01)*tan(pr_slant), 0]]);
 }
 // the bar's end, neck and head (and the head's wedge), grown by c: the socket's cavity sweeps each one separately
 // (one hull would fill the notch)
 module pr_tip(c, k) {
   if (k == 0) pr_barx(pr_xn - 6, 6.1, c);
-  if (k == 1) intersection() { pr_barx(pr_xn - 0.1, pr_neck[1] + 0.2, c); translate([pr_xn - 1, -10 - c, -prop_bar/2 - c]) cube([pr_neck[1] + 2, 20 + 2*c, pr_neck[0] + 2*c]); }
+  if (k == 1) intersection() { pr_barx(pr_xn - 0.1, pr_neck[1] + 0.2, c); translate([pr_xn - 1, -10 - c, -c]) cube([pr_neck[1] + 2, 20 + 2*c, pr_neck[0] + 2*c]); }
   if (k == 2) pr_barx(pr_L - pr_head - c, pr_head + 2*c, c);
   if (k == 3) pr_wedge(c);
 }
