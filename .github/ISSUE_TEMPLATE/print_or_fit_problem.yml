@@ -1,0 +1,26 @@
+name: Print or fit problem
+description: A part that prints badly, doesn't fit, or an instruction that doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part or step
+      description: The part name (as in stl/ or the README parts table) or the assembly step
+      placeholder: prop_clip, or "Stage 4, step 16"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, and what you expected. Photos help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Printer and settings
+      description: Printer, nozzle, filament, and which project file (release/...3mf) or settings you used
+    validations:
+      required: false

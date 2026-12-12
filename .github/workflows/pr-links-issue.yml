@@ -1,0 +1,21 @@
+# Every pull request must reference an issue (#123, or a full issue link) in its description.
+name: PR links an issue
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+permissions: {}
+jobs:
+  check:
+    name: PR links an issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look for an issue reference in the description
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -Eq '(^|[^&[:alnum:]])#[0-9]+|github\.com/[^/]+/[^/]+/issues/[0-9]+'; then
+            echo "Issue reference found."
+          else
+            echo "::error::Link the issue this pull request addresses in its description (for example: Closes #12)."
+            exit 1
+          fi

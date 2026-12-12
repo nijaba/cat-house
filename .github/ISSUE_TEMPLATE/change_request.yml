@@ -1,0 +1,17 @@
+name: Change or idea
+description: A change to the design, a new part, or a documentation fix
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem it solves, or how you would use it
+    validations:
+      required: true

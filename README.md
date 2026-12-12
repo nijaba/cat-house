@@ -1070,6 +1070,12 @@ edge works too (see [STRUCTURAL.md](STRUCTURAL.md#4b-ridge-at-mid-span)).
   shrinks X to 300 mm). The file checks every part against `bed`.
 - Made with OpenSCAD 2021.01, no libraries.
 
+## Contributing
+
+Open an issue first: a print or fit problem, or a change you'd like (the issue forms ask for what's needed).
+Then send a pull request that links it (`Closes #12`); a check fails a pull request that links no issue. `main`
+is protected: every pull request needs the owner's review before it is merged.
+
 ## Licence
 
 Cat Cottage is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0
