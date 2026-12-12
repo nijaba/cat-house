@@ -29,7 +29,7 @@ on 2026-11-20.
 | Title, description, category, tags | Required, and they must match the files. Profile titles must not say "fast", "best", "perfect", "guaranteed" or "official". | ✅ Drafted in section 3. |
 | Licence | Choose one: Standard Digital File License, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, CC BY-ND, CC BY-NC-ND or CC0. (CC0 additionally needs a photo of your own print.) | ✅ **CC BY-NC-SA 4.0** (decided 2026-11-20). |
 | AI-generated content | MakerWorld asks creators to label models that are "mostly or entirely AI-generated" as AIGC; mislabelled models can lose visibility or be removed. AI-generated images are not allowed as model photos. | ✅ **Tick the AIGC label** (decided 2026-11-20) and keep the one-line note at the end of the description. The OpenSCAD renders are not AI images, but keep them in the gallery after the real photos, not as the cover. |
-| Bill of materials | Optional. A BOM field lists filaments and non-printed parts. | ⏳ Written in `release/BOM.md` (2026-12-12), per build with totals; still to paste into the BOM field. |
+| Bill of materials | Optional. A BOM field lists filaments and non-printed parts. | ✅ Written in `release/BOM.md` and entered in the BOM field (2026-12-12, in review). |
 | Off-platform links | The guidelines forbid using the account to "redirect users off-platform". | ✅ The repo is public: https://github.com/nijaba/cat-house. Keep the page self-contained, with one plain "Source" link at the end of the description. |
 | Customize button (Parametric Model Maker) | Uploading the `.scad` adds a **Customize** button. It runs OpenSCAD with the Customizer parameters on Bambu's servers. | ⏳ Plain OpenSCAD with no libraries. ⚠️ Not verified: rendering takes about 35 s per corner module and longer for a roof panel, so test the button after upload. If the renderer times out, mention it in the description. |
 | Exclusive programme | Needs 100 cumulative prints across your models first. | ➖ Not eligible yet; leaves us free to post elsewhere too. |
@@ -265,7 +265,7 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 - [x] Project files: 19 merged into 7, one per build and tunnel plus the three optional ones, three filaments
       in each ASA file (2026-12-12, `tools/merge_3mf.py`); the tunnel roofs are plates 4–5 of `on_legs_tunnel`
 - [x] Plate thumbnails: drawn with OpenSCAD for every plate of the 7 files, in the current colours (2026-12-12)
-- [x] Write the BOM text per build, with totals per size (`release/BOM.md`, 2026-12-12; still to paste into the MakerWorld BOM field)
+- [x] Write the BOM text per build, with totals per size (`release/BOM.md`, 2026-12-12); entered in the MakerWorld BOM field and submitted for review the same day: Bambu ASA grey 3, white 2, green 2 and TPU 95A HF black 1 as filaments, the rest as 31 "other parts" rows with on-legs counts and the other builds in the notes
 - [x] Magnet boots and screw caps: upload as raw STLs; the retrofit-only jigs (`roof_drill_jig`,
       `door_drill_jig`) are left out
 - [x] README clean-up (retrofits moved out, prop rod as its own assembly step)
