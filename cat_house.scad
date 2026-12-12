@@ -958,12 +958,22 @@ module pr_bracket() difference() {
     translate([-iw/2 + 7, pr_P[1], 100]) multmatrix(pr_bed_m()) translate([-100, -100, 0]) cube([200, 200, 200]);
   }
   pr_pivot_xf() cylinder(d = 4.3, h = 40, center = true, $fn = 16);
+  pr_nut_trap();
   translate([-iw/2 - 10, pr_bolt[0], pr_bolt[1]]) rotate([0, 90, 0]) cylinder(d = 4.3, h = 40, $fn = 16);
 }
+// The pin goes in from the lower cheek (2026-12-12): past the upper cheek the bracket's own foot is only about 6.5 mm
+// away, too close for a bolt head to start in or a spanner to turn a nut. So the M4 nyloc sits in a hex trap,
+// `pr_trap` deep in the upper cheek's outer face, and only the head is turned. A vertex points up as printed, so the
+// pocket's roof is self-supporting.
+pr_trap = 3;
+pr_trap_a = let(u = -pr_down) atan2(u*pr_e2, u*pr_e1);
+module pr_nut_trap() pr_pivot_xf() translate([0, 0, pr_tz + pr_tng/2 + 0.3 + 5 - pr_trap]) rotate([0, 0, pr_trap_a])
+  cylinder(d = 7.3/cos(30), h = pr_trap + 3, $fn = 6);
 // rotation taking the print frame (z up) to the world: its z is -pr_down
 function pr_bed_m() = let(z = -pr_down, x = cross([0, 1, 0], z)) [[x[0], 0, z[0], 0], [x[1], 1, z[1], 0], [x[2], 0, z[2], 0], [0, 0, 0, 1]];
 function pr_bed_mi() = let(m = pr_bed_m()) [[m[0][0], m[1][0], m[2][0], 0], [m[0][1], m[1][1], m[2][1], 0], [m[0][2], m[1][2], m[2][2], 0], [0, 0, 0, 1]];
 
+pr_mouth = 13.2;
 // stow clip on the front window's retainer bolt; it prints standing on one end, the bar's axis vertical
 module pr_clip() intersection() {
   difference() {
@@ -973,11 +983,12 @@ module pr_clip() intersection() {
       hull() { translate([-iw/2 + 3, pr_clip[0] - 9, pr_P[2] - 12]) cube([4, 18, 10]);
                pr_rod_xf(prop_stow) translate([pr_cx - 9, -prop_bar/2 - 3.5, -5]) cube([18, 1, 10]); }
     }
-    pr_rod_xf(prop_stow) pr_barx(pr_cx - 12, 24, 0.2);
-    // snap mouth: 12 wide for the 14 mm bar (1 mm per lip), on the side the bar swings in from; its chamfers lead it in
-    pr_rod_xf(prop_stow) translate([pr_cx, prop_bar/2 + 0.2 + 3, 0]) cube([24, 6, 12], center = true);
-    pr_rod_xf(prop_stow) hull() { translate([pr_cx, prop_bar/2 + 1.8, 0]) cube([24, 0.01, 12], center = true);
-                                  translate([pr_cx, prop_bar/2 + 3.8, 0]) cube([24, 0.01, 17], center = true); }
+    pr_rod_xf(prop_stow) pr_barx(pr_cx - 12, 24, 0.4);
+    // snap mouth on the side the bar swings in from; its chamfers lead it in. It was 12 wide for the 14 mm bar (1 mm
+    // per lip), too stiff to push in or pull out (2026-12-12): now `pr_mouth`, about 0.4 mm per lip
+    pr_rod_xf(prop_stow) translate([pr_cx, prop_bar/2 + 0.2 + 3, 0]) cube([24, 6, pr_mouth], center = true);
+    pr_rod_xf(prop_stow) hull() { translate([pr_cx, prop_bar/2 + 1.8, 0]) cube([24, 0.01, pr_mouth], center = true);
+                                  translate([pr_cx, prop_bar/2 + 3.8, 0]) cube([24, 0.01, pr_mouth + 5], center = true); }
     translate([-iw/2 - 1, pr_clip[0], pr_clip[1]]) rotate([0, 90, 0]) cylinder(d = 3.4, h = 20, $fn = 12);
   }
   translate([-iw/2, pr_clip[0] - 7, 0]) cube([60, 14, 300]);   // square ends, 14 long
@@ -991,8 +1002,10 @@ module prop_screws_world(a = 0, extra = 0) pr_xf() pr_lid(a) pr_screws(extra);
 module prop_bracket_world() pr_xf() pr_bracket();
 module prop_clip_world() pr_xf() pr_clip();
 module prop_hardware_world() pr_xf() {
-  pr_pivot_xf() { translate([0, 0, pr_tz - 12.5]) cylinder(d = 4, h = 25, $fn = 16);
-    translate([0, 0, pr_tz + pr_tng/2 + 5.3]) cylinder(d = 7.5, h = 3, $fn = 20); translate([0, 0, pr_tz - pr_tng/2 - 5.3 - 4.8]) cylinder(d = 8, h = 4.8, $fn = 6); }
+  // the pivot pin: head (and a washer) on the lower cheek, the nyloc in the upper cheek's trap
+  pr_pivot_xf() let(z0 = pr_tz - pr_tng/2 - 5.3 - 0.8) { translate([0, 0, z0]) cylinder(d = 4, h = 25, $fn = 16);
+    translate([0, 0, z0 - 3]) cylinder(d = 7.5, h = 3, $fn = 20); translate([0, 0, z0]) cylinder(d = 9, h = 0.8, $fn = 20);
+    translate([0, 0, pr_tz + pr_tng/2 + 5.3 - pr_trap]) rotate([0, 0, pr_trap_a]) cylinder(d = 7/cos(30), h = 4.8, $fn = 6); }
   translate([-hx - 3, pr_bolt[0], pr_bolt[1]]) rotate([0, 90, 0]) { cylinder(d = 7.5, h = 3, $fn = 20); cylinder(d = 4, h = 25, $fn = 16); }
 }
 module prop_world(a = 0) { pr_checks(); prop_rod_world(a); prop_socket_world(a); prop_bracket_world(); prop_clip_world(); }
@@ -1001,8 +1014,9 @@ module prop_world(a = 0) { pr_checks(); prop_rod_world(a); prop_socket_world(a);
 module prop_print(p) mirror([lid_sx < 0 ? 0 : 1, 0, 0]) {
   pr_checks();
   if (p == "prop_rod") translate([prop_bar/2 + 1, prop_bar/2 + 1, prop_bar/2]) pr_rod_local();
-  // the socket on its lid face
-  if (p == "prop_socket") translate([-pr_uc + 45, -pr_ys + 30, 0]) mirror([0, 0, 1])
+  // the socket on its lid face, turned over (until 2026-12-12 this was a mirror, so the printed socket was the
+  // mirror image: its slot opened towards the back gable, away from the side the rod swings in from)
+  if (p == "prop_socket") translate([-pr_uc + 45, pr_ys + 30, 0]) rotate([180, 0, 0])
     rotate([0, pitch, 0]) translate([xe(pr_e), 0, -ze(pr_e)]) pr_lid(-prop_angle) pr_socket_at();
   if (p == "prop_bracket") translate([30, 20, 0]) multmatrix(pr_bed_mi()) translate(-[-iw/2 + 7, pr_P[1], 100]) pr_bracket();
   if (p == "prop_clip") translate([30, 20, 0]) rotate([-90, 0, 0]) translate([iw/2, -(pr_clip[0] - 7), -pr_clip[1]]) pr_clip();
@@ -2157,6 +2171,31 @@ module tunnel_plates() {
 // gable, seen from the front (propped when open_angle is prop_angle, otherwise stowed)
 module prop_view() intersection() { assembly(); if (open_angle > 0) translate([-600, pr_P[1] - 30, -200]) cube([1200, 600, 1200]);
                                                else pr_xf() translate([-600, -600, -200]) cube([560, 1200, 1200]); }
+// preview only: where the prop rod's bracket and clip go on the lid-side wall, seen from inside the house (no lid,
+// no cushion); the bracket, the clip and their bolts in orange, the rod stowed in green
+module prop_fit_view() pr_xf() {
+  color(c_wall) render() intersection() {
+    translate([-iw/2 - 30, -idp/2 - 30, 60]) cube([120, idp + 60, 300]);
+    pr_xf() union() { shell(); rafters(); wall_plates(); for (sx = [-1, 1], sy = [-1, 1]) seam_parts(sx, sy); }
+  }
+  pr_xf() color("#5B6F78") render() peek_window_world();
+  pr_xf() color("#E0A030") { render() prop_bracket_world(); render() prop_clip_world(); render() prop_hardware_world(); }
+  pr_xf() color(c_trim) render() prop_rod_world(0);
+}
+
+// preview only: the propped lid with the rod's head in its socket (roof panels in white, socket and screws in orange,
+// rod in green), cropped round the socket
+module prop_socket_view() {
+  intersection() {
+    pr_xf() translate(pr_S) cube([260, 260, 260], center = true);
+    union() {
+      color(c_roof) render() lid_open(prop_angle) for (sy = [-1, 1]) roof_panel(lid_sx, sy, holes = true);
+      color("#E0A030") { render() prop_socket_world(prop_angle); render() prop_screws_world(prop_angle); }
+      color(c_trim) render() prop_rod_world(prop_angle);
+    }
+  }
+}
+
 // preview only: the drill guide in the door of the two front corners, seen from outside
 module drill_view() {
   for (sx = [-1, 1]) color(c_wall) corner(sx, -1);
@@ -2169,6 +2208,8 @@ else if (part == "tunnel_exploded") tunnel_exploded();
 else if (part == "tunnel_plates") tunnel_plates();
 else if (part == "drill_view") drill_view();
 else if (part == "prop_view") prop_view();
+else if (part == "prop_fit_view") prop_fit_view();
+else if (part == "prop_socket_view") prop_socket_view();
 else if (part == "exploded") assembly(1);
 else if (part == "layout") layout();
 else if (part == "none") { }   // for files that include this one and draw something of their own

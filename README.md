@@ -130,9 +130,9 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `latch_keeper`, `latch_keeper_mirrored` | 1 each | 55 × 45 × 14 | wall side down, pin up. The plain one goes on the gable where the lid is on your left as you face it from outside (the front, unless the lid is on the right); the mirrored one on the other gable |
 | `latch_hook`, `latch_hook_mirrored` | 1 each | 32 × 31 × 10.5 | back down (the track in its back is bridged, 12 mm at most); with the keeper of the same name |
 | `prop_rod` | 1 | 338 × 14 × 14 | the lid's prop rod (see [Opening the roof](#opening-the-roof)): lying flat on the bed's diagonal, the notch near its head facing down (the neck bridges it, about 6 mm); solid (100 % infill) in the release file, or at least 4 walls. Print it and the socket first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) |
-| `prop_socket` | 1 | 77 × 48 × 30 | lid face down, with its two screw ears on the bed; no supports: the lip that catches the rod's head grows up out of the socket's wall at 47° (sliced in Bambu Studio with supports on: none generated). Until 2026-12-11 the lip hung down from its root, its lowest edge in mid-air, and needed support; the rod's neck moved to its other face to fix it, so print a new rod with a new socket |
+| `prop_socket` | 1 | 77 × 48 × 30 | lid face down, with its two screw ears on the bed; no supports: the lip that catches the rod's head grows up out of the socket's wall at 47° (sliced in Bambu Studio with supports on: none generated). Until 2026-12-11 the lip hung down from its root, its lowest edge in mid-air, and needed support; the rod's neck moved to its other face to fix it, so print a new rod with a new socket. **Sockets exported before 2026-12-12 are the mirror image** of the right one (their slot opens towards the back gable, away from where the rod swings in): print a new one |
 | `prop_bracket` | 1 | 35 × 26 × 71 | as exported: it stands tilted about 19° on a bevelled foot, so nothing overhangs; no supports |
-| `prop_clip` | 1 | 32 × 62 × 14 | standing on one end, as exported |
+| `prop_clip` | 1 | 32 × 62 × 14 | standing on one end, as exported. Its snap mouth is 13.2 mm for the 14 mm rod since 2026-12-12 (it was 12, too stiff to push in and pull out): an older clip can be eased by filing each lip down about 0.5 mm |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
 | `hatch_flap` | 1 | 157 × 164 × 11.5 | inside face down |
 | `ridge_beam` | (1) | 304 × 304 × 62 | optional ridge beam under the fixed slope (see [Strength](#strength)): flat, on the bed's diagonal, no supports |
@@ -364,21 +364,34 @@ The prop rod (2026-12-11) holds the lid at 100°, below where it stops on a hous
 (about 109.5°), so it works before and after the lid-stop fix. It replaces the stay and rack of 2026-12-09.
 It needs one new hole, through the lid-side wall, and none through the roof.
 
+![Where the bracket and the clip go: the lid-side wall from inside, the rod stowed](renders/prop_fit_wall.png)
+
 - **Test print first.** Print the rod and the socket (`cat_cottage_H2D_prop_rod.3mf`, or just those two
   parts). Lay the rod on a flat table: it should lie flat along its length, with no gap over about 1 mm. Hold
   the socket and slide the rod's head into its slot from the open side: it should go in to the end without
   forcing, and when you pull the rod along its length the head should catch on the lip, with less than 1 mm of
   play. Then print the bracket and the clip.
-- **Bracket.** Its foot goes on the inside of the lid-side wall at the back corner, nested under the back eave
-  corbel (the deep rib under the wall plate), its 45° top against the corbel's underside. Hold it there; it is
-  its own drill guide: drill 4.3 mm through the wall through its lower hole, square to the wall. Bolt it with the
-  M4 × 25, head outside on the EPDM sealing washer and a washer, and inside a washer and the nyloc. Tighten
-  until the sealing washer just squashes. Put the rod's tongue between the cheeks, the notch at its head facing
-  down, away from the corbel, and the pin through with a washer each side and a nyloc: snug, but free to swing.
+- **Drill.** The bracket's foot goes on the inside of the lid-side wall at the back corner, nested under the
+  back eave corbel (the deep rib under the wall plate), its 45° top against the corbel's underside. Hold it
+  there; it is its own drill guide: drill 4.3 mm through the wall through its lower hole, square to the wall.
+  Take it down.
+  ![The bracket under the back eave corbel, with the rod's tongue between its cheeks](renders/prop_fit_bracket.png)
+- **Rod on the bracket, on the bench.** The pin goes in from the lower cheek only: past the upper cheek the
+  bracket's own foot (and, on the wall, the corbel) leaves about 6.5 mm, too little for a bolt head to start
+  in or a spanner to turn a nut. Press the M4 nyloc into the hex trap in the upper cheek's outer face. Put the
+  rod's tongue between the cheeks, the notch at its head facing down, away from the corbel. Push the M4 × 25
+  in from the lower cheek with a washer under its head and turn it into the trapped nut: snug, but free to
+  swing. **Brackets printed before 2026-12-12** have no trap: put the bolt in from the lower cheek the same
+  way, and hold the nyloc (no washer under it) on the upper cheek with a 7 mm spanner or thin pliers while you
+  turn the head.
+- **Bracket.** Hold the bracket and rod back in place and bolt the bracket to the wall with the other M4 × 25,
+  head outside on the EPDM sealing washer and a washer, and inside a washer and the nyloc (swing the rod out of
+  the way). Tighten until the sealing washer just squashes.
 - **Clip.** It goes on the front window's top retainer bolt, the one nearer the middle of the wall. Take that
   bolt out (the other three keep the pane clamped), set the clip's plate against the retainer, and put the
   M3 × 16 back in from outside, with the nut on the clip. Swing the rod down and press it into the clip: it
   snaps in.
+  ![The clip on the front window's top retainer bolt, the rod snapped in](renders/prop_fit_clip.png)
 - **Socket.** Prop the lid open at about 100° (a helper or a stick), swing the rod up and fit the socket on its
   head (the slot's open end faces the front gable: the head goes in towards the back gable), then press the
   socket against the lid's underside and mark round it. Take it
@@ -484,7 +497,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 1 | M4 stainless threaded rod, cut to 558–560 mm, + 2 washers (9 mm OD) + 2 acorn nuts | Hinge pin: one rod through both ridge caps and the fixed slope's knuckles |
 | 2 | M4 × 25 button head (A2-70) + 3 washers + 1 bonded EPDM sealing washer + 2 nyloc nuts | Latch-hook pivots (head outside, in the hook's cup; the outer nyloc holds the hook, the inner one clamps the bolt to the wall) |
 | 1 | M4 × 25 button head + 2 washers + 1 bonded EPDM sealing washer + nyloc nut | Prop rod's bracket, through the lid-side wall (head outside, on the sealing washer) |
-| 1 | M4 × 25 button head + 2 washers + nyloc nut | Prop rod's pivot pin, through the bracket's cheeks and the rod |
+| 1 | M4 × 25 button head + washer + nyloc nut | Prop rod's pivot pin, through the bracket's cheeks and the rod: head on the lower cheek, the nut in the upper cheek's hex trap |
 | 1 | M3 × 16 pan head + nut | In place of one window retainer's M3 × 12: holds the prop rod's clip (nut on the clip) |
 | 2 | #8 × 11 mm (7/16") stainless sheet-metal screws, wide dome head (about 9.5 × 3 mm) | Prop rod's socket to the lid, as a backup to the solvent weld: 4 mm into the lid, no further |
 | | ASA scraps and acetone, in a small glass jar with a lid | Slurry to solvent-weld the prop rod's socket to the lid |

@@ -50,6 +50,9 @@ if [[ "$what" == png || "$what" == all ]]; then
   "${OS[@]}" -o renders/roof_open.png --imgsize=1600,1300 --camera=-60,0,170,52,0,22,1900 -D 'open_angle=100' "${common[@]}" cat_house.scad
   "${OS[@]}" -o renders/prop_propped.png --imgsize=1400,1000 --projection=ortho --camera=-60,-900,330,-60,180,330 -D 'part="prop_view"' -D 'open_angle=100' "${common[@]}" cat_house.scad
   "${OS[@]}" -o renders/prop_stowed.png --imgsize=1400,900 --projection=ortho --camera=700,-150,420,-205,10,175 -D 'part="prop_view"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/prop_fit_wall.png --imgsize=1400,900 --camera=650,-150,420,-215,30,170 -D 'part="prop_fit_view"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/prop_fit_bracket.png --imgsize=1200,1000 --camera=-10,20,240,-215,170,140 -D 'part="prop_fit_view"' "${common[@]}" cat_house.scad
+  "${OS[@]}" -o renders/prop_fit_clip.png --imgsize=1200,1000 --camera=60,-220,240,-215,-40,140 -D 'part="prop_fit_view"' "${common[@]}" cat_house.scad
   "${OS[@]}" -o renders/exploded.png --imgsize=1600,1400 --camera=0,0,150,68,0,330,2500 -D 'part="exploded"' "${common[@]}" cat_house.scad
   # single-part views from the exported STL (needs ./build.sh stl first)
   if [[ -f stl/corner_fl.stl ]]; then
