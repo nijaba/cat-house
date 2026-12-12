@@ -202,6 +202,7 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 **Bambu forum / r/BambuLab**
 
 > **Title:** I designed a weatherproof outdoor cat cottage for the H2D: 6 kg of ASA, supports built in
+> (posted on the forum as `release/announce_bambu_forum.md`)
 >
 > Our outdoor cat needed a proper house for Florida weather, so I designed one to use the H2D's full
 > build height. It has 4 corner modules (320 mm tall) that bolt together, a fish-scale shingle roof in
@@ -283,7 +284,9 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 - [x] Publish on MakerWorld with Community Post on (2026-12-12); profiles 1, 6 and 7 added
 - [ ] Profiles 2–5: their 3MFs are raw files for now; make each a profile once a print of it can be photographed
 - [ ] AIGC label: the upload form has no such field (2026-12-12); the description's last line discloses the AI help
-- [ ] Work down section 4
+- [ ] Work down section 4: Bambu forum posted 2026-12-12 in Share your prints
+      (https://forum.bambulab.com/t/weatherproof-outdoor-cat-cottage-for-the-h2d-6-kg-of-asa-supports-built-in/264295;
+      text in `release/announce_bambu_forum.md`, title cut to the forum's 80 characters); Reddit, TNR groups and video next
 
 ## 7. Photos
 
