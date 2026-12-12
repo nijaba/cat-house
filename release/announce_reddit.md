@@ -40,7 +40,7 @@ Source and assembly guide: https://github.com/nijaba/cat-house (CC BY-NC-SA 4.0)
 
 ---
 
-## r/3Dprinting (Show-off flair)
+## r/3Dprinting (Show-off flair, posted 2026-12-12)
 
 **Title:** I designed and printed a weatherproof cottage for our outdoor cat: 6 kg of ASA, 107 hours
 
