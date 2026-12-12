@@ -3,6 +3,8 @@
 For Facebook groups, Nextdoor and local Florida groups. These readers build shelters for outdoor cats; most
 don't own a 3D printer, so lead with the cat and the weather, and be clear about what it takes to make one.
 
+**Posted:** Gulfport, Florida (Facebook), 2026-12-12, with the Facebook text below.
+
 **Photos:** door_side.jpg, lid_open_prop_rod.jpg, escape_hatch_open.jpg (and a cat photo when there is one)
 
 ---
