@@ -1,10 +1,13 @@
 # MakerWorld release plan: Cat Cottage
 
-Status (v1.0.1, 2026-12-12): v1.0.1 is tagged and released on GitHub
+Status (v1.0.1, 2026-12-12): published on MakerWorld on 2026-12-12 as
+https://makerworld.com/en/models/3804032-cat-cottage-weatherproof-outdoor-cat-house-h2d (model name cut to the
+form's 50 characters: "Cat Cottage – Weatherproof Outdoor Cat House (H2D)"). Live profiles: 1 (on legs) and 7 (magnet boots);
+6 (mesh mat) is in review. Profiles 2–5 (both tunnels, mounted, pane guides) wait for photos of a print: the
+profile form requires at least one. v1.0.1 is tagged and released on GitHub
 (https://github.com/nijaba/cat-house/releases/tag/v1.0.1, with the 7 project files of section 2 and the PDF
-assembly guide; v1.0.0 carried the 19 project files they replace). The house is built on its
-legs, with the door surround and the ridge beam, and in use; the entrance tunnel is not fitted. Photos are in (section 7). Publishing is blocked on the open
-items in section 6.
+assembly guide). The house is built on its legs, with the door surround and the ridge beam, and in use; the
+entrance tunnel is not fitted.
 
 ## 1. What MakerWorld requires, and where we stand
 
@@ -259,16 +262,13 @@ for the first two days, because early engagement drives MakerWorld's ranking.
       with each profile, so check on the upload form whether it accepts them without one
 - [x] Project files: 19 merged into 7, one per build and tunnel plus the three optional ones, three filaments
       in each ASA file (2026-12-12, `tools/merge_3mf.py`); the tunnel roofs are plates 4–5 of `on_legs_tunnel`
-- [ ] Plate thumbnails: re-slice and save every plate of the four ASA files in Bambu Studio (the thumbnails
-      kept from the old files show the old colours, and many plates have none), and `cushion_mat` 1–4 and
-      `magnet_boot` 1–2 (none; Bambu Studio's command line can't draw them here: no OpenGL window). Then re-run
-      `tools/fix_3mf.py`, `tools/name_plates.py` and `tools/check_3mf.py`
+- [x] Plate thumbnails: drawn with OpenSCAD for every plate of the 7 files, in the current colours (2026-12-12)
 - [ ] Write the BOM text per build, with totals per size
 - [x] Magnet boots and screw caps: upload as raw STLs; the retrofit-only jigs (`roof_drill_jig`,
       `door_drill_jig`) are left out
 - [x] README clean-up (retrofits moved out, prop rod as its own assembly step)
-- [ ] Paste the README's Assembly steps into the description
-- [ ] Decide: attach the PDF assembly guide (after bringing it in line with the README) or drop it
+- [x] Assembly: the description points to the PDF guide, attached under Documentation
+- [x] PDF assembly guide attached (the v1.0.1 release asset)
 - [ ] Test the Customize button after upload; only then mention it in the announcements (section 5)
 - [x] Commit and push; v1.0.1 released on GitHub with the 7 project files and the PDF assembly guide
       (2026-12-12)
@@ -279,7 +279,10 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 - [x] AIGC label: on
 - [x] Name the plates in the 3MFs (`tools/name_plates.py`, 2026-11-29)
 - [x] GitHub repo public and linked in the description; v1.0.0 released (2026-12-12)
-- [ ] Publish on MakerWorld with Community Post on, then work down section 4
+- [x] Publish on MakerWorld with Community Post on (2026-12-12); profiles 1, 6 and 7 added
+- [ ] Profiles 2–5: add each once a print of it can be photographed
+- [ ] AIGC label: the upload form has no such field (2026-12-12); the description's last line discloses the AI help
+- [ ] Work down section 4
 
 ## 7. Photos
 
