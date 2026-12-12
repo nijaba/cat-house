@@ -31,7 +31,7 @@ on 2026-11-20.
 | AI-generated content | MakerWorld asks creators to label models that are "mostly or entirely AI-generated" as AIGC; mislabelled models can lose visibility or be removed. AI-generated images are not allowed as model photos. | ✅ **Tick the AIGC label** (decided 2026-11-20) and keep the one-line note at the end of the description. The OpenSCAD renders are not AI images, but keep them in the gallery after the real photos, not as the cover. |
 | Bill of materials | Optional. A BOM field lists filaments and non-printed parts. | ✅ Written in `release/BOM.md` and entered in the BOM field (2026-12-12, approved and live the same day). |
 | Off-platform links | The guidelines forbid using the account to "redirect users off-platform". | ✅ The repo is public: https://github.com/nijaba/cat-house. Keep the page self-contained, with one plain "Source" link at the end of the description. |
-| Customize button (Parametric Model Maker) | Uploading the `.scad` adds a **Customize** button. It runs OpenSCAD with the Customizer parameters on Bambu's servers. | ⏳ Plain OpenSCAD with no libraries. ⚠️ Not verified: rendering takes about 35 s per corner module and longer for a roof panel, so test the button after upload. If the renderer times out, mention it in the description. |
+| Customize button (Parametric Model Maker) | Uploading the `.scad` adds a **Customize** button. It runs OpenSCAD with the Customizer parameters on Bambu's servers. | ✅ Tested 2026-12-12: the parameter groups load, and a corner module (`corner_fl`) and a roof panel (`roof_fl`) each render in about 3–4 s and show on the plate. The default `assembly` also renders (about 560 × 553 × 396 mm), but it is bigger than the bed, so the viewer shows only a red out-of-bounds tint: pick one printable part to see it. |
 | Exclusive programme | Needs 100 cumulative prints across your models first. | ➖ Not eligible yet; leaves us free to post elsewhere too. |
 
 ## 2. Files to upload
@@ -271,7 +271,7 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 - [x] README clean-up (retrofits moved out, prop rod as its own assembly step)
 - [x] Assembly: the description points to the PDF guide, attached under Documentation
 - [x] PDF assembly guide attached (the v1.0.1 release asset)
-- [ ] Test the Customize button after upload; only then mention it in the announcements (section 5)
+- [x] Test the Customize button after upload (2026-12-12): works for single parts; the default `assembly` is larger than the bed and shows as a red tint
 - [x] Commit and push; v1.0.1 released on GitHub with the 7 project files and the PDF assembly guide
       (2026-12-12)
 - [x] Description: prop rod, glazed windows, tunnel, ridge beam, mat (2026-12-12)
