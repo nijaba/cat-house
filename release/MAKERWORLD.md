@@ -284,9 +284,9 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 - [x] Publish on MakerWorld with Community Post on (2026-12-12); profiles 1, 6 and 7 added
 - [ ] Profiles 2–5: their 3MFs are raw files for now; make each a profile once a print of it can be photographed
 - [ ] AIGC label: the upload form has no such field (2026-12-12); the description's last line discloses the AI help
-- [ ] Work down section 4: Bambu forum posted 2026-12-12 in Share your prints
+- [x] Announcements done 2026-12-12 (section 4): Bambu forum posted 2026-12-12 in Share your prints
       (https://forum.bambulab.com/t/weatherproof-outdoor-cat-cottage-for-the-h2d-6-kg-of-asa-supports-built-in/264295;
-      text in `release/announce_bambu_forum.md`, title cut to the forum's 80 characters); Reddit done 2026-12-12: r/BambuLab, r/3Dprinting and r/openscad (drafts for the others in `release/announce_reddit.md`; r/functionalprint waits for a cat photo); Facebook: Gulfport, Florida and MakerWorld Unofficial Group (`release/announce_fb_makerworld.md`) posted 2026-12-12; more TNR groups next (draft in `release/announce_tnr.md`), then the video
+      text in `release/announce_bambu_forum.md`, title cut to the forum's 80 characters); Reddit done 2026-12-12: r/BambuLab, r/3Dprinting and r/openscad (drafts for the others in `release/announce_reddit.md`; r/functionalprint waits for a cat photo); Facebook: Gulfport, Florida and MakerWorld Unofficial Group (`release/announce_fb_makerworld.md`) posted 2026-12-12; TNR text in `release/announce_tnr.md`. Left for later: r/functionalprint once there's a cat photo, and the video
 
 ## 7. Photos
 
