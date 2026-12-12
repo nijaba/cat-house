@@ -1,4 +1,4 @@
-// TPU mesh mat under the cushion (designed 2026-11-29, not yet printed).
+// TPU mesh mat under the cushion (designed 2026-11-29; printed and in use).
 // A 2 mm layer over the floor ribs, with fingers that reach down between the ribs to the floor slab, so the
 // mat fills the floor instead of bridging it. Slots clear the ribs, the seam ribs, the leg and centre bosses
 // and the bowtie keys. The tile is modelled solid; the mesh comes from the slicer: no top or bottom layers,

@@ -8,7 +8,7 @@
 // top of the rim, and its petals flex out over the rim. Start one petal over the rim and work round. A 3 mm hole in the middle of the floor lets the air out as it goes on (and any water out after).
 // The magnets (10 x 2 mm discs, 12 per boot: 8 on an outer ring, 4 on an inner one) are sealed in the floor: the
 // print PAUSES once the pockets are complete, the magnets go in, and the printer closes them over with `roof`.
-// Only a 0.4 mm skin (two layers) lies between each magnet and the table, since a neodymium magnet's pull falls off
+// Only a 0.3 mm skin (one layer, `skin`) lies between each magnet and the table, since a neodymium magnet's pull falls off
 // fast with any gap; TPU all round keeps them dry, so they can't rust.
 // Each boot raises the house by `fl` (3.6 mm). The on-legs tunnel stands on its own feet and its house bolts sit
 // in +/-2 mm upright slots: if it stands on the table too, it needs pads of the same height under its feet.
@@ -18,8 +18,8 @@
 // Add a pause in Bambu Studio before the layer the console prints as "pause before" (layer 11, 3.3 mm with 0.3 mm
 // layers); check in the preview that the pockets are still open on the layer below it. At the pause, press a
 // magnet into each pocket, all the same way up, flat on the pocket's floor and below its top; then resume.
-// release/cat_cottage_P1S_magnet_boot.3mf has it set up: P1S 0.6 nozzle, Bambu TPU 95A, 0.3 mm layers, 3 walls,
-// and that pause. With other layers, set `lh` and move the pause to match.
+// release/cat_cottage_H2D_magnet_boot.3mf has it set up: H2D 0.6 nozzle, Bambu TPU 95A, 0.3 mm layers, 3 walls,
+// gyroid 15 %, and that pause (about 27 g and 1 h 45 min a boot). With other layers, set `lh` and move the pause.
 // Print one boot first and check a magnet's fit and that the roof closes cleanly over the magnets.
 // Usage: openscad -o stl/magnet_boot.stl -D 'part="boot"' tools/magnet_boot.scad
 //        part="section" shows it on a foot, cut in half.

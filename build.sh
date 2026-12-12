@@ -50,9 +50,54 @@ if [[ "$what" == png || "$what" == all ]]; then
   "${OS[@]}" -o renders/roof_open.png --imgsize=1600,1300 --camera=-60,0,170,52,0,22,1900 -D 'open_angle=100' "${common[@]}" cat_house.scad
   "${OS[@]}" -o renders/prop_propped.png --imgsize=1400,1000 --projection=ortho --camera=-60,-900,330,-60,180,330 -D 'part="prop_view"' -D 'open_angle=100' "${common[@]}" cat_house.scad
   "${OS[@]}" -o renders/prop_stowed.png --imgsize=1400,900 --projection=ortho --camera=700,-150,420,-205,10,175 -D 'part="prop_view"' "${common[@]}" cat_house.scad
-  "${OS[@]}" -o renders/prop_fit_wall.png --imgsize=1400,900 --camera=650,-150,420,-215,30,170 -D 'part="prop_fit_view"' "${common[@]}" cat_house.scad
   "${OS[@]}" -o renders/prop_fit_bracket.png --imgsize=1200,1000 --camera=-10,20,240,-215,170,140 -D 'part="prop_fit_view"' "${common[@]}" cat_house.scad
   "${OS[@]}" -o renders/prop_fit_clip.png --imgsize=1200,1000 --camera=60,-220,240,-215,-40,140 -D 'part="prop_fit_view"' "${common[@]}" cat_house.scad
+  # assembly-guide pictures: each view is rendered into a scratch folder with its arguments (NAME.args) and console
+  # output (NAME.log, which carries the points the leader lines end on), then tools/label_renders.py labels it into
+  # renders/NAME.png. They run in parallel: each one draws its parts whole (render()), which is slow.
+  raw="$(mktemp -d -p "${TMPDIR:-/tmp}")"
+  find_openscad "$raw"
+  shot() { local name="$1" file="$2"; shift 2
+    while (( $(jobs -r | wc -l) >= $(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4) )); do sleep 1; done
+    { "${OS[@]}" -o "$raw/$name.png" "$@" "${common[@]}" "$file" >/dev/null 2>"$raw/$name.log" \
+        && printf '%s\n' "$@" > "$raw/$name.args" || echo "FAIL $name (see $raw/$name.log)"; } & }
+  # the magnet boot comes from tools/magnet_boot.scad, coloured part by part (its own section view cuts in one colour)
+  cat > "$raw/magnet_boot_view.scad" <<EOF
+include <$PWD/tools/magnet_boot.scad>
+module half() intersection() { translate([-100, 0, -1]) cube([200, 100, 100]); children(); }
+module anchor(name, p) echo(str("ANCHOR ", name, " ", p[0], " ", p[1], " ", p[2]));
+color("#E0A030") render() half() boot();
+color("#00A6A0") render() half() translate([0, 0, fl]) foot();
+color("#6E767C") render() half() {
+  for (i = [0 : n_outer - 1]) rotate(i*360/max(n_outer, 1)) translate([r_outer, 0, skin]) cylinder(d = mag_d, h = mag_h);
+  for (i = [0 : n_inner - 1]) rotate(180/max(n_outer, 1) + i*360/max(n_inner, 1)) translate([r_inner, 0, skin]) cylinder(d = mag_d, h = mag_h);
+}
+anchor("magnet", [-r_outer, 0, skin + mag_h/2]);
+anchor("skin", [r_outer + 2, 0, skin/2]);
+anchor("vent", [0, 0, fl/2]);
+anchor("wall", [r_out - wall/2, 0, fl + foot_rim/2]);
+anchor("sleeve", [-(rs - sleeve_h/2 + wall/2), 0, zr + sleeve_h/2]);
+anchor("foot", [12, 0, fl + 12]);
+EOF
+  shot glossary cat_house.scad --imgsize=1200,900 --camera=0,0,110,62,0,10,1950 -D 'part="glossary_view"'
+  shot glossary_corbel cat_house.scad --imgsize=1000,800 --camera=170,-110,200,72,0,235,600 -D 'part="glossary_corbel"'
+  shot door_bolts cat_house.scad --imgsize=1200,900 --projection=ortho --camera=150,0,120,90,0,0,1250 -D 'part="door_bolts_view"'
+  shot door_bolts_mount cat_house.scad --imgsize=1200,900 --projection=ortho --camera=150,0,120,90,0,0,1250 -D 'part="door_bolts_view"' -D gv_door_step=false
+  shot prop_fit_wall cat_house.scad --imgsize=1400,1000 --camera=-215,30,195,74.2,0,78.2,1100 -D 'part="prop_fit_view"'
+  shot roof_seam_section cat_house.scad --imgsize=1200,900 --camera=130,-14,22,70,0,70,300 -D 'part="seam_section_view"'
+  shot roof_seam_closed cat_house.scad --imgsize=1200,900 --camera=130,-17.5,18,70,0,70,300 -D 'part="seam_section_view"' -D gv_explode=0
+  shot fixed_slope_screws cat_house.scad --imgsize=1200,900 --projection=ortho --camera=75,-17.5,232,30,0,90,1750 -D 'part="fixed_slope_view"'
+  shot hinge_exploded cat_house.scad --imgsize=1200,900 --camera=-10,-190,310,58,0,330,1000 -D 'part="hinge_view"'
+  shot latch cat_house.scad --imgsize=1200,900 --projection=ortho --camera=-115,-225,225,90,0,0,420 -D 'part="latch_view"'
+  shot latch_open cat_house.scad --imgsize=1200,900 --projection=ortho --camera=-115,-225,225,90,0,0,420 -D 'part="latch_view"' -D gv_latch_open=true
+  shot leg_section cat_house.scad --imgsize=1200,900 --camera=-165,-180,-25,75,0,18,420 -D 'part="leg_section_view"'
+  shot window_exploded cat_house.scad --imgsize=1200,900 --camera=-175,-110,82,70,0,120,560 -D 'part="window_view"'
+  shot ridge_beam_section cat_house.scad --imgsize=1200,900 --projection=ortho --camera=45,150,262,90,0,0,420 -D 'part="ridge_beam_view"'
+  shot magnet_boot_section "$raw/magnet_boot_view.scad" --imgsize=1200,900 --camera=0,0,14,78,0,8,230 -D 'part="view"'
+  wait
+  failed=""; for l in "$raw"/*.log; do [[ -f "${l%.log}.args" ]] || failed=1; done
+  python3 tools/label_renders.py "$raw" renders || { echo "FAIL labelling (pictures in $raw)"; failed=1; }
+  [[ -n "$failed" ]] || rm -rf "$raw"   # kept when something failed, for its logs
   "${OS[@]}" -o renders/exploded.png --imgsize=1600,1400 --camera=0,0,150,68,0,330,2500 -D 'part="exploded"' "${common[@]}" cat_house.scad
   # single-part views from the exported STL (needs ./build.sh stl first)
   if [[ -f stl/corner_fl.stl ]]; then
@@ -62,5 +107,4 @@ if [[ "$what" == png || "$what" == all ]]; then
     "${OS[@]}" -o renders/corner_fl_outside.png --imgsize=1200,1100 --camera=-110,-110,160,70,0,325,1000 "${common[@]}" "$v"
     "${OS[@]}" -o renders/corner_fl_inside.png --imgsize=1200,1100 --camera=-110,-110,160,62,0,140,1000 "${common[@]}" "$v"
   fi
-  "${OS[@]}" -o renders/plate_layout.png --imgsize=2000,1300 --camera=880,-360,0,0,0,0,3300 --projection=ortho -D 'part="layout"' "${common[@]}" cat_house.scad
 fi

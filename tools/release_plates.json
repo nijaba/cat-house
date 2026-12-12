@@ -1,0 +1,1146 @@
+{
+ "_note": "Sources as of git 2960854 (the per-colour files were print-proven). Run: python3 -I tools/merge_3mf.py tools/release_plates.json",
+ "release/cat_cottage_H2D_on_legs.3mf": {
+  "settings": "release/cat_cottage_H2D_trim3_small.3mf",
+  "colours": [
+   "#A7ABAD",
+   "#FFFFFF",
+   "#00A6A0"
+  ],
+  "plates": [
+   {
+    "name": "Test coupons",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_test_coupons.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Breakaway test",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_test_breakaway.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner FL (print first and check)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_walls.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner BL",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_walls.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner FR",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_walls.3mf",
+      "plate": 3,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner BR",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_walls.3mf",
+      "plate": 4,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Roof FR",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 1,
+      "object": "*",
+      "move": [
+       0,
+       -1.7
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Roof BR",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 2,
+      "object": "*",
+      "move": [
+       0,
+       -1.7
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Roof FL",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 3,
+      "object": "*",
+      "move": [
+       0,
+       1.75
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Roof BL",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 4,
+      "object": "*",
+      "move": [
+       0,
+       1.75
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ridge caps",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim1_ridge_caps.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "4 legs, centre leg, 2 seam caps, saddle, latch hooks, 1 window retainer",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "center_leg.stl",
+      "move": [
+       -0.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "leg.stl#1"
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "leg.stl#2"
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "leg.stl#3"
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "leg.stl#4"
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "seam_cap.stl#1"
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "seam_cap.stl#2"
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "ridge_saddle.stl"
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "window_retainer.stl",
+      "move": [
+       1.0,
+       -1.0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "latch_hook.stl",
+      "move": [
+       -8,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "latch_hook_mirrored.stl"
+     }
+    ]
+   },
+   {
+    "name": "Inner door ring, 3 window retainers, 4 floor keys",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "door_inner_ring.stl",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#1",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#2",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#3",
+      "move": [
+       13.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#4",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "window_retainer.stl#1",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "window_retainer.stl#2",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "window_retainer.stl#3",
+      "move": [
+       12.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hatch frame + latch keepers",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim2_supported.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Hatch flap",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim2_supported.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Prop rod, bracket, clip + socket",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_rod.stl"
+     },
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_socket.stl"
+     },
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_bracket.stl",
+      "move": [
+       5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_clip.stl"
+     }
+    ]
+   },
+   {
+    "name": "Door surround (skip with the tunnel)",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs.3mf",
+      "plate": 5,
+      "object": "door_surround.stl",
+      "move": [
+       0,
+       -50.9
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ridge beam + 2 end plates (optional)",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_ridge_beam.3mf",
+      "plate": 1,
+      "object": "ridge_beam.stl",
+      "move": [
+       -4.8,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_ridge_beam.3mf",
+      "plate": 1,
+      "object": "ridge_beam_end.stl#1",
+      "move": [
+       -4.0,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_ridge_beam.3mf",
+      "plate": 1,
+      "object": "ridge_beam_end.stl#2",
+      "move": [
+       -30,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "release/cat_cottage_H2D_on_legs_tunnel.3mf": {
+  "settings": "release/cat_cottage_H2D_trim3_small.3mf",
+  "colours": [
+   "#A7ABAD",
+   "#FFFFFF",
+   "#00A6A0"
+  ],
+  "plates": [
+   {
+    "name": "Tunnel landing box",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_tunnel_body.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Tunnel ramp",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_tunnel_body.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Tunnel base (upside down)",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_tunnel_body.3mf",
+      "plate": 3,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Tunnel roof, door section",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 5,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Tunnel roof, ramp",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 6,
+      "object": "*"
+     }
+    ]
+   }
+  ]
+ },
+ "release/cat_cottage_H2D_mounted.3mf": {
+  "settings": "release/cat_cottage_H2D_trim3_small.3mf",
+  "colours": [
+   "#A7ABAD",
+   "#FFFFFF",
+   "#00A6A0"
+  ],
+  "plates": [
+   {
+    "name": "Test coupons",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_test_coupons.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Breakaway test",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_test_breakaway.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner FL (print first and check; skip with the wall tunnel)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_walls.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner BL",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_walls.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner FR (mount)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 3,
+      "object": "corner_fr_mount.stl",
+      "move": [
+       -36.55,
+       -31.75
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Corner BR (mount)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 4,
+      "object": "corner_br_mount.stl",
+      "move": [
+       0,
+       -46
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Roof FR (mount)",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 10,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Roof BR (mount)",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 11,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Roof FL",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 3,
+      "object": "*",
+      "move": [
+       0,
+       1.75
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Roof BL",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_on_legs_tunnel_roof.3mf",
+      "plate": 4,
+      "object": "*",
+      "move": [
+       0,
+       1.75
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ridge caps",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim1_ridge_caps.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Seam cap, seam cap (mount), saddle, latch hooks, 2 window retainers",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "seam_cap.stl#1",
+      "at": [
+       175,
+       25,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 3,
+      "object": "seam_cap_mount.stl",
+      "at": [
+       175,
+       52,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "window_retainer.stl#1",
+      "at": [
+       100,
+       135,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "window_retainer.stl#2",
+      "at": [
+       205,
+       135,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "ridge_saddle.stl",
+      "at": [
+       285,
+       135,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "latch_hook.stl",
+      "at": [
+       130,
+       245,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 1,
+      "object": "latch_hook_mirrored.stl",
+      "at": [
+       190,
+       245,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Inner door ring + 4 floor keys",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "door_inner_ring.stl",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#1",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#2",
+      "move": [
+       12.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#3",
+      "move": [
+       13.5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_trim3_small.3mf",
+      "plate": 2,
+      "object": "bowtie_key.stl#4",
+      "move": [
+       12.5,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Hatch frame + latch keepers",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim2_supported.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Hatch flap",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_trim2_supported.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Prop rod, bracket, clip + socket",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_rod.stl"
+     },
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_socket.stl"
+     },
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_bracket.stl",
+      "move": [
+       5,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_prop_rod.3mf",
+      "plate": 1,
+      "object": "prop_clip.stl"
+     }
+    ]
+   },
+   {
+    "name": "Door surround (mount) (skip with a tunnel)",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 6,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Landing ledge (skip with the wall tunnel)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 7,
+      "object": "landing.stl",
+      "move": [
+       86,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "House cleat + standoff",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 2,
+      "object": "fence_house_cleat.stl",
+      "at": [
+       125,
+       160,
+       90
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 1,
+      "object": "fence_standoff.stl",
+      "at": [
+       225,
+       160,
+       90
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Post cleat (fence, post or wall; skip for a tree)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 3,
+      "object": "fence_post_cleat.stl",
+      "move": [
+       106,
+       0.5
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Tree plate (tree only)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_mounted.3mf",
+      "plate": 5,
+      "object": "*",
+      "move": [
+       7,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Support bracket 1 (optional)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_printed_brackets.3mf",
+      "plate": 1,
+      "object": "*",
+      "at": [
+       175,
+       160,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Support bracket 2 (optional)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_printed_brackets.3mf",
+      "plate": 2,
+      "object": "*",
+      "at": [
+       175,
+       160,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Ridge beam + 2 end plates (optional)",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_ridge_beam.3mf",
+      "plate": 1,
+      "object": "ridge_beam.stl",
+      "move": [
+       -4.8,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_ridge_beam.3mf",
+      "plate": 1,
+      "object": "ridge_beam_end.stl#1",
+      "move": [
+       -4.0,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_ridge_beam.3mf",
+      "plate": 1,
+      "object": "ridge_beam_end.stl#2",
+      "move": [
+       -30,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "release/cat_cottage_H2D_mounted_tunnel.3mf": {
+  "settings": "release/cat_cottage_H2D_trim3_small.3mf",
+  "colours": [
+   "#A7ABAD",
+   "#FFFFFF",
+   "#00A6A0"
+  ],
+  "plates": [
+   {
+    "name": "Tunnel body (post or tree)",
+    "slot": 3,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_entrance_tunnel.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Tunnel roof (post or tree)",
+    "slot": 2,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_entrance_tunnel.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Corner FL, wall layout (instead of mounted plate 3)",
+    "slot": 1,
+    "items": [
+     {
+      "stl": "corner_fl_away.stl",
+      "like": {
+       "from": "release/cat_cottage_H2D_on_legs_walls.3mf",
+       "plate": 1,
+       "object": "corner_fl.stl"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Landing ledge, wall layout (instead of mounted plate 18)",
+    "slot": 1,
+    "items": [
+     {
+      "stl": "landing_away.stl",
+      "at": [
+       175,
+       160,
+       90
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Tunnel body, wall layout",
+    "slot": 3,
+    "items": [
+     {
+      "stl": "tunnel_body_away.stl",
+      "like": {
+       "from": "release/cat_cottage_H2D_entrance_tunnel.3mf",
+       "plate": 1,
+       "object": "tunnel_body_mount.stl"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Tunnel roof, wall layout",
+    "slot": 2,
+    "items": [
+     {
+      "stl": "tunnel_roof_away.stl",
+      "like": {
+       "from": "release/cat_cottage_H2D_entrance_tunnel.3mf",
+       "plate": 2,
+       "object": "tunnel_roof.stl"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "release/cat_cottage_H2D_cushion_mat.3mf": {
+  "settings": "release/cat_cottage_H2D_cushion_mat.3mf",
+  "plates": [
+   {
+    "name": "Cushion mat tile, back right",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_cushion_mat.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Cushion mat tile mirrored, back left",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_cushion_mat.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Cushion mat tile, front left",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_cushion_mat.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ]
+   },
+   {
+    "name": "Cushion mat tile mirrored, front right",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_cushion_mat.3mf",
+      "plate": 2,
+      "object": "*"
+     }
+    ]
+   }
+  ]
+ },
+ "release/cat_cottage_H2D_magnet_boot.3mf": {
+  "settings": "release/cat_cottage_H2D_magnet_boot.3mf",
+  "plates": [
+   {
+    "name": "1 magnet boot, fit test (pause at layer 11 for the magnets)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_magnet_boot.3mf",
+      "plate": 1,
+      "object": "*"
+     }
+    ],
+    "gcode": [
+     "release/cat_cottage_H2D_magnet_boot.3mf",
+     1
+    ]
+   },
+   {
+    "name": "4 magnet boots (pause at layer 11 for the magnets)",
+    "slot": 1,
+    "items": [
+     {
+      "from": "release/cat_cottage_H2D_magnet_boot.3mf",
+      "plate": 1,
+      "object": "magnet_boot.stl",
+      "at": [
+       125,
+       110,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_magnet_boot.3mf",
+      "plate": 1,
+      "object": "magnet_boot.stl",
+      "at": [
+       225,
+       110,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_magnet_boot.3mf",
+      "plate": 1,
+      "object": "magnet_boot.stl",
+      "at": [
+       125,
+       210,
+       0
+      ]
+     },
+     {
+      "from": "release/cat_cottage_H2D_magnet_boot.3mf",
+      "plate": 1,
+      "object": "magnet_boot.stl",
+      "at": [
+       225,
+       210,
+       0
+      ]
+     }
+    ],
+    "gcode": [
+     "release/cat_cottage_H2D_magnet_boot.3mf",
+     1
+    ]
+   }
+  ]
+ }
+}

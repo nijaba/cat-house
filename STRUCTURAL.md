@@ -18,7 +18,7 @@ the proof test at the end.
 | Landing as a porch past the corner (tunnel facing away from a wall) | ✅ OK after deepening the web and end gusset to 50 mm and adding a second gusset (at 30 mm: ≈ 19 MPa) |
 | Ridge at mid-span, as built | ⚠️ Not calculated. Nothing holds the ridge up between the gables: the panels and ridge caps all split at the same plane. Proof-test it (10 kg). |
 | Ridge with the optional `ridge_beam`, 20 kg at mid-span | ✅ ≈ 7.0 MPa, ≈ 1.8 mm deflection (section 4b) |
-| On its legs in wind, **not anchored** | ❌ An estimated 25 mph gust slides it and 35 mph tips it over. **Anchor each corner foot** (section 10). |
+| On its legs in wind, **not anchored** | ❌ An estimated 25 mph gust slides it and 34 mph tips it over. **Anchor each corner foot** (section 10). |
 | On its legs in wind, anchored | ✅ About 40 N per anchor at 60 mph |
 | French cleat as first designed | ❌ **Bug, fixed.** The bevels sloped the wrong way and pushed the house away from the fence. Even when correct, a 45° cleat can only resist an outward pull equal to the weight it carries, and this house needs 4–7 times that. Lock screws now carry that pull. |
 
@@ -26,23 +26,29 @@ the proof test at the end.
 
 - **Design load P = 20 kg = 196 N**, applied as a static point load. That covers a 5 kg cat landing with
   about 4 g of impact, or a heavier cat with margin. On top of that, the house's own weight is
-  W ≈ 5–6.5 kg: the 0.6 mm project files slice at 5.7 kg on legs and about 5.8 kg for the parts on a mounted
-  house (4.4 kg with a 0.4 mm nozzle), plus about 0.7 kg of hardware. The checks use W = 65 N where the weight
+  W ≈ 5–6.5 kg: the 0.6 mm project files slice at 5.5 kg for the house on legs (test prints left out) and
+  about 5.8 kg for the parts on a fence-mounted house, 6.5 kg on a tree with its tree plate (4.4 kg with a
+  0.4 mm nozzle), plus about 0.7 kg of hardware. The checks use W = 65 N where the weight
   loads a part (the mount and brackets) and W = 50 N, the lightest house, where it holds the house down (wind).
 - **Material: printed ASA**, roughly 35 MPa tensile strength in the print plane and about 20 MPa across
   layers (typical datasheet values). Allow **×0.6 for 60 °C** and a **safety factor of 2**. That gives
   allowable stress of **≈ 10 MPa** in the print plane and **≈ 6 MPa** across layers.
 - **The ×0.6 assumes a light-coloured part near 60 °C.** The roof (white) and walls (grey) fit that. The green
-  trim colour of the renders and project files does not: a mid-green part in full sun runs hotter than a white
-  one, and ASA loses strength faster as it nears its softening point (95–100 °C). The trim colour covers the
-  load-bearing mount parts (house cleat, standoff, mount cleat, tree plate), the landing, the tunnel and the
-  printed brackets. Taking ×0.5 for those instead of ×0.6 (an assumption, not a measured value) puts their
-  allowable at **≈ 8 MPa**. Against that, four green parts come close: the landing ledge's web (8.3 MPa,
+  trim colour of the renders does not: a mid-green part in full sun runs hotter than a white one, and ASA
+  loses strength faster as it nears its softening point (95–100 °C). In the renders the trim colour covers the
+  load-bearing mount parts (house cleat, standoff, post cleat, tree plate), the landing, the tunnel and the
+  printed brackets. The project files (2026-12-12) put the mount parts, the landing ledges and the printed
+  brackets on the grey filament; the tunnel bodies, the on-legs ramp and the trim stay green. Taking ×0.5 for those instead of ×0.6 (an assumption, not a measured value) puts their
+  allowable at **≈ 8 MPa**. Against that, four parts shown green in the renders come close: the landing ledge's web (8.3 MPa,
   section 5), the tunnel floor (8.2 MPa, section 7, shaded by the tunnel roof), the on-legs ramp slab (8 MPa,
   section 9, shaded) and the printed brackets (7.5 MPa, section 2b). These are short loads and the safety
   factor of 2 is still inside the allowable, so they are not failures, but the margin is thin. **For a mounted
   build, print the mount parts, the landing and the printed brackets in a light colour (the wall grey or the
-  roof white), or keep them in shade.**
+  roof white, as the project files do), or keep them in shade.**
+- **Wall thickness.** The checks take a printed wall's shell as 4 perimeters of 0.42 mm (1.7 mm each side,
+  the 0.4 mm nozzle). The 0.6 mm project files print the corner modules with 3 walls of 0.62 mm, 1.9 mm each
+  side (3.7 mm of shell in a 5 mm wall), and every other part with 4 × 0.62 mm = 2.5 mm, so every shell is at
+  least as thick as assumed.
 - **The allowables are for short loads** (a cat landing, a proof test). ASA creeps when hot, so a load that
   is there all the time, such as the mounted house's own weight on the cleats and brackets, should stay well
   below them: a few MPa at most. The everyday load (the house plus a resting 5 kg cat) is about a quarter of
@@ -189,8 +195,8 @@ Check, 20 kg (196 N) at mid-span, 420 mm between the seam bolts, simply supporte
   edge, 5.1 MPa at the top. ✅ Deflection about 1.8 mm (E = 2 000 MPa).
 - Each end takes 98 N: about 4.9 MPa of bearing on the end plate at the seam bolt with one bolt, half that
   shared between the two. ✅
-- Not printed or tested yet, and creep under a hot roof isn't covered: it carries no load until something
-  stands on the ridge, so that matters less than for the brackets.
+- Printed and fitted; not yet proof-tested (end of this file). Creep under a hot roof isn't covered: it carries
+  no load until something stands on the ridge, so that matters less than for the brackets.
 - A metal alternative: a 430 × 65 × 3 mm aluminium flat bar on edge against the same flange faces, its top
   corners cut about 22 × 25 mm to clear the rafters, with Ø4.5 holes at y = ±210 mm, z = 245 and 255.
 
@@ -219,13 +225,14 @@ holds it but its own web along the wall line and the gussets under it.
 
 - **Front and back seam bolts** (M4) carry the far half of the house as a cantilever (≈ 46 N·m over a
   240 mm couple between the bolts at 5 and 245 mm, ≈ 190 N in total, far below an M4's shear strength). ✅
-  Two per side seam, two at the front and three at the back are enough (the owner's assembly, 2026-12-06).
+  Two per side seam, two at the front and three at the back are enough (checked on an assembled house, 2026-12-06).
 - **House cleat and standoff bolts** (8 × M5 each) carry the vertical shear, about 250 N in total. Bearing
   on the 5 mm wall is about 1.2 MPa. ✅
 
 ## 7. Entrance tunnel (optional)
 
-Added 2026-11-23. A box 150 mm wide inside, bolted to the wall through 4 of the door's M4 holes. Mounted,
+Added 2026-11-23. A box 150 mm wide inside, bolted to the wall with four M4 × 30 on the door's bolt circle, 40°
+above and below the horizontal each side (since 2026-12-12 on the mounted tunnel too; see section 9). Mounted,
 its floor also rests on the landing. The plate stresses use the circular-plate formula for a point load
 on a simply supported plate: σ = 3P / (2π t²) × [(1 + ν) ln(a / r₀) + 1], with P = 196 N, ν = 0.35 and a
 paw of r₀ ≈ 15 mm.
@@ -244,7 +251,10 @@ paw of r₀ ≈ 15 mm.
   so the real stress is lower.
 - **Door bolts on legs:** the tunnel stands on its own base and the bolts only hold it to the wall. See
   section 9.
-- **Mounted, tipping over the landing's edge:** about 120 N on the door bolts. ✅
+- **Mounted, tipping over the landing's edge:** 20 kg on the floor's outer edge, 60 mm past the landing's
+  edge, is about 12 N·m about that edge. The bolts resist it in tension, in proportion to their height above it:
+  the upper pair, 140 mm up, take about 40 N each and the lower pair, 20 mm up, about 6 N each, under 100 N in
+  all. ✅ (Until 2026-12-12 only one bolt passed through the mounted body, level with the door centre.)
 
 ## 8. On legs: wide feet
 
@@ -256,7 +266,7 @@ paw of r₀ ≈ 15 mm.
 ## 9. On legs: the tunnel on its vaulted base
 
 Redesigned 2026-12-05 (see [TUNNEL.md](TUNNEL.md)). It replaces the deck frame of 2026-11-29 and the V-belly and
-keel before it. Not yet proof-tested.
+keel before it. Not yet fitted to a house, and not yet proof-tested (end of this file).
 
 The load path is landing floor → base (vaults → pillars → feet) → ground. The tunnel stands on its own; the
 house bolts only hold it against the wall. The checks use the 20 kg design load (196 N) from a landing on one
@@ -305,9 +315,9 @@ wind speed below as good to about ±30 %.
 
 - **Wind pressure.** q = 0.613 · V² N/m² (V in m/s, air at sea level). Force = q · C · A.
 - **The house** (no tunnel, on its legs):
-  - weight W ≈ 50 N (5.1 kg, the lightest case: printed with a 0.4 mm nozzle). The 0.6 mm print, 5.7 kg plus
-    hardware, is about 64 N, which raises every wind speed below by about 13 % (sliding about 28 mph,
-    tipping about 38 mph): still well inside a thunderstorm;
+  - weight W ≈ 50 N (5.1 kg, the lightest case: printed with a 0.4 mm nozzle). The 0.6 mm print, 5.5 kg plus
+    0.7 kg of hardware, is about 61 N, which raises every wind speed below by about 10 % (sliding about
+    27 mph, tipping about 37 mph): still well inside a thunderstorm;
   - side area, wind on an eave wall: the wall below the eave, 0.44 × 0.155 m, plus the roof slope above it,
     0.545 × 0.18 m: **A ≈ 0.17 m²**, about 0.18 m² with the legs. Wind on a gable meets less (about 0.13 m²);
   - centre of pressure about **h ≈ 0.24 m** above the ground (the wall part's centre is 0.14 m up, the roof
@@ -354,9 +364,9 @@ wind speed below as good to about ±30 %.
 1. **Floor.** With the house assembled (and mounted, if you're mounting it), put a 20 kg sandbag or a stack
    of books on a board on the floor centre for 10 minutes. Look for cracking at the floor seams and keys,
    and check that the floor doesn't sag by more than a few millimetres.
-2. **Ledge.** Hang or set 10 kg on the outer edge of the ledge for 10 minutes (on the porch's outer corner
-   too, if it runs past the house corner). With the tunnel, also set 10 kg on its floor at the mouth and on
-   the middle of its roof.
+2. **Ledge and tunnel.** Mounted: hang or set 10 kg on the outer edge of the ledge for 10 minutes (on the
+   porch's outer corner too, if it runs past the house corner). With the tunnel, on legs or mounted, also set
+   10 kg on its floor at the mouth and on the middle of its roof.
 3. **Roof.** Press firmly at the middle of the standing seam on each slope.
 4. **Ridge.** With the lid latched, set 10 kg (a sandbag across the ridge, on a folded towel) on the ridge at the
    saddle, halfway between the gables, for 10 minutes. Sight along the ridge from a gable end: it should stay

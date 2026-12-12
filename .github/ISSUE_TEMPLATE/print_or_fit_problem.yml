@@ -7,7 +7,7 @@ body:
     attributes:
       label: Part or step
       description: The part name (as in stl/ or the README parts table) or the assembly step
-      placeholder: prop_clip, or "Stage 4, step 16"
+      placeholder: prop_clip, or "Assembly step 10"
     validations:
       required: true
   - type: textarea

@@ -81,7 +81,7 @@ hinge_r = 5;         // knuckle radius
 hinge_pin = 4.5;     // hole for a 4 mm stainless rod or M4 threaded rod
 hinge_seg = 18;      // knuckle length
 hinge_gap = 0.6;
-hinge_stop = 134;    // stop-ear design angle: the lid comes to rest at about 118 degrees, past its ~111 degree balance point (126 stopped it at ~109; 2026-11-25)
+hinge_stop = 134;    // stop-ear design angle: the lid comes to rest at about 117 degrees, past its ~111 degree balance point (126 stopped it at ~109; 2026-11-25)
 latch_x = 150;       // keeper position from the centre line (on the lid side)
 latch_pivot_x = 115; // hook pivot: the M4 hole in the gable wall (the turn button's until 2026-12-09)
 latch_pivot_z = 204.5;
@@ -186,8 +186,8 @@ tun_base_foot_h = 14;           //   and height of the flare (45 degrees or stee
 tun_base_crown = 4;             // thickness left over the vaults' crown
 tun_base_inset = 1;             // the base stands this far in from the landing's faces (a drip edge)
 tun_base_spring = 26;           // height above the ground where the arches leave the pillars
-tun_bolt_a = 40;                // on legs: the four house bolts sit on the door's bolt circle, this many degrees above and below the horizontal
-tun_bolt_slot = 2;              // their holes in the tunnel are upright slots, +/- this much
+tun_bolt_a = 40;                // the tunnel's four house bolts sit on the door's bolt circle, this many degrees above and below the horizontal
+tun_bolt_slot = 2;              // on legs, their holes in the landing box are upright slots, +/- this much
 tun_fit = 0.4;                  // gap left between the box and the ramp at the joint
 tun_siding = true;              // siding grooves and window trim on the tunnel's outer wall, to match the house
 tun_windows = tun_ground;       // clear 2 mm polycarbonate windows in the outer wall (on legs: 70 x 80 openings, panes 78 wide x 88 tall); on by default for the on-legs tunnel
@@ -1242,19 +1242,21 @@ module door_surround(step = true) difference() {
   translate([0, 0, -1]) cylinder(r = door_r, h = 100, $fn = 120);
   // voussoir grooves
   for (a = [7.5 : 15 : 360]) if (sin(a) > -0.55) rotate([0, 0, a]) translate([door_r + 3, -0.6, 4]) cube([R_out - 12 - door_r - 3, 1.2, 10]);
-  for (a = door_ring_bolts(step)) rotate([0, 0, a]) translate([door_r + 14, 0, -1]) cylinder(d = m4, h = 20, $fn = 16);
+  for (a = door_ring_bolts()) rotate([0, 0, a]) translate([door_r + 14, 0, -1]) cylinder(d = m4, h = 20, $fn = 16);
 }
-// the surround's six bolts, by angle on the bolt circle. With the step, its bottom pair is the on-legs tunnel's two
-// lower holes (180 + tun_bolt_a, -tun_bolt_a), which every corner has had since 2026-12-05: until 2026-12-11 it
-// was at 240 and 300 degrees, right behind the step, where neither a bolt head nor a nut can sit. The wall's holes
-// there stay (the mounted tunnel uses them) and are plugged when the surround is fitted.
-function door_ring_bolts(step = true) = step ? [0, 60, 120, 180, 180 + tun_bolt_a, -tun_bolt_a] : [0 : 60 : 300];
+// the surround's six bolts, by angle on the bolt circle, with or without the step. Its bottom pair is the tunnel's
+// two lower holes (180 + tun_bolt_a, -tun_bolt_a), which every corner has had since 2026-12-05. Until 2026-12-11 the
+// stepped surround's pair was at 240 and 300 degrees, right behind the step, where neither a bolt head nor a nut
+// can sit; until 2026-12-12 the mounted one (no step) kept them, but there the one on the landing ledge's side is
+// level with the ledge's plate (1.4 mm below its top), which stands 6 mm off the wall: no head fits on the flange.
+// The wall's holes at 240 and 300 stay and are filled with silicone.
+function door_ring_bolts() = [0, 60, 120, 180, 180 + tun_bolt_a, -tun_bolt_a];
 
 module door_inner_ring() difference() {
   cylinder(r = door_r + 24, h = 4, $fn = 120);
   translate([0, 0, -1]) cylinder(r = door_r, h = 10, $fn = 120);
   for (a = [0 : 60 : 300]) rotate([0, 0, a]) translate([door_r + 14, 0, -1]) cylinder(d = m4, h = 10, $fn = 16);
-  // the on-legs tunnel's four house bolts (the ring is their washer inside the house; the pattern is symmetric)
+  // the tunnel's four house bolts (the ring is their washer inside the house; the pattern is symmetric)
   for (b = tun_bolts) translate([b[0], b[1] - door_z, -1]) cylinder(d = m4, h = 10, $fn = 16);
 }
 
@@ -1296,14 +1298,17 @@ module tunnel_body_world() if (tun_ground) tunnel_landing_world(); else scale([e
         tun_plane() translate([t[0] - 7, t[1] < -tun_wi/2 ? t[1] - 11.5 : t[1] + 7, -26]) cube([14, t[1] < -tun_wi/2 ? 3.5 : 2, 1]);
       }
     }
-    // the doorway, open to the top so the back wall needs no bridge
+    // the doorway, a teardrop with its point above the roof, like the on-legs box: open to the top, so the back wall
+    // needs no bridge, and its 45 degree sides leave room for the two upper house bolts. (Until 2026-12-12 it was
+    // open straight up, and the body used the door ring's holes at 0, 180, 240 and 300 degrees: only the 0 degree
+    // one passed through the body; 240 and 300 were notches in its bottom edge and 180 fell outside its closed end.)
     intersection() {   // above the tunnel floor, so the cut never grazes the floor's underside
-      hull() for (z = [door_z, door_z + 200]) translate([0, -hy + 1, z]) rotate([90, 0, 0]) cylinder(r = door_r, h = relief + tun_t + 2, $fn = 120);
+      translate([0, -hy + 1, door_z]) rotate([90, 0, 0]) linear_extrude(relief + tun_t + 2)
+        hull() { circle(door_r, $fn = 120); translate([0, door_r*sqrt(2)]) square(0.01, center = true); }
       translate([-200, -hy - 50, zf + tun_floor_t]) cube([400, 100, 400]);
     }
-    // the door's bolt pattern (4 of its 6 holes; the top two fall in the open doorway)
-    for (a = [0, 180, 240, 300]) translate([(door_r + 14)*cos(a), -hy + 1, door_z + (door_r + 14)*sin(a)])
-      rotate([90, 0, 0]) cylinder(d = m4, h = relief + tun_t + 2, $fn = 16);
+    // the four house bolts, as on legs (tun_bolts); round holes, since the landing ledge sets the height
+    for (b = tun_bolts) translate([b[0], -hy + 1, b[1]]) rotate([90, 0, 0]) cylinder(d = m4, h = relief + tun_t + 2, $fn = 16);
     // pilot holes for the roof screws
     for (t = tun_tabs) tun_plane() translate([t[0], t[1], -16]) cylinder(d = pilot, h = 17, $fn = 16);
     // floor drains past the doorway
@@ -2181,7 +2186,13 @@ module prop_fit_view() pr_xf() {
   pr_xf() color("#5B6F78") render() peek_window_world();
   pr_xf() color("#E0A030") { render() prop_bracket_world(); render() prop_clip_world(); render() prop_hardware_world(); }
   pr_xf() color(c_trim) render() prop_rod_world(0);
+  // label points (canonical frame: lid on the left)
+  gv_anchor("bracket", [pr_xf_x(-iw/2 + 10), pr_P[1], prop_pz - 25]);
+  gv_anchor("clip", [pr_xf_x(-iw/2 + 8), pr_clip[0], pr_clip[1] - 4]);
+  gv_anchor("front", [pr_xf_x(-iw/2), -idp/2 + 20, 250]);
+  gv_anchor("back", [pr_xf_x(-iw/2), idp/2 - 20, 250]);
 }
+function pr_xf_x(x) = lid_sx < 0 ? x : -x;
 
 // preview only: the propped lid with the rod's head in its socket (roof panels in white, socket and screws in orange,
 // rod in green), cropped round the socket
@@ -2202,7 +2213,320 @@ module drill_view() {
   color("#E0A030") translate([0, -hy - 6, door_z]) rotate([-90, 0, 0]) rotate([0, 0, 180]) scale([-1, 1, 1]) door_drill_jig();
 }
 
+// ---- assembly-guide pictures (preview only; tools/label_renders.py adds the labels, build.sh renders them) ----
+// Every part is wrapped in render(), so OpenSCAD's preview draws it whole; the parts each picture is about are in
+// c_hi, hardware the model does not otherwise draw is in c_steel.
+c_hi = "#E0A030";
+c_steel = "#6E767C";
+// a plain bolt along +z from its head's underside at the origin: head (button, hex, countersunk or none), shank
+module gv_bolt(len, d = 4, head = "hex") {
+  if (head == "hex") translate([0, 0, -0.7*d]) cylinder(r = 0.9*d, h = 0.7*d, $fn = 6);
+  if (head == "button") translate([0, 0, -0.55*d]) scale([1, 1, 0.55*d/(0.95*d)]) sphere(r = 0.95*d, $fn = 24);
+  if (head == "csk") cylinder(d1 = 2*d, d2 = d, h = d/2, $fn = 24);
+  cylinder(d = d, h = len, $fn = 16);
+}
+module gv_nut(d = 4, h = 3.2) cylinder(r = 0.9*d, h = h, $fn = 6);
+module gv_washer(d = 4, t = 0.8) difference() { cylinder(d = 2.2*d, h = t, $fn = 24); translate([0, 0, -1]) cylinder(d = d + 0.4, h = t + 2, $fn = 16); }
+module gv_acorn(d = 4) { gv_nut(d, 0.8*d); translate([0, 0, 0.8*d]) scale([1, 1, 0.8]) sphere(r = 0.8*d, $fn = 24); }
+
+// a point the label script points a leader line at (world mm); slope_w: a point in a slope's frame (u up the
+// slope from the eave, v along the ridge, w out of the roof) in world coordinates
+module gv_anchor(name, p) echo(str("ANCHOR ", name, " ", p[0], " ", p[1], " ", p[2]));
+function slope_w(sx, u, v, w) = let(e = eave_of(sx)) [(sx < 0 ? 1 : -1)*(-xe(e) + u*cos(pitch) - w*sin(pitch)), v, ze(e) + u*sin(pitch) + w*cos(pitch)];
+
+// 1. the closed house on legs, for the glossary of part names
+module glossary_view() {
+  let(L = Lsh_e(eave_of(lid_sx)), Lf = Lsh_e(eave_of(hinge_sx))) {
+    gv_anchor("lid", slope_w(lid_sx, 0.3*L, (yf + ysplit)/2 - 30, roof_t + shingle_t));
+    gv_anchor("fixed", slope_w(hinge_sx, 0.5*Lf, (yf + ysplit)/2 + 20, roof_t + shingle_t));
+    gv_anchor("seam_cap", slope_w(lid_sx, 0.3*L, ysplit, roof_t + seam_h + 2));
+    gv_anchor("seam_end", slope_w(hinge_sx, -1, ysplit, roof_t + seam_h/2));
+    gv_anchor("ridge_front", slope_w(lid_sx, L + 30, (yf + ysplit)/2, roof_t + ridge_t));
+    gv_anchor("ridge_back", slope_w(lid_sx, L + 30, (ysplit + yb)/2, roof_t + ridge_t));
+    gv_anchor("saddle", slope_w(lid_sx, L + 30, ysplit, roof_t + 2*ridge_t + 0.4));
+    gv_anchor("knuckles", slope_w(hinge_sx, u_ax(), yf + 75, w_ax + hinge_r));
+    gv_anchor("gable", [-50, -hy - relief, wall_h + 50]);
+    gv_anchor("hood", [R_out*cos(140), -hy - 5 - hood_depth/2, door_z + R_out*sin(140)]);
+    gv_anchor("step", [-35, -hy - sill_depth + 4, door_z - door_r - 4]);
+    gv_anchor("latch", [lid_sx*latch_pivot_x, -hy - latch_plate[1], latch_pivot_z]);
+  }
+  for (sx = [-1, 1], sy = [-1, 1]) { color(c_wall) render() corner(sx, sy); color(c_roof) render() roof_panel(sx, sy); }
+  color(c_trim) { render() ridge_cap(-1); render() ridge_cap(1); render() ridge_cap(-1, true); }
+  color(c_trim) for (sx = [-1, 1]) render() side_frame(sx) seam_cap_local(eave_of(sx));
+  color(c_trim) render() translate([0, -hy, door_z]) rotate([90, 0, 0]) door_surround();
+  if (hinge_on) color(c_trim) for (f = [true, false]) { render() latch_keeper_world(f); render() latch_hook_world(f); }
+  color(c_leg) for (sx = [-1, 1], sy = [-1, 1]) translate([sx*leg_xy[0], sy*leg_xy[1], zb - leg_h]) render() leg();
+  color(c_trim) for (s = [-1, 1]) { translate([0, s*key_yk, zb]) render() bowtie_key(); translate([s*key_xk, 0, zb]) rotate([0, 0, 90]) render() bowtie_key(); }
+}
+
+// 1b. inside the house under the fixed slope's eave: the corbels its eave screws go into
+module glossary_corbel() {
+  xc = hx - wt - 50;
+  module crop() intersection() { scale([hinge_sx, 1, 1]) translate([hx - 110, -hy - 10, 110]) cube([190, hy - 40, apex]); children(); }
+  module corbels() scale([hinge_sx, 1, 1]) for (y = corbel_ys) translate([xc - 1, y - 12, wall_h - 70]) cube([hx - wt - xc + 1, 24, 200]);
+  color(c_wall) render() crop() difference() { corner(hinge_sx, -1); corbels(); }
+  color(c_hi) render() crop() intersection() { corner(hinge_sx, -1); corbels(); }
+  color(c_roof) render() crop() roof_panel(hinge_sx, -1);
+  gv_anchor("corbel", [hinge_sx*(xc + 25), corbel_ys[0], wall_h - 10]);
+}
+
+// 2. the front wall round the door, from outside: which of its holes on the door's bolt circle each entrance uses.
+// gv_door_step = true: on legs (the surround with its step); false: mounted (the surround without the step, and the
+// outline of the landing ledge's plate, which stands 6 mm off the wall in front of the hole 60 degrees down on its
+// side). Both use the same six holes since 2026-12-12, and both tunnels the four at +/-40 degrees.
+gv_door_step = true;
+module door_bolts_view() {
+  rb = door_r + 14;
+  surround = door_ring_bolts();
+  tunnel = [for (b = tun_bolts) atan2(b[1] - door_z, b[0])];
+  function on(a, list) = len([for (b = list) if (abs(((a - b) % 360 + 540) % 360 - 180) < 0.5) 1]) > 0;
+  module at(a) translate([rb*cos(a), -hy - relief, door_z + rb*sin(a)]) rotate([90, 0, 0]) children();
+  color(c_wall) render() intersection() {
+    union() for (sx = [-1, 1]) corner(sx, -1);
+    translate([-R_out - 60, -hy - 20, door_z - R_out - 45]) cube([2*R_out + 120, 30, 2*R_out + 75]);
+  }
+  // the surround's outline
+  color(c_trim) translate([0, -hy - relief - 0.5, door_z]) rotate([90, 0, 0]) difference() {
+    cylinder(r = R_out, h = 1, $fn = 120); translate([0, 0, -1]) cylinder(r = R_out - 2.5, h = 3, $fn = 120); }
+  for (a = concat([for (a = [0 : 60 : 300]) a], tunnel)) at(a) difference() {
+    union() {
+      if (on(a, surround)) color(c_hi) cylinder(d = 13, h = 1.5, $fn = 32);
+      else if (sin(a) < 0) color("#C8402F") cylinder(d = 13, h = 1.5, $fn = 32);   // below the sealed top half: fill
+      if (on(a, tunnel)) color("#2F6FC8") difference() { cylinder(d = 21, h = 1.2, $fn = 40); translate([0, 0, -1]) cylinder(d = 15, h = 4, $fn = 40); }
+    }
+    translate([0, 0, -1]) cylinder(d = m4, h = 5, $fn = 16);
+  }
+  // the landing ledge's walking plate, as an outline (it stands 6 mm off the wall, so the holes show through)
+  if (!gv_door_step) let(x0 = landing_x0, x1 = R_out + 60, z0 = door_sill - landing_t, z1 = door_sill, w = 2)
+    color("#7A3FA0") translate([0, -hy - relief - 2, 0]) rotate([90, 0, 0]) linear_extrude(1) difference() {
+      translate([x0, z0]) square([x1 - x0, z1 - z0]);
+      translate([x0 + w, z0 + w]) square([x1 - x0, z1 - z0 - 2*w]);
+    }
+  if (!gv_door_step) gv_anchor("ledge", [R_out + 30, -hy - relief, door_sill]);
+  gv_anchor("centre", [0, -hy - relief, door_z]);
+  for (a = concat([for (a = [0 : 60 : 300]) a], tunnel)) gv_anchor(str("h", round((a + 360) % 360)), [rb*cos(a), -hy - relief, door_z + rb*sin(a)]);
+  gv_anchor("outline", [R_out*cos(110), -hy - relief, door_z + R_out*sin(110)]);
+  if (hinge_on) gv_anchor("latch_hole", [lid_sx*latch_pivot_x, -hy - relief, latch_pivot_z]);
+}
+
+// 3. a section across a standing seam at its middle bolt, in the roof's own frame (x up the slope, y along the
+// ridge, z out of the roof): the two panels' upstands, the silicone bead, the seam cap and its bolt. gv_explode = 1
+// pulls them apart, 0 shows them assembled.
+gv_explode = 1;
+module seam_section_view() {
+  e = eave_of(hinge_sx); Lsh = Lsh_e(e); u = Lsh/2; k = gv_explode;
+  module cut() intersection() { translate([u - 45, ysplit - 42, -5]) cube([45, 84, 60]); children(); }
+  color(c_roof) {
+    translate([0, -8*k, 0]) render() cut() panel_local(yf, ysplit - gap, true, e);
+    translate([0, 8*k, 0]) render() cut() panel_local(ysplit + gap, yb, false, e);
+  }
+  color(c_trim) translate([0, 0, 22*k]) render() cut() seam_cap_local(e);
+  // the bead down one face of the upstand (squeezed to a film once the panels are pushed together)
+  if (k > 0) color(c_hi) translate([u - 45, ysplit + gap + 8*k - 1.4, roof_t + seam_h/2]) rotate([0, 90, 0]) cylinder(d = 3, h = 45, $fn = 24);
+  else color(c_hi) translate([u - 45, ysplit - gap, roof_t + 2]) cube([45, 2*gap, seam_h - 2]);
+  hw = seam_t + gap + seam_cap_cl + seam_cap_wall;   // the cap's outer half-width
+  color(c_steel) translate([u, ysplit, roof_t + 10 + 22*k]) {
+    translate([0, -hw - 0.8 - 30*k, 0]) rotate([-90, 0, 0]) gv_bolt(20, 4, "button");
+    translate([0, -hw - 0.8 - 16*k, 0]) rotate([-90, 0, 0]) gv_washer(4);
+    translate([0, hw + 16*k, 0]) rotate([-90, 0, 0]) gv_washer(4);
+    translate([0, hw + 0.8 + 26*k, 0]) rotate([-90, 0, 0]) gv_nut(4);
+  }
+  gv_anchor("front_up", [u - 20, ysplit - gap - seam_t/2 - 8*k, roof_t + seam_h - 4]);
+  gv_anchor("back_up", [u - 20, ysplit + gap + seam_t/2 + 8*k, roof_t + seam_h - 4]);
+  gv_anchor("bead", [u - 15, ysplit + gap + 8*k - 1.4, roof_t + seam_h/2]);
+  gv_anchor("cap", [u - 10, ysplit, roof_t + seam_h + seam_cap_cl + seam_cap_wall + 22*k]);
+  gv_anchor("bolt", [u, ysplit - hw - 30*k + 6, roof_t + 10 + 22*k]);
+  gv_anchor("nut", [u, ysplit + hw + 28*k, roof_t + 10 + 22*k]);
+  gv_anchor("washer_head", [u, ysplit - hw - 0.4 - 16*k, roof_t + 10 + 22*k + 3]);
+  gv_anchor("front_panel", [u - 10, ysplit - 32 - 8*k, roof_t + shingle_t]);
+  gv_anchor("back_panel", [u - 10, ysplit + 32 + 8*k, roof_t + shingle_t]);
+}
+
+// 4. the house seen square to the fixed slope, with its ten roofing screws: three into each gable top, two into the
+// eave corbels under each panel (the hinge-side screw nearest the ridge is left out: it would sit under the knuckles)
+module fixed_slope_view() {
+  glossary_view();
+  scr = [for (p = roof_screws_left) if (!(hinge_on && abs(p[0]) < 50)) p];
+  for (i = [0 : len(scr) - 1]) let(p = scr[i]) scale([-hinge_sx, 1, 1]) screw_xf(p) translate([0, 0, roof_t + shingle_t + 0.6]) {
+    color(c_hi) cylinder(d = 14, h = 2.5, $fn = 32);
+    color(c_steel) translate([0, 0, 2.5]) cylinder(d = 9, h = 3, $fn = 6);
+  }
+  // anchors: g<front|back><n> along the gable tops (n from the eave), e<front|back><n> into the corbels
+  for (i = [0 : len(scr) - 1]) let(p = scr[i], g = abs(abs(p[1]) - (idp/2 + 1.5)) < 0.1,
+      n = g ? len([for (q = scr) if (q[1] == p[1] && abs(q[0]) > abs(p[0])) 1]) : len([for (q = scr) if (abs(abs(q[1]) - (idp/2 + 1.5)) > 0.1 && q[1] < p[1]) 1]))
+    gv_anchor(str(g ? "g" : "e", p[1] < 0 ? "front" : "back", g ? n : (p[1] < 0 ? n : n - 2)),
+              [-hinge_sx*(p[0] - (roof_t + shingle_t + 6)*sin(pitch)), p[1], roof_z(p[0]) + (roof_t + shingle_t + 6)*cos(pitch)]);
+  // the foam tape's line along each gable top, under the slope
+  for (sy = [-1, 1]) for (t = [0, 1, 2]) let(x = [hx - 5, 22, (hx + 17)/2][t])
+    gv_anchor(str("tape", sy < 0 ? "front" : "back", t), [hinge_sx*x, sy*(idp/2 + 1.5), roof_z(x) + roof_t + shingle_t + 0.5]);
+}
+
+// 5. the ridge, pulled apart along the hinge line: the rod out of the knuckles, a washer and an acorn nut at each end,
+// the saddle lifted, the caps' and saddle's bolts above their holes (roof panels cut back to the ridge)
+module hinge_view() {
+  e = eave_of(lid_sx); ue = u_ridge_e(e); k = gv_explode;
+  rod = [yf - 7.5, yb + 7.5]; dr = -110*k;   // the rod's ends as fitted, and how far it is drawn out to the front
+  color(c_roof) for (sx = [-1, 1], sy = [-1, 1]) render() intersection() {
+    roof_panel(sx, sy); translate([-110, -400, 0]) cube([220, 800, 500]); }
+  color(c_trim) { render() ridge_cap(-1); render() ridge_cap(1); }
+  color(c_trim) for (sx = [-1, 1]) render() intersection() {
+    side_frame(sx) seam_cap_local(eave_of(sx)); translate([-110, -400, 0]) cube([220, 800, 500]); }
+  color(c_hi) translate([0, 0, 70*k]) render() ridge_cap(-1, true);
+  color(c_hi) translate([ax_x(), 0, ax_z()]) rotate([-90, 0, 0]) {
+    translate([0, 0, rod[0] + dr]) cylinder(d = 4, h = rod[1] - rod[0], $fn = 16);
+    translate([0, 0, yf - 0.8 + dr - 30*k]) { gv_washer(4); translate([0, 0, -30*k]) rotate([180, 0, 0]) gv_acorn(4); }
+    translate([0, 0, yb + 30*k]) { gv_washer(4); translate([0, 0, 0.8 + 30*k]) gv_acorn(4); }
+  }
+  // bolts: 4 x M4 x 16 through the caps into the lid, 2 x M4 x 20 through the saddle
+  for (v = concat(ridge_hole_vs(true), ridge_hole_vs(false))) let(sad = abs(v - ysplit) < 20)
+    color(sad ? c_hi : c_steel) side_frame(lid_sx) translate([ue, v, roof_t + 0.2 + ridge_t + (sad ? ridge_t + 0.2 : 0) + (sad ? 130 : 45)*k])
+      rotate([180, 0, 0]) gv_bolt(sad ? 20 : 16, 4, "button");
+  gv_anchor("rod", [ax_x(), rod[0] + dr + 60, ax_z()]);
+  gv_anchor("rod_in", [ax_x(), yb - 40, ax_z()]);
+  gv_anchor("nut_front", [ax_x(), yf - 0.8 + dr - 60*k - 4, ax_z()]);
+  gv_anchor("washer_front", [ax_x(), yf - 0.4 + dr - 30*k, ax_z() + 6]);
+  gv_anchor("nut_back", [ax_x(), yb + 0.8 + 60*k + 4, ax_z()]);
+  gv_anchor("washer_back", [ax_x(), yb + 0.4 + 30*k, ax_z() + 6]);
+  gv_anchor("saddle", slope_w(lid_sx, ue + 15, ysplit + 10, roof_t + 2*ridge_t) + [0, 0, 70*k]);
+  let(segs = hinge_segs(yf, ysplit - gap), n = floor(len(segs)/2), a = segs[n][2] == 0 ? segs[n] : segs[n + 1], b = segs[n][2] == 1 ? segs[n] : segs[n + 1]) {
+    gv_anchor("knuckle_fixed", slope_w(hinge_sx, u_ax(), (a[0] + a[1])/2, w_ax + hinge_r));
+    gv_anchor("knuckle_cap", slope_w(hinge_sx, u_ax(), (b[0] + b[1])/2, w_ax + hinge_r));
+  }
+  gv_anchor("cap_front", slope_w(lid_sx, ue - 10, (yf + ysplit)/2 - 40, roof_t + ridge_t + 0.2));
+  gv_anchor("cap_back", slope_w(lid_sx, ue - 10, (ysplit + yb)/2 + 40, roof_t + ridge_t + 0.2));
+  for (i = [0 : 2]) gv_anchor(str("bolt_front", i), slope_w(lid_sx, ue, ridge_hole_vs(true)[i], roof_t + 0.2 + ridge_t + (i == 2 ? 130 + 2*ridge_t : 45)*k + 4));
+  for (i = [0 : 2]) gv_anchor(str("bolt_back", i), slope_w(lid_sx, ue, ridge_hole_vs(false)[i], roof_t + 0.2 + ridge_t + (i == 0 ? 130 + 2*ridge_t : 45)*k + 4));
+  gv_anchor("lid", slope_w(lid_sx, Lsh_e(e) - 60, (yf + ysplit)/2, roof_t + shingle_t));
+  gv_anchor("fixed", slope_w(hinge_sx, Lsh_e(eave_of(hinge_sx)) - 60, (ysplit + yb)/2, roof_t + shingle_t));
+}
+
+// 6. a roof latch on the front gable, from outside: the keeper under the lid's overhang, the hook on its bolt.
+// gv_latch_open turns the hook open (up towards the ridge) as it is to lift the lid
+gv_latch_open = false;
+module latch_view() {
+  rot = gv_latch_open ? latch_open : 0; c = latch_chan;
+  module crop(y0 = -hy - 90) intersection() { latch_frame(true) translate([-215, y0, 140]) cube([170, 160, 170]); children(); }
+  color(c_wall) render() crop() corner(lid_sx, -1);
+  color(c_roof) render() crop() roof_panel(lid_sx, -1);
+  color(c_trim) render() crop() ridge_cap(-1);
+  color(c_hi) render() latch_keeper_world(true);
+  color("#3C8DC8") render() latch_hook_world(true, rot);
+  // the bolt: head and washer in the hook's cup; behind the hook a washer, a nyloc and the EPDM sealing washer
+  latch_frame(true) translate([lp[0], -hy - latch_plate[0], lp[1]]) rotate([90, 0, 0]) {
+    color(c_steel) { translate([0, 0, c + 0.8]) rotate([180, 0, 0]) gv_bolt(25, 4, "button"); translate([0, 0, c]) gv_washer(4);
+                     translate([0, 0, -0.8]) gv_washer(4); translate([0, 0, -0.8 - 4]) gv_nut(4, 4); }
+    color("#2A2A2A") translate([0, 0, -latch_plate[0]]) cylinder(d = 9, h = latch_plate[0] - 4.8, $fn = 24);
+  }
+  latch_frame(true) {
+    gv_anchor("hook", [lp[0] + lpol(19, 12 - rot)[0], -hy - latch_plate[1], lp[1] + lpol(19, 12 - rot)[1]]);
+    gv_anchor("bolt", [lp[0], -hy - latch_plate[0] - c - 3, lp[1]]);
+    gv_anchor("pin", [lp[0] + lpol(latch_pin[0], latch_pin[1])[0], -hy - latch_pin_top, lp[1] + lpol(latch_pin[0], latch_pin[1])[1]]);
+    gv_anchor("keeper", [-latch_x + 22, -hy - latch_web[1], 222]);
+    gv_anchor("lid", [-70, yf, roof_z(70) + roof_t/2 + 4]);
+    gv_anchor("wall", [-80, -hy - relief, 170]);
+  }
+}
+
+// 7. a corner leg cut through its bolt: the M6 x 70 countersunk down through the floor, its nyloc in the foot's hex
+// pocket (front left leg, cut square to the front wall and seen from the front)
+module leg_section_view() {
+  p = [-leg_xy[0], -leg_xy[1]];
+  module cut() intersection() { translate([p[0] - 70, p[1], zb - leg_h - 5]) cube([150, 120, leg_h - zb + 25]); children(); }
+  color(c_wall) render() cut() corner(-1, -1);
+  color(c_leg) render() cut() translate([p[0], p[1], zb - leg_h]) leg();
+  color(c_hi) render() cut() translate([p[0], p[1], 0]) {
+    rotate([180, 0, 0]) gv_bolt(70, 6, "csk");
+    translate([0, 0, zb - leg_h + leg_nut_h - 8]) difference() { cylinder(r = 10/sqrt(3), h = 8, $fn = 6); translate([0, 0, -1]) cylinder(d = 6, h = 10, $fn = 16); }
+  }
+  gv_anchor("head", [p[0] + 4, p[1], -1.5]);
+  gv_anchor("shank", [p[0], p[1], zb - 25]);
+  gv_anchor("nut", [p[0] + 4, p[1], zb - leg_h + leg_nut_h - 4]);
+  gv_anchor("floor", [p[0] + 50, p[1], zb + slab_t/2]);
+  gv_anchor("leg", [p[0] - 15, p[1], zb - 22]);
+  gv_anchor("foot", [p[0] + 30, p[1], zb - leg_h + 6]);
+  gv_anchor("ground", [p[0] + 45, p[1], zb - leg_h]);
+}
+
+// 8. a glazed window from inside, pulled apart along its four M3 bolts: the pane (with its four notches) into the
+// pocket, the retainer over it, a nut in each of the retainer's pockets (front window on the left wall)
+module window_view() {
+  ac = peek_ac(-1, -1); k = gv_explode;
+  bolts = [for (dx = [-1, 1], dz = [-1, 1]) [ac + dx*(win_w/2 + 3), win_zc + dz*(win_h/2 - 10)]];
+  face_xf(3) {
+    color(c_wall) render() intersection() { translate([ac - 95, -wt - 2, win_zc - 82]) cube([190, wt + relief + 6, 164]);
+                                             rotate([0, 0, -90]) translate([hx, 0, 0]) corner(-1, -1); }
+    color("#9CCDE3", 0.75) translate([0, -40*k, 0]) render() difference() {
+      translate([ac - win_w/2 - 3.5, -wt + 0.01, win_zc - win_h/2 - 3.5]) cube([win_w + 7, pane_t - 0.02, win_h + 7]);
+      for (b = bolts) translate([b[0], -wt - 1, b[1]]) rotate([-90, 0, 0]) cylinder(d = 4, h = pane_t + 2, $fn = 16);
+    }
+    color(c_hi) translate([0, -80*k, 0]) render() translate([ac, -wt, win_zc]) rotate([90, 0, 0]) window_retainer();
+    color(c_steel) for (b = bolts) translate([b[0], 0, b[1]]) {
+      translate([0, relief, 0]) rotate([90, 0, 0]) gv_bolt(12, 3, "button");
+      translate([0, -wt - 3 - 110*k, 0]) rotate([90, 0, 0]) rotate([0, 0, 30]) gv_nut(3, 2.4);
+      if (k > 0) translate([0, -wt - 3, 0]) rotate([90, 0, 0]) cylinder(d = 0.7, h = 110*k, $fn = 8);   // where it goes
+    }
+  }
+  function w(p) = [-hx - p[1], p[0], p[2]];   // face 3's frame to world
+  gv_anchor("pane", w([ac + 31, -wt - 40*k + 1, win_zc]));
+  gv_anchor("notch", w([bolts[3][0] - 1, -wt - 40*k + 1, bolts[3][1] + 2]));
+  gv_anchor("retainer", w([ac, -wt - 3 - 80*k, win_zc + win_h/2 + 5]));
+  gv_anchor("nut", w([bolts[1][0], -wt - 5.4 - 110*k, bolts[1][1]]));
+  for (i = [2, 3]) gv_anchor(str("bolt", i), w([bolts[i][0], -wt - 3, bolts[i][1]]));
+  gv_anchor("pocket", w([ac - win_w/2 - 2, -wt, win_zc]));
+  gv_anchor("wall", w([ac + 70, -wt, win_zc - 60]));
+}
+
+// 9. the optional ridge beam at the back gable, seen from the front, cut across the ridge in two steps: near the
+// ridge through the beam's lap bolt (seam flanges, end plate, beam, and the plate's bolts behind), further out
+// through a tab bolt (the bolt down through the fixed slope). The fixed slope is drawn on its foam (rb_foam above
+// the model's seat), as the beam is.
+module ridge_beam_view() {
+  yc = rb_scr_ys[3]; ys = rb_lap[0][0]; xs = 25;
+  nrm = [hinge_sx*sin(pitch), 0, cos(pitch)];
+  module crop() intersection() {
+    scale([hinge_sx, 1, 1]) union() { translate([-70, ys, 215]) cube([70 + xs, idp/2 - ys, apex]);
+                                       translate([xs, yc, 215]) cube([110, idp/2 - yc, apex]); }
+    children(); }
+  color(c_wall) for (sx = [-1, 1]) render() crop() corner(sx, 1);
+  color(c_roof) render() crop() roof_panel(lid_sx, 1);
+  color(c_roof) translate(rb_foam*nrm) render() crop() roof_panel(hinge_sx, 1);
+  color(c_trim) render() crop() ridge_cap(1);
+  color(c_hi) render() crop() scale([hinge_sx, 1, 1]) ridge_beam_local();
+  color("#3C8DC8") render() crop() scale([hinge_sx, 1, 1]) for (sy = [-1, 1]) scale([1, sy, 1]) ridge_beam_end_local();
+  color(c_steel) render() crop() {
+    // plate to seam flanges (heads on the far flange's face), beam to plate, tab bolts down through the roof
+    for (b = [[rb_bolt, 25], [rb_bolt2, 20]]) translate([-hinge_sx*(gap + flange_t + 0.8), b[0][0], b[0][1]]) rotate([0, hinge_sx*90, 0]) { gv_bolt(b[1], 4); translate([0, 0, -0.8]) gv_washer(4); translate([0, 0, 2*(gap + flange_t) + rb_end_t + 0.8]) gv_nut(4); }
+    for (p = rb_lap) translate([hinge_sx*(rb_x0 - 0.8), p[0], p[1]]) rotate([0, hinge_sx*90, 0]) { gv_bolt(20, 4); translate([0, 0, rb_end_t + rb_t + 0.8]) gv_nut(4); }
+    for (y = rb_scr_ys) if (y > yc - 15) translate(rb_foam*nrm) scale([-hinge_sx, 1, 1]) screw_xf([-rb_scr_x, y]) translate([0, 0, roof_t + shingle_t + 0.6 + 1.5]) rotate([180, 0, 0]) {
+      gv_bolt(25, 4, "button"); translate([0, 0, -1.5]) cylinder(d = 12, h = 1.5, $fn = 24);
+      let(t = roof_t + shingle_t + 0.6 + 1.5 - (rb_foam - rb_clear - rb_tab[2])) translate([0, 0, t]) { gv_washer(4); translate([0, 0, 0.8]) gv_nut(4); } }
+  }
+  gv_anchor("flange", [-hinge_sx*(gap + flange_t/2), idp/2 - 2, 228]);
+  gv_anchor("plate", [hinge_sx*(rb_x0 + rb_end_t/2), ys, 250]);
+  gv_anchor("beam", [hinge_sx*(rb_x1 + rb_t/2), ys, 270]);
+  gv_anchor("bolt245", [-hinge_sx*(gap + flange_t + 4), rb_bolt[0], rb_bolt[1]]);
+  gv_anchor("bolt255", [-hinge_sx*(gap + flange_t + 4), rb_bolt2[0], rb_bolt2[1]]);
+  gv_anchor("lap", [hinge_sx*(rb_x1 + rb_t + 2), ys, rb_lap[0][1]]);
+  gv_anchor("step", [hinge_sx*xs, ys, 225]);
+  gv_anchor("step_top", [hinge_sx*xs, ys, roof_z(xs) + roof_t + shingle_t + 12]);
+  gv_anchor("tabbolt", [hinge_sx*rb_scr_x, yc, roof_z(rb_scr_x) - 14]);
+  gv_anchor("tab", [hinge_sx*(rb_scr_x - 22), yc, roof_z(rb_scr_x - 22) - 1]);
+  gv_anchor("washer", [hinge_sx*(rb_scr_x - 6), yc, roof_z(rb_scr_x - 6) + roof_t + shingle_t + 4]);
+  gv_anchor("fixed", [hinge_sx*100, yc + 20, roof_z(100) + roof_t + shingle_t + rb_foam]);
+  gv_anchor("lid", [-hinge_sx*45, yc + 20, roof_z(45) + roof_t + shingle_t]);
+}
+
 if (part == "assembly") assembly();
+else if (part == "ridge_beam_view") ridge_beam_view();
+else if (part == "window_view") window_view();
+else if (part == "leg_section_view") leg_section_view();
+else if (part == "latch_view") latch_view();
+else if (part == "hinge_view") hinge_view();
+else if (part == "fixed_slope_view") fixed_slope_view();
+else if (part == "seam_section_view") seam_section_view();
+else if (part == "door_bolts_view") door_bolts_view();
+else if (part == "glossary_view") glossary_view();
+else if (part == "glossary_corbel") glossary_corbel();
 else if (part == "tunnel_view") tunnel_view();
 else if (part == "tunnel_exploded") tunnel_exploded();
 else if (part == "tunnel_plates") tunnel_plates();

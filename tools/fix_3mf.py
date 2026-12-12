@@ -5,14 +5,17 @@ The command line writes every setting into Metadata/project_settings.config, but
 built-in profile, so it silently reloads the plain profile (no supports, 2 walls, ...). This script fills in
 the list by comparing with the built-in profiles.
 
-Supports are built into the parts (breakaway combs and lattices in cat_house.scad), so slicer supports stay off.
-Only the hinge test coupon, the ridge caps and the on-legs landing box (its window heads) get slicer supports; any per-object support switched on
-by an older version of this script is removed from the other parts.
+Supports are built into the parts (breakaway combs and lattices in cat_house.scad), so slicer supports stay off
+globally. Only the hinge test coupon, the ridge caps and the on-legs landing box (its window heads) get slicer supports,
+set on those parts; any per-object support switched on by an older version of this script is removed from the other
+parts. It also sets the other per-part settings (PART_SETTINGS: 3 walls on the corners, solid prop rod parts, the
+printed brackets' 6 walls and 40 % infill) and the filament colours: one colour per file, or per filament slot in the
+three-colour build files (grey walls, white roof, green trim), where each plate prints with one slot.
 
 It also blanks the Bambu account number Bambu Studio writes into a project it saves (DesignerUserId, ...).
 Stops with an error, before writing, if a file is not laid out as expected.
 
-Usage: python3 -I tools/fix_3mf.py release/*.3mf
+Usage: python3 -I tools/fix_3mf.py release/*.3mf   (*_sliced.3mf files are skipped)
 """
 import json, os, re, sys, zipfile
 
@@ -35,20 +38,35 @@ FORCE = ['brim_type', 'brim_width', 'enable_support', 'support_type', 'wall_loop
 FORCE_FILAMENT = ['activate_air_filtration', 'during_print_exhaust_fan_speed', 'complete_print_exhaust_fan_speed']
 # printer settings we change: the H2D's cooling filter (it has no "air filtration" of its own)
 MACHINE_SET = {'cooling_filter_enabled': '1'}
-# filament colour shown in Bambu Studio, by project file: white roof, grey walls, green trim, black ASA-CF pane guides.
-# GREEN is the owner's green ASA as saved from Bambu Studio (2026-12-06). Only the first filament, the one the parts
-# print with, is set: other filaments a file was saved with (the printer's AMS spools) keep their own colours.
-GREEN = '#00A6A0'
-COLOURS = [('_roof', '#FFFFFF'), ('_walls', '#A7ABAD'), ('_trim', GREEN), ('_tunnel_body', GREEN), ('_ridge_beam', GREEN),
-           ('_test_coupons', '#FFFFFF'), ('_test_key', GREEN), ('_test_breakaway', '#A7ABAD'), ('_pane_jig', '#000000'),
-           # the all-in-one files: the trim colour; the printed brackets in the wall grey (print them light, STRUCTURAL.md)
-           ('_on_legs.', GREEN), ('_mounted.', GREEN), ('_entrance_tunnel.', GREEN), ('_printed_brackets', '#A7ABAD')]
+# filament colours shown in Bambu Studio, by project file. GREEN is the owner's green ASA as saved from Bambu Studio
+# (2026-12-06). The build files have three filament slots, grey walls, white roof and green trim, set by
+# tools/merge_3mf.py plate by plate (the load-bearing mount parts, the landing ledge and the printed brackets print
+# in the wall grey: STRUCTURAL.md asks for a light colour on them);
+# the other files print with their first filament, and any other filament a file was saved with (the printer's AMS
+# spools) keeps its own colour.
+GREEN, GREY, WHITE = '#00A6A0', '#A7ABAD', '#FFFFFF'
+THREE = [GREY, WHITE, GREEN]
+COLOURS = [('_on_legs.', THREE), ('_on_legs_tunnel.', THREE), ('_mounted.', THREE), ('_mounted_tunnel.', THREE),
+           ('_pane_jig', ['#000000'])]
 # Brim rule (ASA): every part gets the project's 5 mm outer brim against warping. A part taller than 100 mm whose
 # first layer covers less than 40 % of its footprint gets 8 mm, and less than 15 % gets 10 mm, set on the part
 # itself. Measured 2026-11-26: ridge caps 272 mm tall on 8 %; 10 mm wasn't enough for them, 30 mm held (trim1,
 # 2026-12-05), whether printed as the pair or one by one. The on-legs tunnel's parts (2026-12-05 redesign) keep
 # the 5 mm: the landing box sits on 91 % of its footprint, the ramp on 75 % and the base, upside down, on 78 %.
-BRIM = {'ridge_front.stl': 30, 'ridge_back.stl': 30, 'ridge_pair.stl': 30, 'hinge_cap.stl': 8, 'leg.stl': 6}
+# The fixed roof panels, 312 mm long on the bed, and the pane guides' 310 mm strips keep 3 and 4 mm so the brim stays
+# 1 mm inside the 320 mm bed (2026-12-12; the slicer had been cutting their 5 mm brim off at the bed's edge).
+BRIM = {'ridge_front.stl': 30, 'ridge_back.stl': 30, 'ridge_pair.stl': 30, 'hinge_cap.stl': 8, 'leg.stl': 6,
+        'roof_fr.stl': 3, 'roof_br.stl': 3, 'pane_jig_strip97.stl': 4, 'pane_jig_strip88.stl': 4}
+# Other settings set on the parts themselves, by part name: the corner modules print with 3 walls (STRUCTURAL.md;
+# it keeps the grey within 3 spools), the prop rod's parts solid, the printed brackets with 6 walls, 6 top and bottom
+# layers and 40 % infill (STRUCTURAL.md, 2b). Everything else takes the project's 4 walls and 15 % infill.
+CORNER = [('wall_loops', '3')]
+SOLID = [('sparse_infill_density', '100%')]
+PART_SETTINGS = {'corner_fl.stl': CORNER, 'corner_bl.stl': CORNER, 'corner_fr.stl': CORNER, 'corner_br.stl': CORNER,
+                 'corner_fr_mount.stl': CORNER, 'corner_br_mount.stl': CORNER, 'corner_fl_away.stl': CORNER,
+                 'prop_rod.stl': SOLID, 'prop_socket.stl': SOLID, 'prop_bracket.stl': SOLID, 'prop_clip.stl': SOLID,
+                 'support_bracket.stl': [('wall_loops', '6'), ('top_shell_layers', '6'), ('bottom_shell_layers', '6'),
+                                         ('sparse_infill_density', '40%')]}
 # Sparser infill where the walls carry the load and the infill only holds up the top skin: the on-legs tunnel's base
 # (four pillars and two vaults, printed upside down).
 INFILL = {'tunnel_base.stl': 5}
@@ -135,8 +153,7 @@ def fix(path):
     for info, data in items:
         if info.filename == 'Metadata/project_settings.config':
             cfg = json.loads(data)
-            if not names & NEEDS_SUPPORT:   # supports are built into the parts: none from the slicer
-                cfg['enable_support'] = '0'
+            cfg['enable_support'] = '0'   # supports are built into the parts; the few slicer ones are set per part
             # the command line records the extruders' nozzle as 0.4 whatever the profile; Bambu Studio sees the
             # mismatch with the printer and reloads its default settings (2 walls, 3 shells, grid...), so match it
             if cfg.get('nozzle_diameter'):
@@ -155,11 +172,13 @@ def fix(path):
             fils = cfg.get('filament_settings_id') or []
             f = [diff_keys(cfg, flatten('filament', n)) if n in index('filament') else '' for n in fils]
             f = [';'.join(sorted(set(filter(None, x.split(';'))) | {k for k in FORCE_FILAMENT if k in cfg})) for x in f]
-            for key, colour in COLOURS:
+            for key, colours in COLOURS:
                 if key in os.path.basename(path):
+                    if len(colours) > 1 and len(fils) != len(colours):
+                        fail(f'{len(fils)} filaments, but {len(colours)} colours in COLOURS')
                     for k in ('filament_colour', 'filament_multi_colour'):
                         if cfg.get(k):
-                            cfg[k] = [colour] + list(cfg[k][1:])
+                            cfg[k] = list(colours) + list(cfg[k][len(colours):])
             for k, v in MACHINE_SET.items():
                 if k in cfg:
                     cfg[k] = v
@@ -193,6 +212,9 @@ def fix(path):
                 if name in INFILL:
                     block = re.sub(r'\n\s*<metadata key="sparse_infill_density" value="[^"]*"/>', '', block)
                     kv += [('sparse_infill_density', f'{INFILL[name]}%')]
+                for k, v in PART_SETTINGS.get(name, []):
+                    block = re.sub(r'\n\s*<metadata key="%s" value="[^"]*"/>' % k, '', block)
+                    kv.append((k, v))
                 if not kv:
                     return block
                 extra = ''.join(f'\n    <metadata key="{k}" value="{v}"/>' for k, v in kv)
@@ -201,6 +223,14 @@ def fix(path):
             text, n = re.subn(r'<object id="(\d+)">.*?</object>', add, text, flags=re.S)
             if not n:
                 fail('no <object id="..."> in Metadata/model_settings.config')
+            # each plate prints with one filament slot (a plate never changes filament part-way through)
+            ext = {m.group(1): re.search(r'<metadata key="extruder" value="(\d+)"', m.group(0)).group(1)
+                   for m in re.finditer(r'<object id="(\d+)">.*?</object>', text, re.S) if 'key="extruder"' in m.group(0)}
+            for pb in re.findall(r'<plate>.*?</plate>', text, re.S):
+                slots = {ext.get(o, '1') for o in re.findall(r'<metadata key="object_id" value="(\d+)"/>', pb)}
+                if len(slots) > 1:
+                    pid = re.search(r'plater_id" value="(\d+)"', pb).group(1)
+                    fail(f'plate {pid} uses filaments {sorted(slots)}')
             hits = len(re.findall(r'<metadata key="enable_support" value="1"/>', text))
             brims = len(re.findall(r'<metadata key="brim_width" value="\d+"/>', text))
             if hits or brims:
@@ -220,4 +250,6 @@ def fix(path):
 
 
 for p in sys.argv[1:]:
+    if p.endswith('_sliced.3mf'):   # a sliced copy (git-ignored), not a project file
+        continue
     fix(p)

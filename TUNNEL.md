@@ -1,10 +1,13 @@
-# The on-legs entrance tunnel: redesign of 2026-12-05
+# The on-legs entrance tunnel: design notes
 
 This note covers the tunnel that goes with the house on its legs (`mount = "none"`, `door_tunnel = true`): why it
-was redesigned, what was considered, what was chosen, how it bolts to the house, where to drill corners that are
-already printed, and what to reprint. The mounted tunnel (on the landing ledge) is unchanged.
+was redesigned on 2026-12-05, what was considered, what was chosen and how it bolts to the house. The last section
+is for houses printed before that date: where to drill their corners and what to reprint. The mounted tunnel (on
+the landing ledge) kept its shape; since 2026-12-12 it bolts to the house through the same four holes, with the
+same doorway outline in its back wall (see the [README's Entrance tunnel](README.md#entrance-tunnel-optional), Fitting).
 
-Not yet test-printed. The numbers below come from the model, `tools/overhang_check.py` and a Bambu Studio slice.
+Not yet fitted to a house, and not yet proof-tested. The numbers below come from the model,
+`tools/overhang_check.py` and a Bambu Studio slice.
 
 ![The tunnel on legs](renders/tunnel_legs.png)
 
@@ -71,12 +74,15 @@ Sliced in Bambu Studio 2.09.02 (0.6 mm nozzle, 0.30 mm layers, ASA, tree (auto) 
 | Plate | ASA | Time |
 |---|---|---|
 | Landing box | 394 g | ≈ 6.8 h |
-| Ramp | 403 g | ≈ 6.9 h |
-| Base, upside down, 5 % infill | 267 g | ≈ 4.4 h |
-| Door drill guide | 70 g | ≈ 1.5 h |
-| In all | 1.13 kg | ≈ 19.6 h |
+| Ramp | 404 g | ≈ 6.9 h |
+| Base, upside down, 5 % infill | 267 g | ≈ 4.5 h |
+| Tunnel roof, door section | 219 g | ≈ 4.3 h |
+| Tunnel roof, ramp | 142 g | ≈ 3.0 h |
+| In all | 1.43 kg | ≈ 25.5 h |
 
-The old landing and ramp took 1.55 kg and about 32 h.
+The old landing and ramp took 1.55 kg and about 32 h. All five plates are in
+`release/cat_cottage_H2D_on_legs_tunnel.3mf`. The door drill guide for corners printed before 2026-12-05 is
+`stl/door_drill_jig.stl` (70 g, about 1.5 h; see [RETROFITS.md](RETROFITS.md)).
 
 ## How it goes together
 
@@ -96,8 +102,6 @@ bolt heads or nuts inside. The same goes for any other change to the tunnel's in
 
 ### To the house
 
-![The drill guide in the door opening](renders/door_drill_jig.png)
-
 - Four M4 bolts on the door's bolt circle (94 mm from the door centre), **40° above and below the horizontal on
   each side**. All four land in the landing box's back wall, clear of the doorway, the floor and the roof.
 - Stack: box wall 4 + boss 3.5 + house wall 5 + inner ring 4 = 16.5 mm, so M4 × 30 leaves room for the washers and
@@ -106,35 +110,9 @@ bolt heads or nuts inside. The same goes for any other change to the tunnel's in
   ends are reached by hand: one through the tunnel (roof off), one through the house's open roof.
 - The holes in the box are upright slots, ± 2 mm. The tunnel stands on its own four feet and the bolts only hold
   it against the wall, so if the house or the tunnel settles a little in the soil, nothing is forced.
-- The door ring's own six holes are not used by the tunnel. If the two side holes are already drilled in your
-  corners, close each with an M4 × 12, a sealing washer and a nut, or a dab of silicone. The other four are hidden
-  behind the box.
+- The door ring's own six holes are not used by the tunnel. Fill the two side holes and the 60° hole above the
+  horizontal on the ramp side (at the roof's edge) with silicone. The other three are hidden behind the box.
 - `door_inner_ring` now has the four holes as well as its six.
-
-### Drilling corners that are already printed
-
-The two front corners need four 4.5 mm holes through the front wall. With the two corners joined, measured from
-the door's centre (which is on the seam, 120 mm above the floor's top):
-
-| Hole | Sideways from the seam | Up from the door centre | Above the floor's top |
-|---|---|---|---|
-| Upper left, upper right | 72.0 mm each way | + 60.4 mm | 180.4 mm |
-| Lower left, lower right | 72.0 mm each way | − 60.4 mm | 59.6 mm |
-
-Don't measure: print `door_drill_jig` (flat, about 70 g).
-
-1. Join the two front corners first (keys and seam bolts), so the door opening is complete.
-2. From outside, push the guide's spigot into the door opening with its point up. It only fits one way.
-3. Hold or clamp it flat against the wall. Drill 4 mm through the **four holes marked with an engraved ring**,
-   square to the wall, with light pressure and a slow drill so the ASA doesn't melt.
-4. Take the guide off and open the four holes to 4.5 mm. Deburr inside.
-5. The guide's other six holes are the door ring's, for corners printed before 2026-12-04 that are fitted with
-   the plain door surround instead of the tunnel.
-
-An inner ring printed before this change gets the same four holes: lay it on the guide, line up its six holes
-with pins or bolts, and drill through the four marked ones.
-
-Corners printed from now on have all ten holes.
 
 ### Assembly order
 
@@ -158,7 +136,38 @@ To take it off: roofs, the four tongue bolts, the four house bolts. The box and 
 - **Load.** STRUCTURAL.md, sections 8 and 9.
 - **Rain.** RAIN.md.
 
-## What to reprint
+## For houses printed before 2026-12-05
+
+A house printed from the current files needs none of this.
+
+### Drilling corners that are already printed
+
+![The drill guide in the door opening](renders/door_drill_jig.png)
+
+The two front corners need four 4.5 mm holes through the front wall. With the two corners joined, measured from
+the door's centre (which is on the seam, 120 mm above the floor's top):
+
+| Hole | Sideways from the seam | Up from the door centre | Above the floor's top |
+|---|---|---|---|
+| Upper left, upper right | 72.0 mm each way | + 60.4 mm | 180.4 mm |
+| Lower left, lower right | 72.0 mm each way | − 60.4 mm | 59.6 mm |
+
+Don't measure: print `door_drill_jig` (flat, about 70 g).
+
+1. Join the two front corners first (keys and seam bolts), so the door opening is complete.
+2. From outside, push the guide's spigot into the door opening with its point up. It only fits one way.
+3. Hold or clamp it flat against the wall. Drill 4 mm through the **four holes marked with an engraved ring**,
+   square to the wall, with light pressure and a slow drill so the ASA doesn't melt.
+4. Take the guide off and open the four holes to 4.5 mm. Deburr inside.
+5. The guide's other six holes are the door ring's, for corners printed before 2026-12-04 that are fitted with
+   the plain door surround instead of the tunnel.
+
+An inner ring printed before this change gets the same four holes: lay it on the guide, line up its six holes
+with pins or bolts, and drill through the four marked ones.
+
+Corners printed since 2026-12-05 have all ten holes.
+
+### What to reprint
 
 | Part | Action |
 |---|---|
@@ -169,5 +178,3 @@ To take it off: roofs, the four tongue bolts, the four house bolts. The box and 
 | `door_inner_ring` | Reprint, or drill the four holes in the one you have |
 | `corner_fl`, `corner_fr` | Keep. Drill four holes with the guide |
 | `tunnel_roof`, `tunnel_ramp_roof`, the panes | Keep |
-
-All four plates are in `release/cat_cottage_H2D_tunnel_body.3mf`.
