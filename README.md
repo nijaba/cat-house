@@ -9,6 +9,9 @@ optional mesh mat and magnet boots print in TPU 95A. Most supports are built int
 combs. Bambu's tree supports, already set in the project files, are used on only two house parts, the ridge
 caps and the on-legs tunnel's landing box, and on the hinge test coupon.
 
+Source, issues and pull requests: https://github.com/nijaba/cat-house. Free to print, share and remix
+under CC BY-NC-SA 4.0 (see [Licence](#licence)). Contributions are welcome: see [Contributing](#contributing).
+
 ![The finished house on its legs, door side](photos/door_side.jpg)
 
 *A finished house: on legs with the door surround, magnet boots (yellow) on the feet. More photos in
@@ -1359,6 +1362,10 @@ colours, and checks that each plate uses one filament.
 - `tools/breakaway_test.scad` makes the breakaway test piece.
 
 ## Contributing
+
+Contributions are welcome: a report of how your print fitted (especially of the builds not yet tried: the
+mounted house, the printed brackets and both tunnels), photos of your house, fixes to the model or this guide,
+and new options. All of it goes through https://github.com/nijaba/cat-house.
 
 Open an issue first: a print or fit problem, or a change you'd like (the issue forms ask for what's needed).
 Then send a pull request that links it (`Closes #12`); a check fails a pull request that links no issue. `main`

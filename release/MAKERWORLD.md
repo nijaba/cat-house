@@ -154,6 +154,12 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 > photos show my own print.*
 >
 > Source (OpenSCAD, build script, guide): https://github.com/nijaba/cat-house
+>
+> **Licence:** CC BY-NC-SA 4.0. Print it, share it and remix it with credit; no commercial use, and remixes
+> keep the same licence.
+>
+> **Contributions welcome:** report how your print fitted, share a make, or send a fix or a new option
+> through the GitHub repo (issues and pull requests).
 
 **Print profile titles:**
 1. `H2D 0.6 · ASA · On legs · 18 plates`
@@ -205,7 +211,9 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 > Print profiles for the H2D are included (18–24 plates, Bambu ASA, about 110 h). Free on MakerWorld:
 > [link]
 >
-> Happy to answer questions about the design, ASA on the H2D, or holding up in a hurricane season.
+> The source is on GitHub (https://github.com/nijaba/cat-house, CC BY-NC-SA 4.0), and fit reports, fixes and
+> new options are welcome there. Happy to answer questions about the design, ASA on the H2D, or holding up in
+> a hurricane season.
 
 **r/functionalprint**
 
@@ -224,7 +232,8 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 > Change the cushion size and it re-sizes the house, then checks that every part still fits a
 > 325 × 320 × 325 mm bed (`assert`s on each part). It flattens the roof panels and ridge caps into
 > print orientation and exports everything with one script. The textures are all CSG: V-groove lap
-> siding, fish-scale shingles, louvres. Code and STLs: [link]
+> siding, fish-scale shingles, louvres. Code and STLs: https://github.com/nijaba/cat-house (CC BY-NC-SA 4.0);
+> issues and pull requests welcome.
 
 **Facebook / TNR groups**
 
