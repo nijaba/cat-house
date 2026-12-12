@@ -38,7 +38,7 @@ under CC BY-NC-SA 4.0 (see [Licence](#licence)). Contributions are welcome: see 
    one, please report how it fits (see [Contributing](#contributing)).
 2. **Buy** the filament ([How much ASA to buy](#how-much-asa-to-buy)), the hardware
    ([Hardware](#hardware-all-stainless-steel-a2304-or-better-a4316), with
-   [Shopping totals](#shopping-totals)) and the [tools](#tools).
+   [Shopping list](#shopping-list-totals-per-build)) and the [tools](#tools).
 3. **Print the house** with the project file for your build, plate by plate, in order
    ([Print order](#print-order)). Plates 1 and 2 are the test prints ([Test print first](#test-print-first)).
    Each plate prints with one filament, so the files work in one colour or in three ([Colours](#colours)).
@@ -513,6 +513,10 @@ strength checks assumed, and it keeps the grey within 3 spools. The other parts 
 Stainless only: zinc-plated steel rusts and stains within a season near the coast. "Roofing screws" are
 #8 × 1" (4.2 × 25 mm) pan-head self-tapping screws with bonded EPDM sealing washers.
 
+The same hardware is listed twice. The tables below go job by job: each row says what the part is, how many,
+and where it goes, for use while you assemble. The [Shopping list](#shopping-list-totals-per-build) at the end
+adds them up per build, for ordering, since the same bolt or nut turns up in many rows.
+
 ### Every build
 
 | Qty | Part | Where |
@@ -597,7 +601,7 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 4 | Roofing screws | The ramp's own roof |
 | 4 | 2 mm UV-stabilised clear polycarbonate, cut to 77 × 88 mm (88 upright) | Tunnel windows, set in silicone |
 
-### Shopping totals
+### Shopping list (totals per build)
 
 Counted from the tables above, without the optional items. "Washers" are plain M4 flat washers, counted as 2 per
 bolt where a row says "washers". Mounted with the tunnel (post or tree layout): as mounted, but 4 M4 × 25 (for
