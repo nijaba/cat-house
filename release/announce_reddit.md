@@ -62,7 +62,7 @@ GitHub: https://github.com/nijaba/cat-house.
 
 ---
 
-## r/openscad
+## r/openscad (posted 2026-12-12)
 
 **Title:** A parametric cat cottage in plain OpenSCAD (no libraries) that splits itself into bed-sized parts
 
