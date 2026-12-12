@@ -31,7 +31,7 @@ on 2026-11-20.
 | AI-generated content | MakerWorld asks creators to label models that are "mostly or entirely AI-generated" as AIGC; mislabelled models can lose visibility or be removed. AI-generated images are not allowed as model photos. | ✅ **Tick the AIGC label** (decided 2026-11-20) and keep the one-line note at the end of the description. The OpenSCAD renders are not AI images, but keep them in the gallery after the real photos, not as the cover. |
 | Bill of materials | Optional. A BOM field lists filaments and non-printed parts. | ✅ Written in `release/BOM.md` and entered in the BOM field (2026-12-12, approved and live the same day). |
 | Off-platform links | The guidelines forbid using the account to "redirect users off-platform". | ✅ The repo is public: https://github.com/nijaba/cat-house. Keep the page self-contained, with one plain "Source" link at the end of the description. |
-| Customize button (Parametric Model Maker) | Uploading the `.scad` adds a **Customize** button. It runs OpenSCAD with the Customizer parameters on Bambu's servers. | ✅ Tested 2026-12-12: the parameter groups load, and a corner module (`corner_fl`) and a roof panel (`roof_fl`) each render in about 3–4 s and show on the plate. The default `assembly` also renders (about 560 × 553 × 396 mm), but it is bigger than the bed, so the viewer shows only a red out-of-bounds tint: pick one printable part to see it. |
+| Customize button (Parametric Model Maker) | Uploading the `.scad` adds a **Customize** button. It runs OpenSCAD with the Customizer parameters on Bambu's servers. | ✅ Tested 2026-12-12: the parameter groups load, and a corner module (`corner_fl`) and a roof panel (`roof_fl`) each render in about 3–4 s and show on the plate. The default `assembly` also renders (about 560 × 553 × 396 mm), but it is bigger than the bed, so the viewer shows only a red out-of-bounds tint: pick one printable part to see it. A "Customize:" paragraph after "Sized for" in the description says so (edit submitted 2026-12-12, in review). |
 | Exclusive programme | Needs 100 cumulative prints across your models first. | ➖ Not eligible yet; leaves us free to post elsewhere too. |
 
 ## 2. Files to upload
@@ -109,6 +109,10 @@ H2D, large format, OpenSCAD, parametric, customizable, cottage, tree mount, fenc
 >
 > **Sized for** a cat of about 5 kg and a standard **40 × 40 cm (16 in) cushion or round pet bed**.
 > The interior is 43 × 43 cm. The OpenSCAD source has parameters for other cushion sizes.
+>
+> **Customize:** the Customize button renders one part at a time. Under **part**, pick a printable piece
+> (a corner module, a roof panel…) before you click Generate: the default, the whole assembled house, is
+> bigger than the build plate, so the preview shows only a red tint.
 >
 > **Weatherproof by design.** Deep roof overhangs, the hood and a raised sill keep rain off the
 > entrance. Shingles, a standing seam and battens cover every joint. Every ledge has a sloped top, so
