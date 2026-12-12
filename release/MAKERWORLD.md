@@ -1,7 +1,8 @@
 # MakerWorld release plan: Cat Cottage
 
-Status (v1.0.0, 2026-12-12): v1.0.0 is tagged and released on GitHub
-(https://github.com/nijaba/cat-house/releases/tag/v1.0.0, 19 project files attached; merged into 7 since, section 2). The house is built on its
+Status (v1.0.1, 2026-12-12): v1.0.1 is tagged and released on GitHub
+(https://github.com/nijaba/cat-house/releases/tag/v1.0.1, with the 7 project files of section 2 and the PDF
+assembly guide; v1.0.0 carried the 19 project files they replace). The house is built on its
 legs, with the door surround and the ridge beam, and in use; the entrance tunnel is not fitted. Photos are in (section 7). Publishing is blocked on the open
 items in section 6.
 
@@ -269,8 +270,8 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 - [ ] Paste the README's Assembly steps into the description
 - [ ] Decide: attach the PDF assembly guide (after bringing it in line with the README) or drop it
 - [ ] Test the Customize button after upload; only then mention it in the announcements (section 5)
-- [ ] Commit and push; replace the v1.0.0 release assets (19 old project files) with the 7 new ones, or tag
-      v1.0.1
+- [x] Commit and push; v1.0.1 released on GitHub with the 7 project files and the PDF assembly guide
+      (2026-12-12)
 - [x] Description: prop rod, glazed windows, tunnel, ridge beam, mat (2026-12-12)
 - [x] Profile titles: numbered 1–7 (2026-12-12)
 - [x] STL count: 63 in `stl/` (2026-12-12)
