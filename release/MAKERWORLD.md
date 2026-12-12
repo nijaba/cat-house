@@ -60,7 +60,7 @@ on 2026-11-20.
 - **Print profile 7 — "Ridge beam (optional)":** `release/cat_cottage_H2D_ridge_beam.3mf` (1 plate: the beam
   and its 2 end plates, no supports), about 125 g and 2.2 h. For a roof cats will sit on.
 - **Print profile 8 — "Lid prop rod":** `release/cat_cottage_H2D_prop_rod.3mf` (1 plate: the rod on the
-  bed's diagonal, its socket, bracket and clip, all solid). A rod that props the open lid at 100° against wind;
+  bed's diagonal, its optional socket, bracket and clip, all solid). A rod that props the open lid at 100° against wind;
   it fits houses already built (one new hole, through the wall).
 - **Per-colour files for the on-legs build with the tunnel** (what I printed): `on_legs_walls` (4 plates),
   `on_legs_tunnel_roof` (6), `tunnel_body` (4), `trim1_ridge_caps` (1), `trim2_supported` (2) and

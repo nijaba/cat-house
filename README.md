@@ -129,8 +129,8 @@ otherwise. The `stl/` folder holds every variant; pick the tables that match you
 | `bowtie_key` | 4 | 54 × 35 × 13 | flat, upside down (the wide stopper on the bed) |
 | `latch_keeper`, `latch_keeper_mirrored` | 1 each | 55 × 45 × 14 | wall side down, pin up. The plain one goes on the gable where the lid is on your left as you face it from outside (the front, unless the lid is on the right); the mirrored one on the other gable |
 | `latch_hook`, `latch_hook_mirrored` | 1 each | 32 × 31 × 10.5 | back down (the track in its back is bridged, 12 mm at most); with the keeper of the same name |
-| `prop_rod` | 1 | 338 × 14 × 14 | the lid's prop rod (see [Opening the roof](#opening-the-roof)): lying flat on the bed's diagonal, the notch near its head facing down (the neck bridges it, about 6 mm); solid (100 % infill) in the release file, or at least 4 walls. Print it and the socket first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) |
-| `prop_socket` | 1 | 77 × 48 × 30 | lid face down, with its two screw ears on the bed; no supports: the lip that catches the rod's head grows up out of the socket's wall at 47° (sliced in Bambu Studio with supports on: none generated). Until 2026-12-11 the lip hung down from its root, its lowest edge in mid-air, and needed support; the rod's neck moved to its other face to fix it, so print a new rod with a new socket. **Sockets exported before 2026-12-12 are the mirror image** of the right one (their slot opens towards the back gable, away from where the rod swings in): print a new one |
+| `prop_rod` | 1 | 338 × 14 × 14 | the lid's prop rod (see [Opening the roof](#opening-the-roof)): lying flat on the bed's diagonal, the notch near its head facing down (the neck bridges it, about 6 mm); solid (100 % infill) in the release file, or at least 4 walls. Print it first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) |
+| `prop_socket` | (1) | 77 × 48 × 30 | optional: without it the rod's head simply rests against the lid's underside, which holds well enough in use (2026-12-12); the socket also stops the head sliding off. Lid face down, with its two screw ears on the bed; no supports: the lip that catches the rod's head grows up out of the socket's wall at 47° (sliced in Bambu Studio with supports on: none generated). Until 2026-12-11 the lip hung down from its root, its lowest edge in mid-air, and needed support; the rod's neck moved to its other face to fix it, so print a new rod with a new socket. **Sockets exported before 2026-12-12 are the mirror image** of the right one (their slot opens towards the back gable, away from where the rod swings in): print a new one |
 | `prop_bracket` | 1 | 35 × 26 × 71 | as exported: it stands tilted about 19° on a bevelled foot, so nothing overhangs; no supports |
 | `prop_clip` | 1 | 32 × 62 × 14 | standing on one end, as exported. Its snap mouth is 13.2 mm for the 14 mm rod since 2026-12-12 (it was 12, too stiff to push in and pull out): an older clip can be eased by filing each lip down about 0.5 mm |
 | `hatch_frame` | 1 | 170 × 174 × 43 | wall side down, hood and cheeks up |
@@ -308,9 +308,9 @@ orientation, so they show whether the joints fit on your printer and filament:
 If something is too tight or too loose, measure the gap with a feeler gauge or calipers, change the value,
 and rebuild the parts that use it with `./build.sh stl`.
 
-The prop rod has its own test: print the rod and its socket before the rest of `cat_cottage_H2D_prop_rod.3mf`,
-and check that the rod is straight and its head slides into the socket and is caught (see
-[Prop rod on a built house](#prop-rod-on-a-built-house)).
+The prop rod has its own test: print the rod (and the optional socket) before the rest of
+`cat_cottage_H2D_prop_rod.3mf`, and check that the rod is straight (and that its head slides into the socket
+and is caught; see [Prop rod on a built house](#prop-rod-on-a-built-house)).
 
 ### New roof latches on a built house
 
@@ -366,8 +366,8 @@ It needs one new hole, through the lid-side wall, and none through the roof.
 
 ![Where the bracket and the clip go: the lid-side wall from inside, the rod stowed](renders/prop_fit_wall.png)
 
-- **Test print first.** Print the rod and the socket (`cat_cottage_H2D_prop_rod.3mf`, or just those two
-  parts). Lay the rod on a flat table: it should lie flat along its length, with no gap over about 1 mm. Hold
+- **Test print first.** Print the rod, and the socket if you want it (`cat_cottage_H2D_prop_rod.3mf`, or just
+  those parts). Lay the rod on a flat table: it should lie flat along its length, with no gap over about 1 mm. Hold
   the socket and slide the rod's head into its slot from the open side: it should go in to the end without
   forcing, and when you pull the rod along its length the head should catch on the lip, with less than 1 mm of
   play. Then print the bracket and the clip.
@@ -392,7 +392,9 @@ It needs one new hole, through the lid-side wall, and none through the roof.
   M3 × 16 back in from outside, with the nut on the clip. Swing the rod down and press it into the clip: it
   snaps in.
   ![The clip on the front window's top retainer bolt, the rod snapped in](renders/prop_fit_clip.png)
-- **Socket.** Prop the lid open at about 100° (a helper or a stick), swing the rod up and fit the socket on its
+- **Socket (optional).** Without it, the rod's head just rests against the lid's underside, and the lid's
+  weight holds it there; that is stable enough in use (2026-12-12). The socket also stops the head sliding off
+  if the lid is pushed. To fit it: prop the lid open at about 100° (a helper or a stick), swing the rod up and fit the socket on its
   head (the slot's open end faces the front gable: the head goes in towards the back gable), then press the
   socket against the lid's underside and mark round it. Take it
   off and solvent-weld it on: sand both faces with 120 grit and wipe them with acetone; make a slurry of ASA
@@ -402,7 +404,7 @@ It needs one new hole, through the lid-side wall, and none through the roof.
   with a drill stop** (the lid is 6 mm thick: any deeper and the drill comes through the roof), and drive the
   two #8 × 11 mm dome-head screws until the heads seat, not harder.
 - **Check.** Close the lid with the rod in its clip: nothing should touch. Open it, prop it and push the lid
-  gently towards closed and then open: it should stay on the rod and the head should stay in the socket.
+  gently towards closed and then open: it should stay on the rod (and the head in the socket, if fitted).
 
 **First test print (2026-11-25, 0.6 mm nozzle):** print quality was good, and three things changed:
 
@@ -459,7 +461,7 @@ so keep the files' support settings as they are. The generic files (`on_legs`, `
 | 6 | `cat_cottage_H2D_trim2_supported.3mf`: latch keepers (one plain, one mirrored), hatch frame, hatch flap (they no longer need supports; the name stays) | green | 2 | 0.19 kg | ≈ 3 h |
 | 7 | `cat_cottage_H2D_trim3_small.3mf`: ridge saddle, seam caps, wide-foot legs, keys (with stoppers, on plate 2 with the inner door ring), latch hooks (one plain, one mirrored), window retainers, inner door ring | green | 2 | 0.49 kg | ≈ 8.9 h |
 | 7b | `cat_cottage_H2D_ridge_beam.3mf` (optional): the ridge beam and its 2 end plates, flat, no supports (see [Strength](#strength)) | green | 1 | 0.13 kg | ≈ 2.2 h |
-| 7c | `cat_cottage_H2D_prop_rod.3mf`: the lid's prop rod (on the bed's diagonal), its socket, bracket and clip, all solid. On a built house print it as a test first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) | green | 1 | ≈ 0.13 kg (estimated, not sliced) | — |
+| 7c | `cat_cottage_H2D_prop_rod.3mf`: the lid's prop rod (on the bed's diagonal), its optional socket, bracket and clip, all solid. On a built house print it as a test first (see [Prop rod on a built house](#prop-rod-on-a-built-house)) | green | 1 | ≈ 0.13 kg (estimated, not sliced) | — |
 | 8 | `cat_cottage_H2D_pane_jig.3mf`: guides for cutting the polycarbonate panes (see Cutting the window panes), in **ASA-CF**: needs a hardened nozzle | black ASA-CF | 1 | 0.11 kg | ≈ 2.4 h |
 | 9 | `cat_cottage_H2D_cushion_mat.3mf`: the mesh mat under the cushion, in **TPU 95A HF** on the **0.6 mm nozzle**, from the external spool; plate 1 is the tile, plate 2 its mirror image: **print each plate twice** (see below) | TPU | 2 (each × 2) | 85 g each, 0.34 kg in all | ≈ 1.8 h each, 7.2 h in all |
 
@@ -499,8 +501,8 @@ Stainless only: zinc-plated steel rusts and stains within a season near the coas
 | 1 | M4 × 25 button head + 2 washers + 1 bonded EPDM sealing washer + nyloc nut | Prop rod's bracket, through the lid-side wall (head outside, on the sealing washer) |
 | 1 | M4 × 25 button head + washer + nyloc nut | Prop rod's pivot pin, through the bracket's cheeks and the rod: head on the lower cheek, the nut in the upper cheek's hex trap |
 | 1 | M3 × 16 pan head + nut | In place of one window retainer's M3 × 12: holds the prop rod's clip (nut on the clip) |
-| 2 | #8 × 11 mm (7/16") stainless sheet-metal screws, wide dome head (about 9.5 × 3 mm) | Prop rod's socket to the lid, as a backup to the solvent weld: 4 mm into the lid, no further |
-| | ASA scraps and acetone, in a small glass jar with a lid | Slurry to solvent-weld the prop rod's socket to the lid |
+| (2) | #8 × 11 mm (7/16") stainless sheet-metal screws, wide dome head (about 9.5 × 3 mm) | Prop rod's optional socket to the lid, as a backup to the solvent weld: 4 mm into the lid, no further |
+| | ASA scraps and acetone, in a small glass jar with a lid | Slurry to solvent-weld the prop rod's optional socket to the lid |
 | 10 | Roofing screws | Fixed slope: 3 into each gable top, 2 into the eave corbels per panel |
 | 4 | Roofing screws | Latch keepers to the lid (2 each) |
 | 6 | M4 × 25 button head + washers + nyloc nut | Door surround and inner ring (with the mounted tunnel, 4 of them hold the tunnel instead; the on-legs tunnel has its own four M4 × 30) |
@@ -826,10 +828,10 @@ from the mount, so a post or tree is not in the way. To close it, lower the lid 
 
 The open lid rests only about 6° past its balance point, so a breeze from the fixed side can blow it shut.
 **Prop it:** lift the lid past halfway, take the prop rod out of its clip on the lid-side wall and swing it up
-towards the lid. Lower the lid onto it, sliding the rod's head sideways into the socket under the lid,
-towards the back gable, until it stops. The lid then rests on the rod at 100° (70° from horizontal), and its
-own weight keeps the head in the socket. To close, lift the lid a little, slide the head back out of the socket,
-swing the rod down and snap it into its clip, and lower the lid. Close the lid only with the rod in its clip.
+towards the lid. Lower the lid onto the rod's head: the lid then rests on the rod at about 100° (70° from
+horizontal), held there by its own weight. With the optional socket, slide the head sideways into it, towards
+the back gable, until it stops; it then can't slide off. To close, lift the lid a little (and slide the head
+back out of the socket), swing the rod down and snap it into its clip, and lower the lid. Close the lid only with the rod in its clip.
 
 ![Prop rod, propped](renders/prop_propped.png)
 ![Prop rod, stowed](renders/prop_stowed.png)
