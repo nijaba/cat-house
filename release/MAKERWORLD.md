@@ -286,7 +286,7 @@ for the first two days, because early engagement drives MakerWorld's ranking.
 - [ ] AIGC label: the upload form has no such field (2026-12-12); the description's last line discloses the AI help
 - [ ] Work down section 4: Bambu forum posted 2026-12-12 in Share your prints
       (https://forum.bambulab.com/t/weatherproof-outdoor-cat-cottage-for-the-h2d-6-kg-of-asa-supports-built-in/264295;
-      text in `release/announce_bambu_forum.md`, title cut to the forum's 80 characters); Reddit done 2026-12-12: r/BambuLab, r/3Dprinting and r/openscad (drafts for the others in `release/announce_reddit.md`; r/functionalprint waits for a cat photo); Facebook: Gulfport, Florida posted 2026-12-12; more TNR groups next (draft in `release/announce_tnr.md`), then the video
+      text in `release/announce_bambu_forum.md`, title cut to the forum's 80 characters); Reddit done 2026-12-12: r/BambuLab, r/3Dprinting and r/openscad (drafts for the others in `release/announce_reddit.md`; r/functionalprint waits for a cat photo); Facebook: Gulfport, Florida and MakerWorld Unofficial Group (`release/announce_fb_makerworld.md`) posted 2026-12-12; more TNR groups next (draft in `release/announce_tnr.md`), then the video
 
 ## 7. Photos
 
